@@ -1,5 +1,5 @@
 <script setup>
-import { reviews } from './content.js'
+import { homeSections, reviews } from './content.js'
 import { shallowRef } from 'vue'
 
 // Single-review carousel controlled by a row of buttons.
@@ -22,7 +22,7 @@ const selected = shallowRef(0)
         /><span aria-hidden="true">“</span>
       </div>
       <div>
-        <h2 class="home-label">Relatos ilustrativos de pacientes</h2>
+        <h2 class="home-label">{{ homeSections.reviews.title }}</h2>
         <!-- The live region announces the selected review to screen readers. -->
         <div aria-live="polite" id="home-review-content">
           <figure class="ref-review">
@@ -31,13 +31,13 @@ const selected = shallowRef(0)
           </figure>
         </div>
       </div>
-      <div class="ref-review-controls" aria-label="Escolher avaliação de exemplo">
+      <div class="ref-review-controls" :aria-label="homeSections.reviews.controlsLabel">
         <button
           v-for="(review, index) in reviews"
           :key="review.author"
           type="button"
           :data-show-review="index"
-          :aria-label="'Mostrar avaliação de exemplo ' + (index + 1)"
+          :aria-label="homeSections.reviews.itemLabel + ' ' + (index + 1)"
           :aria-pressed="index === selected"
           @click="selected = index"
         ></button>

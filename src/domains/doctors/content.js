@@ -114,3 +114,50 @@ export const doctors = [
     featuredExpertise: [1, 2],
   },
 ]
+
+// Doctor directory copy and calls to action.
+export const doctorsDirectory = {
+  title: 'Equipe médica',
+  description: 'Escolha um perfil para aprender sobre sua especialidade.',
+  note: 'As informações desta demonstração são fictícias.',
+  banner: {
+    title: 'Dúvidas sobre a equipe médica?',
+    description: 'Use o formulário de contato para perguntar sobre um perfil ou uma especialidade.',
+  },
+}
+
+// Labels shared by the compact and full doctor cards.
+export const doctorCardContent = {
+  expertiseLabel: 'Áreas de atuação',
+  profileAction: 'Ver perfil completo',
+  profileAriaPrefix: 'Ver perfil completo: ',
+}
+
+// Extended profile page labels, sidebar facts, and related sections.
+export const doctorDetailsContent = {
+  parentLabel: 'Médicos',
+  example: 'Perfil profissional fictício',
+  languagesLabel: 'Idiomas',
+  contactAction: 'Pergunte sobre este perfil',
+  aboutTitle: 'Sobre o médico',
+  expertiseTitle: 'Áreas de atuação',
+  educationTitle: 'Formação e qualificações',
+  educationMedical: 'Educação médica',
+  educationMedicalText: 'Graduação em Medicina (exemplo)',
+  educationSpecialized: 'Formação especializada',
+  consultationTitle: 'Informações sobre a consulta',
+  feedbackTitle: 'Relatos de pacientes',
+  feedbackCaption: 'Relato ilustrativo de paciente',
+  relatedNote: 'Saiba mais sobre esta especialidade no catálogo de serviços.',
+  relatedTitle: 'Mais perfis médicos',
+  relatedLabel: 'Explore a equipe',
+  facts: {
+    availability: 'Disponibilidade',
+    duration: 'Duração',
+    location: 'Localização',
+    locationText: 'Unidade principal · São Paulo (SP)',
+    format: 'Modalidade de atendimento',
+    price: 'Valor da consulta',
+    priceText: 'Fale com a clínica',
+  },
+}

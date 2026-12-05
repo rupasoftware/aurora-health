@@ -76,3 +76,41 @@ export const photos = [
     description: 'Conforto e tranquilidade enquanto você aguarda sua consulta.',
   },
 ]
+
+// Section copy, calls to action, and gallery labels for the About page.
+export const aboutSections = {
+  purpose: {
+    title: 'O que nos move',
+    label: 'Nosso propósito',
+    description: 'Princípios que orientam nossa atuação.',
+  },
+  commitment: {
+    label: 'Nosso compromisso',
+    title: 'Cuidado em cada detalhe',
+    description: 'Além das consultas, o cuidado inclui escuta, orientações claras e atenção às necessidades de cada paciente.',
+  },
+  steps: {
+    label: 'Seu atendimento',
+    title: 'Do primeiro contato ao cuidado',
+  },
+  guide: {
+    title: 'Encontre o que você precisa',
+    label: 'Explore a clínica',
+  },
+  banner: {
+    title: 'Fale com a Aurora Health',
+    description: 'Tire suas dúvidas sobre os serviços e o horário de atendimento.',
+    action: 'Entrar em contato',
+  },
+  spaces: {
+    title: 'Um ambiente pensado para você',
+    label: 'Conheça nosso espaço',
+    description: 'Conheça os espaços de atendimento da clínica fictícia.',
+    galleryLabel: 'Galeria',
+    closeLabel: 'Fechar galeria',
+    previousLabel: 'Foto anterior',
+    nextLabel: 'Próxima foto',
+    openPrefix: 'Abrir ',
+    imageAltSuffix: ' imagem ilustrativa',
+  },
+}

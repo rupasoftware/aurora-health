@@ -1,5 +1,5 @@
 <script setup>
-import { homeHero, homeAbout, homeServices, visitSteps } from './content.js'
+import { homeHero, homeAbout, homeServices, homeSections, visitSteps } from './content.js'
 import { services } from '../services/content.js'
 import Questions from '../faq/Questions.vue'
 import { visitQuestions } from '../faq/content.js'
@@ -27,10 +27,12 @@ const featuredServices = services.filter((service) => service.shortSummary)
           <p class="home-lead">{{ homeHero.description }}</p>
           <div class="home-actions">
             <RouterLink class="home-button" to="/contato#mensagem"
-              ><i class="fa fa-envelope-o" aria-hidden="true"></i> Envie uma pergunta</RouterLink
-            ><RouterLink class="home-text-link" to="/servicos">Explorar serviços →</RouterLink>
+              ><i class="fa fa-envelope-o" aria-hidden="true"></i> {{ homeSections.hero.questionAction }}</RouterLink
+            ><RouterLink class="home-text-link" to="/servicos"
+              >{{ homeSections.hero.servicesAction }} →</RouterLink
+            >
           </div>
-          <ul class="ref-hero-services" aria-label="Tipos de cuidados">
+          <ul class="ref-hero-services" :aria-label="homeSections.hero.careTypesLabel">
             <li v-for="{ icon, label } in homeHero.careTypes" :key="label">
               <i class="fa" :class="icon" aria-hidden="true"></i> {{ label }}
             </li>
@@ -70,7 +72,7 @@ const featuredServices = services.filter((service) => service.shortSummary)
               <i class="fa" :class="icon" aria-hidden="true"></i> {{ label }}
             </li>
           </ul>
-          <RouterLink class="home-button" to="/sobre">Saiba mais sobre nós →</RouterLink>
+          <RouterLink class="home-button" to="/sobre">{{ homeSections.hero.aboutAction }} →</RouterLink>
         </div>
       </div>
     </section>
@@ -81,7 +83,7 @@ const featuredServices = services.filter((service) => service.shortSummary)
           <p class="home-label">{{ homeServices.label }}</p>
           <h2>{{ homeServices.title }}</h2>
           <p>{{ homeServices.description }}</p>
-          <RouterLink class="home-text-link" to="/servicos">Ver todos os serviços →</RouterLink>
+          <RouterLink class="home-text-link" to="/servicos">{{ homeSections.hero.allServicesAction }} →</RouterLink>
         </div>
         <ul class="ref-services-list">
           <li v-for="service in featuredServices" :key="service.id">
@@ -113,9 +115,9 @@ const featuredServices = services.filter((service) => service.shortSummary)
     <section class="ref-visit-steps" aria-labelledby="home-visit-steps">
       <div class="home-wrap">
         <div class="home-section-intro">
-          <p class="home-label">Seu atendimento</p>
-          <h2 id="home-visit-steps">Como funciona o atendimento</h2>
-          <p>Do primeiro contato ao acompanhamento.</p>
+          <p class="home-label">{{ homeSections.visit.label }}</p>
+          <h2 id="home-visit-steps">{{ homeSections.visit.title }}</h2>
+          <p>{{ homeSections.visit.description }}</p>
         </div>
         <ol class="ref-steps-grid">
           <li v-for="(step, index) in visitSteps" :key="step.title">
@@ -128,10 +130,12 @@ const featuredServices = services.filter((service) => service.shortSummary)
     <section class="ref-faq" aria-labelledby="home-faq">
       <div class="home-wrap ref-faq-grid">
         <div class="ref-faq-intro">
-          <p class="home-label">Dúvidas comuns</p>
-          <h2 id="home-faq">Perguntas frequentes</h2>
-          <p>Confira as principais dúvidas sobre os serviços e o funcionamento da clínica.</p>
-          <RouterLink class="home-button ref-faq-link" to="/perguntas-frequentes">Ver todas as perguntas →</RouterLink>
+          <p class="home-label">{{ homeSections.faq.label }}</p>
+          <h2 id="home-faq">{{ homeSections.faq.title }}</h2>
+          <p>{{ homeSections.faq.description }}</p>
+          <RouterLink class="home-button ref-faq-link" to="/perguntas-frequentes"
+            >{{ homeSections.faq.action }} →</RouterLink
+          >
         </div>
         <div class="editorial-faq">
           <Questions :questions="visitQuestions" />
@@ -139,10 +143,10 @@ const featuredServices = services.filter((service) => service.shortSummary)
       </div>
     </section>
     <ContactBanner
-      title="Perguntas sobre a sua visita?"
-      description="Encontre os dados de contato da amostra da clínica e horário de atendimento."
+      :title="homeSections.banner.title"
+      :description="homeSections.banner.description"
       to="/contato#contact-details"
-      action="Ver horário de atendimento"
+      :action="homeSections.banner.action"
     />
   </main>
 </template>

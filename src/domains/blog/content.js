@@ -37,3 +37,16 @@ export const articles = [
     summary: 'Conheça as páginas principais, como funciona o agendamento de dúvidas e quais informações estão disponíveis.',
   },
 ]
+
+// Listing page groups, byline, and calls to action.
+export const blogSections = {
+  parentLabel: 'Blog',
+  bylinePrefix: 'Por ',
+  visitTitle: 'Visita e contato',
+  servicesTitle: 'Conheça os serviços e os perfis médicos',
+  readAction: 'Ler artigo',
+  banner: {
+    title: 'Ficou com alguma dúvida?',
+    description: 'Use o formulário de contato para enviar perguntas sobre os serviços ou o funcionamento da clínica.',
+  },
+}

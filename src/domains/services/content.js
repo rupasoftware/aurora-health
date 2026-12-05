@@ -95,3 +95,33 @@ export const services = [
     shortSummary: 'Reabilitação e fisioterapia',
   },
 ]
+
+// Service directory copy and calls to action.
+export const servicesDirectory = {
+  title: 'Navegar nas especialidades',
+  description: 'Veja o que cada serviço cobre e encontre a página certa para sua pergunta.',
+  banner: {
+    title: 'Dúvidas sobre os serviços?',
+    description: 'Envie sua pergunta pelo formulário de contato. Você pode indicar a especialidade de interesse.',
+  },
+}
+
+// Action label shown on each service card.
+export const serviceCardContent = {
+  action: 'Explorar o serviço',
+}
+
+// Service detail page labels and sidebar copy.
+export const serviceDetailsContent = {
+  parentLabel: 'Serviços',
+  contactAction: 'Envie uma pergunta',
+  aboutTitle: 'Sobre este serviço',
+  topicsTitle: 'Principais temas',
+  factsTitle: 'Informações sobre o serviço',
+  audienceLabel: 'Para quem é',
+  enquiryLabel: 'Perguntas para a clínica',
+  disclaimer: 'As informações de serviço são ilustrativas.',
+  doctorsTitle: 'Médicos desta especialidade',
+  doctorsLabel: 'Nossa equipe',
+  relatedTitle: 'Serviços relacionados',
+}

@@ -1,5 +1,5 @@
 <script setup>
-import { photos } from './content.js'
+import { aboutSections, photos } from './content.js'
 import { computed, shallowRef, useTemplateRef } from 'vue'
 import GridSection from '../../shared/ui/GridSection.vue'
 
@@ -25,9 +25,9 @@ function stepPhoto(delta) {
 <template>
   <GridSection
     class="about-section about-spaces"
-    title="Um ambiente pensado para você"
-    label="Conheça nosso espaço"
-    description="Conheça os espaços de atendimento da clínica fictícia."
+    :title="aboutSections.spaces.title"
+    :label="aboutSections.spaces.label"
+    :description="aboutSections.spaces.description"
     grid-class="home-grid-three"
   >
     <!-- Gallery cards -->
@@ -35,7 +35,7 @@ function stepPhoto(delta) {
       <button
         type="button"
         class="ref-gallery-trigger"
-        :aria-label="'Abrir ' + photo.caption"
+        :aria-label="aboutSections.spaces.openPrefix + photo.caption"
         @click="openPhoto(index)"
       >
         <img class="home-image" :src="placeholder" alt="" width="960" height="640" loading="lazy" />
@@ -51,19 +51,21 @@ function stepPhoto(delta) {
     <template #after>
       <!-- Native dialog used as a lightweight lightbox -->
       <Teleport to="body">
-        <dialog ref="lightbox" class="medics-lightbox" aria-label="Galeria">
+        <dialog ref="lightbox" class="medics-lightbox" :aria-label="aboutSections.spaces.galleryLabel">
           <button
             type="button"
             class="medics-dialog-close"
-            aria-label="Fechar galeria"
+            :aria-label="aboutSections.spaces.closeLabel"
             @click="lightbox.close()"
           >
             ×
           </button>
-          <img :src="placeholder" :alt="activePhoto.caption + ' imagem ilustrativa'" />
+          <img :src="placeholder" :alt="activePhoto.caption + aboutSections.spaces.imageAltSuffix" />
           <p class="medics-gallery-caption" aria-live="polite">{{ activePhoto.caption }}</p>
-          <button type="button" aria-label="Foto anterior" @click="stepPhoto(-1)">‹</button>
-          <button type="button" aria-label="Próxima foto" @click="stepPhoto(1)">›</button>
+          <button type="button" :aria-label="aboutSections.spaces.previousLabel" @click="stepPhoto(-1)">
+            ‹
+          </button>
+          <button type="button" :aria-label="aboutSections.spaces.nextLabel" @click="stepPhoto(1)">›</button>
         </dialog>
       </Teleport>
     </template>

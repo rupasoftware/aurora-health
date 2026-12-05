@@ -1,5 +1,6 @@
 <script setup>
 import IconLink from '../../shared/ui/IconLink.vue'
+import { serviceCardContent } from './content.js'
 
 // Service summary card backed by the shared IconLink component.
 defineOptions({ name: 'ServiceCard' })
@@ -14,6 +15,6 @@ defineProps({
     :icon="service.icon"
     :title="service.label"
     :description="service.summary"
-    action="Explorar o serviço"
+    :action="serviceCardContent.action"
   />
 </template>

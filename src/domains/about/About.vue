@@ -1,5 +1,14 @@
 <script setup>
-import { aboutHeader, aboutStory, imagePlaceholder, guideLinks, principles, commitments, steps } from './content.js'
+import {
+  aboutHeader,
+  aboutSections,
+  aboutStory,
+  imagePlaceholder,
+  guideLinks,
+  principles,
+  commitments,
+  steps,
+} from './content.js'
 import InnerPageHeader from '../../shared/ui/PageHeader.vue'
 import GridSection from '../../shared/ui/GridSection.vue'
 import IconLink from '../../shared/ui/IconLink.vue'
@@ -36,9 +45,9 @@ defineOptions({ name: 'AboutPage' })
     <!-- Mission, vision, and values -->
     <GridSection
       class="about-section about-purpose"
-      title="O que nos move"
-      label="Nosso propósito"
-      description="Princípios que orientam nossa atuação."
+      :title="aboutSections.purpose.title"
+      :label="aboutSections.purpose.label"
+      :description="aboutSections.purpose.description"
       grid-class="home-grid-three"
     >
       <InfoCard v-for="item in principles" :key="item.title" v-bind="item" />
@@ -47,9 +56,9 @@ defineOptions({ name: 'AboutPage' })
     <section class="about-section about-commitment" aria-labelledby="about-commitment">
       <div class="home-wrap about-commitment-layout">
         <div class="about-intro">
-          <p class="home-label">Nosso compromisso</p>
-          <h2 id="about-commitment">Cuidado em cada detalhe</h2>
-          <p>Além das consultas, o cuidado inclui escuta, orientações claras e atenção às necessidades de cada paciente.</p>
+          <p class="home-label">{{ aboutSections.commitment.label }}</p>
+          <h2 id="about-commitment">{{ aboutSections.commitment.title }}</h2>
+          <p>{{ aboutSections.commitment.description }}</p>
         </div>
         <div class="about-commitment-grid">
           <InfoCard v-for="item in commitments" :key="item.title" v-bind="item" />
@@ -62,8 +71,8 @@ defineOptions({ name: 'AboutPage' })
     <section class="about-section" aria-labelledby="about-steps">
       <div class="home-wrap">
         <div class="home-section-intro">
-          <p class="home-label">Seu atendimento</p>
-          <h2 id="about-steps">Do primeiro contato ao cuidado</h2>
+          <p class="home-label">{{ aboutSections.steps.label }}</p>
+          <h2 id="about-steps">{{ aboutSections.steps.title }}</h2>
         </div>
         <ol class="about-steps">
           <li v-for="step in steps" :key="step.title">
@@ -78,17 +87,17 @@ defineOptions({ name: 'AboutPage' })
     <!-- Links to services, doctors, and contact -->
     <GridSection
       class="home-services clinic-about-guide"
-      title="Encontre o que você precisa"
-      label="Explore a clínica"
+      :title="aboutSections.guide.title"
+      :label="aboutSections.guide.label"
       heading-id="about-guide"
       grid-class="home-grid-three"
     >
       <IconLink v-for="link in guideLinks" :key="link.to" v-bind="link" />
     </GridSection>
     <ContactBanner
-      title="Fale com a Aurora Health"
-      description="Tire suas dúvidas sobre os serviços e o horário de atendimento."
-      action="Entrar em contato"
+      :title="aboutSections.banner.title"
+      :description="aboutSections.banner.description"
+      :action="aboutSections.banner.action"
     />
   </main>
 </template>

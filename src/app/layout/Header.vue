@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { navigationItems } from '../config/navigation.js'
-import { site } from '../config/site.js'
+import { headerContent, site } from '../config/site.js'
 
 defineOptions({ name: 'SiteHeader' })
 
@@ -98,7 +98,7 @@ onUnmounted(() => listeners.abort())
             <ul class="top-contact-info">
               <li><i class="fa fa-map-marker" aria-hidden="true"></i>{{ site.address }}</li>
               <li><i class="fa fa-envelope" aria-hidden="true"></i>{{ site.email }}</li>
-              <li><i class="fa fa-phone" aria-hidden="true"></i>Telefone: {{ site.phone }}</li>
+              <li><i class="fa fa-phone" aria-hidden="true"></i>{{ headerContent.phonePrefix }}{{ site.phone }}</li>
             </ul>
           </div>
         </div>
@@ -125,14 +125,14 @@ onUnmounted(() => listeners.abort())
           <nav
             ref="navigation"
             class="main-menu pull-left"
-            aria-label="Menu principal"
+            :aria-label="headerContent.menuLabel"
             @focusout="onFocusOut"
           >
             <div class="navbar-header">
               <button
                 class="navbar-toggle"
                 ref="menuButton"
-                aria-label="Abrir ou fechar o menu"
+                :aria-label="headerContent.menuToggleLabel"
                 aria-controls="medics-navigation"
                 :aria-expanded="menuOpen"
                 @click="toggleMenu(!menuOpen)"
@@ -191,7 +191,7 @@ onUnmounted(() => listeners.abort())
           </nav>
           <div class="mainmenu-right-box">
             <RouterLink class="rp1-02" to="/contato#mensagem"
-              ><i class="fa fa-envelope-o" aria-hidden="true"></i> Envie uma pergunta</RouterLink
+              ><i class="fa fa-envelope-o" aria-hidden="true"></i> {{ headerContent.askAction }}</RouterLink
             >
           </div>
         </div>

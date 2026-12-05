@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { doctorCardContent } from './content.js'
 
 // Compact variant renders a RouterLink; the full variant renders an article.
 defineOptions({ name: 'DoctorCard' })
@@ -33,8 +34,8 @@ const profile = computed(() => '/medicos/detalhes/' + doctor.id)
       <p class="clinic-summary-specialty">{{ doctor.specialty }}</p>
       <p class="clinic-summary-experience">{{ doctor.experience }}</p>
       <div class="clinic-summary-details">
-        <p>Áreas de atuação</p>
-        <ul class="clinic-summary-tags" aria-label="Áreas de atuação">
+        <p>{{ doctorCardContent.expertiseLabel }}</p>
+        <ul class="clinic-summary-tags" :aria-label="doctorCardContent.expertiseLabel">
           <li v-for="index in doctor.featuredExpertise" :key="index">{{ doctor.expertise[index] }}</li>
         </ul>
         <p class="clinic-summary-audience">
@@ -44,9 +45,9 @@ const profile = computed(() => '/medicos/detalhes/' + doctor.id)
       <RouterLink
         class="home-button"
         :to="profile"
-        :aria-label="'Ver perfil completo: ' + doctor.label"
+        :aria-label="doctorCardContent.profileAriaPrefix + doctor.label"
       >
-        Ver perfil completo <span aria-hidden="true">&rarr;</span>
+        {{ doctorCardContent.profileAction }} <span aria-hidden="true">&rarr;</span>
       </RouterLink>
     </template>
   </component>

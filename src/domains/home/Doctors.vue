@@ -1,5 +1,6 @@
 <script setup>
 import { doctors } from '../doctors/content.js'
+import { homeSections } from './content.js'
 import DoctorCard from '../doctors/Card.vue'
 import { onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
 import { scrollMotion } from '../../shared/ui/scrollMotion.js'
@@ -45,10 +46,12 @@ onUnmounted(() => observer.disconnect())
   <section class="ref-team" aria-labelledby="ref-team-title">
     <div class="home-wrap ref-team-grid">
       <div>
-        <p class="home-label">A nossa equipe</p>
-        <h2 id="ref-team-title">Conheçam nossos médicos</h2>
-        <p>Escolha o médico ideal para a sua necessidade.</p>
-        <RouterLink class="home-button ref-button-light" to="/medicos">Ver todos os médicos →</RouterLink>
+        <p class="home-label">{{ homeSections.team.label }}</p>
+        <h2 id="ref-team-title">{{ homeSections.team.title }}</h2>
+        <p>{{ homeSections.team.description }}</p>
+        <RouterLink class="home-button ref-button-light" to="/medicos"
+          >{{ homeSections.team.action }} →</RouterLink
+        >
       </div>
       <!-- Scrollable list of compact doctor cards -->
       <ul
@@ -56,20 +59,20 @@ onUnmounted(() => observer.disconnect())
         id="home-doctor-track"
         ref="track"
         @scroll.passive="updateControls"
-        aria-label="Perfis médicos ilustrativos"
+        :aria-label="homeSections.team.trackLabel"
       >
         <li v-for="doctor in doctors" :key="doctor.id">
           <DoctorCard :doctor="doctor" compact />
         </li>
       </ul>
-      <div class="ref-doctor-controls" aria-label="Perfis médicos de rolagem">
+      <div class="ref-doctor-controls" :aria-label="homeSections.team.controlsLabel">
         <button
           type="button"
           data-doctor-step="-1"
           :disabled="atStart"
           @click="scrollCards(-1)"
           aria-controls="home-doctor-track"
-          aria-label="Perfis anteriores"
+          :aria-label="homeSections.team.previousLabel"
         >
           ‹
         </button>
@@ -79,7 +82,7 @@ onUnmounted(() => observer.disconnect())
           :disabled="atEnd"
           @click="scrollCards(1)"
           aria-controls="home-doctor-track"
-          aria-label="Próximos perfis"
+          :aria-label="homeSections.team.nextLabel"
         >
           ›
         </button>

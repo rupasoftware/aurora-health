@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { site } from '../../app/config/site.js'
 import { doctors } from '../doctors/content.js'
 import { services } from '../services/content.js'
+import { contactForm } from './content.js'
 import { validateContact } from './domain/contactMessage.js'
 import { prepareContactDraft } from './application/prepareContactDraft.js'
 import { openEmailDraft } from './adapters/openEmailDraft.js'
@@ -18,7 +19,7 @@ const name = shallowRef('')
 const email = shallowRef('')
 const phone = shallowRef('')
 const replyTime = shallowRef('')
-const topic = shallowRef('Pergunta geral')
+const topic = shallowRef(contactForm.topics.general)
 const doctor = shallowRef('')
 const specialty = shallowRef('')
 const message = shallowRef('')
@@ -30,7 +31,11 @@ const replyByPhone = computed(() => replyMethod.value === 'phone')
 function applyRouteContext(specialtyId, doctorId) {
   specialty.value = services.find((item) => item.id === specialtyId)?.id ?? ''
   doctor.value = doctors.find((item) => item.id === doctorId)?.id ?? ''
-  topic.value = doctor.value ? 'Médicos' : specialty.value ? 'Serviços' : 'Pergunta geral'
+  topic.value = doctor.value
+    ? contactForm.topics.doctors
+    : specialty.value
+      ? contactForm.topics.services
+      : contactForm.topics.general
 }
 
 watch(
@@ -80,9 +85,9 @@ function submit(event) {
   >
     <!-- Reply method and contact details -->
     <fieldset>
-      <legend>Como podemos responder?</legend>
+      <legend>{{ contactForm.replyLegend }}</legend>
       <div>
-        <label for="clinic-message-name">Seu nome</label
+        <label for="clinic-message-name">{{ contactForm.nameLabel }}</label
         ><input
           class="form-control"
           id="clinic-message-name"
@@ -90,20 +95,20 @@ function submit(event) {
           v-model="name"
           @input="$event.target.setCustomValidity('')"
           autocomplete="name"
-          placeholder="Visitante Exemplo"
+          :placeholder="contactForm.namePlaceholder"
           maxlength="100"
           required
         />
       </div>
       <div>
-        <label for="clinic-reply-method">Como prefere receber a resposta?</label
+        <label for="clinic-reply-method">{{ contactForm.replyMethodLabel }}</label
         ><select class="form-control" id="clinic-reply-method" name="reply_method" v-model="replyMethod">
-          <option value="email">E-mail</option>
-          <option value="phone">Telefone</option>
+          <option value="email">{{ contactForm.replyMethods.email }}</option>
+          <option value="phone">{{ contactForm.replyMethods.phone }}</option>
         </select>
       </div>
       <div v-show="replyMethod === 'email'">
-        <label for="clinic-message-email">Seu e-mail</label
+        <label for="clinic-message-email">{{ contactForm.emailLabel }}</label
         ><input
           :disabled="replyMethod !== 'email'"
           class="form-control"
@@ -112,13 +117,13 @@ function submit(event) {
           v-model="email"
           type="email"
           autocomplete="email"
-          placeholder="visitante@exemplo.example"
+          :placeholder="contactForm.emailPlaceholder"
           maxlength="254"
           required
         />
       </div>
       <div v-show="replyMethod === 'phone'">
-        <label for="clinic-message-phone">Seu telefone</label
+        <label for="clinic-message-phone">{{ contactForm.phoneLabel }}</label
         ><input
           :disabled="replyMethod !== 'phone'"
           class="form-control"
@@ -128,13 +133,13 @@ function submit(event) {
           @input="$event.target.setCustomValidity('')"
           type="tel"
           autocomplete="tel"
-          placeholder="(11) 0000-0000"
+          :placeholder="contactForm.phonePlaceholder"
           maxlength="26"
           required
         />
       </div>
       <div v-show="replyMethod === 'phone'">
-        <label for="clinic-reply-time">Melhor horário para retorno (opcional)</label
+        <label for="clinic-reply-time">{{ contactForm.replyTimeLabel }}</label
         ><select
           :disabled="replyMethod !== 'phone'"
           class="form-control"
@@ -142,42 +147,41 @@ function submit(event) {
           name="reply_time"
           v-model="replyTime"
         >
-          <option value="">Qualquer horário de atendimento</option>
-          <option>Manhã</option>
-          <option>Tarde</option>
+          <option value="">{{ contactForm.replyTimeDefault }}</option>
+          <option v-for="time in contactForm.replyTimes" :key="time">{{ time }}</option>
         </select>
       </div>
     </fieldset>
     <!-- Message subject and optional service/doctor context -->
     <fieldset>
-      <legend>Qual é o assunto da sua pergunta?</legend>
+      <legend>{{ contactForm.subjectLegend }}</legend>
       <div>
-        <label for="clinic-message-subject">Assunto</label
+        <label for="clinic-message-subject">{{ contactForm.subjectLabel }}</label
         ><select class="form-control" id="clinic-message-subject" name="topic" v-model="topic">
-          <option>Pergunta geral</option>
-          <option>Serviços</option>
-          <option>Médicos</option>
-          <option>Horário de atendimento</option>
+          <option>{{ contactForm.topics.general }}</option>
+          <option>{{ contactForm.topics.services }}</option>
+          <option>{{ contactForm.topics.doctors }}</option>
+          <option>{{ contactForm.topics.hours }}</option>
         </select>
       </div>
       <div class="clinic-contact-context">
         <div>
-          <label for="clinic-message-specialty">Especialidade (opcional)</label
+          <label for="clinic-message-specialty">{{ contactForm.specialtyLabel }}</label
           ><select class="form-control" id="clinic-message-specialty" name="specialty" v-model="specialty">
-            <option value="">Selecione uma especialidade</option>
+            <option value="">{{ contactForm.specialtyPlaceholder }}</option>
             <option v-for="item in services" :key="item.id" :value="item.id">{{ item.label }}</option>
           </select>
         </div>
         <div>
-          <label for="clinic-message-doctor">Profissional (opcional)</label
+          <label for="clinic-message-doctor">{{ contactForm.doctorLabel }}</label
           ><select class="form-control" id="clinic-message-doctor" name="doctor" v-model="doctor">
-            <option value="">Selecione um profissional</option>
+            <option value="">{{ contactForm.doctorPlaceholder }}</option>
             <option v-for="item in doctors" :key="item.id" :value="item.id">{{ item.label }}</option>
           </select>
         </div>
       </div>
       <div>
-        <label for="clinic-message-body">Sua pergunta</label
+        <label for="clinic-message-body">{{ contactForm.messageLabel }}</label
         ><textarea
           class="form-control"
           id="clinic-message-body"
@@ -185,7 +189,7 @@ function submit(event) {
           v-model="message"
           @input="$event.target.setCustomValidity('')"
           rows="5"
-          placeholder="Exemplo: Que serviços estão disponíveis para fisioterapia?"
+          :placeholder="contactForm.messagePlaceholder"
           maxlength="1500"
           required
         ></textarea>
@@ -193,14 +197,14 @@ function submit(event) {
     </fieldset>
     <!-- Review action -->
     <button class="home-button" type="submit">
-      <i class="fa fa-envelope-o" aria-hidden="true"></i> Abrir rascunho de e-mail →
+      <i class="fa fa-envelope-o" aria-hidden="true"></i> {{ contactForm.submit }} →
     </button>
   </form>
   <!-- Status message shown after a draft has been generated -->
   <p class="medics-demo-result" role="status">
     <template v-if="draft">
-      Revise e envie o rascunho no seu aplicativo de e-mail.
-      <a class="home-text-link" :href="draft">Abrir o rascunho de e-mail novamente</a>
+      {{ contactForm.draftStatus }}
+      <a class="home-text-link" :href="draft">{{ contactForm.draftLink }}</a>
     </template>
   </p>
 </template>

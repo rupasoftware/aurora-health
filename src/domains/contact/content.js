@@ -10,3 +10,50 @@ export const contactItems = [
   { field: 'email', icon: 'fa-envelope-o', label: 'E-mail' },
   { field: 'hours', icon: 'fa-clock-o', label: 'Horário de atendimento' },
 ]
+
+// Clinic details block shown next to the message form.
+export const contactInfo = {
+  label: 'Informação clínica',
+  title: 'Planeje sua visita',
+  description: 'São detalhes de uma clínica fictícia.',
+}
+
+// Message panel intro; the email address itself comes from the site config.
+export const contactMessage = {
+  title: 'Envie uma pergunta',
+  noteBefore: 'Este formulário prepara um rascunho no seu aplicativo de e-mail. O endereço de exemplo é',
+  noteAfter: '.',
+}
+
+// Labels, options, and feedback shown by the contact form.
+export const contactForm = {
+  replyLegend: 'Como podemos responder?',
+  nameLabel: 'Seu nome',
+  namePlaceholder: 'Visitante Exemplo',
+  replyMethodLabel: 'Como prefere receber a resposta?',
+  replyMethods: { email: 'E-mail', phone: 'Telefone' },
+  emailLabel: 'Seu e-mail',
+  emailPlaceholder: 'visitante@exemplo.example',
+  phoneLabel: 'Seu telefone',
+  phonePlaceholder: '(11) 0000-0000',
+  replyTimeLabel: 'Melhor horário para retorno (opcional)',
+  replyTimeDefault: 'Qualquer horário de atendimento',
+  replyTimes: ['Manhã', 'Tarde'],
+  subjectLegend: 'Qual é o assunto da sua pergunta?',
+  subjectLabel: 'Assunto',
+  topics: {
+    general: 'Pergunta geral',
+    services: 'Serviços',
+    doctors: 'Médicos',
+    hours: 'Horário de atendimento',
+  },
+  specialtyLabel: 'Especialidade (opcional)',
+  specialtyPlaceholder: 'Selecione uma especialidade',
+  doctorLabel: 'Profissional (opcional)',
+  doctorPlaceholder: 'Selecione um profissional',
+  messageLabel: 'Sua pergunta',
+  messagePlaceholder: 'Exemplo: Que serviços estão disponíveis para fisioterapia?',
+  submit: 'Abrir rascunho de e-mail',
+  draftStatus: 'Revise e envie o rascunho no seu aplicativo de e-mail.',
+  draftLink: 'Abrir o rascunho de e-mail novamente',
+}

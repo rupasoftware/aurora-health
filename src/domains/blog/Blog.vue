@@ -1,7 +1,7 @@
 <script setup>
 import InnerPageHeader from '../../shared/ui/PageHeader.vue'
 import ContactBanner from '../../shared/ui/ContactBanner.vue'
-import { articles, blogHeader } from './content.js'
+import { articles, blogHeader, blogSections } from './content.js'
 import ArticleCard from './Card.vue'
 
 defineOptions({ name: 'BlogPage' })
@@ -18,14 +18,14 @@ const serviceArticles = articles.slice(3)
       <div class="home-wrap">
         <!-- Group 1: visiting and contact guides -->
         <section class="editorial-blog-group" id="visit-contact" aria-labelledby="visit-contact-title">
-          <h2 id="visit-contact-title">Visita e contato</h2>
+          <h2 id="visit-contact-title">{{ blogSections.visitTitle }}</h2>
           <div class="home-grid home-grid-three editorial-article-grid">
             <ArticleCard v-for="article in visitArticles" :key="article.id" :article="article" />
           </div>
         </section>
         <!-- Group 2: services and doctor profiles -->
         <section class="editorial-blog-group" id="services-doctors" aria-labelledby="services-doctors-title">
-          <h2 id="services-doctors-title">Conheça os serviços e os perfis médicos</h2>
+          <h2 id="services-doctors-title">{{ blogSections.servicesTitle }}</h2>
           <div class="home-grid home-grid-three editorial-article-grid">
             <ArticleCard v-for="article in serviceArticles" :key="article.id" :article="article" />
           </div>
@@ -33,8 +33,8 @@ const serviceArticles = articles.slice(3)
       </div>
     </div>
     <ContactBanner
-      title="Ficou com alguma dúvida?"
-      description="Use o formulário de contato para enviar perguntas sobre os serviços ou o funcionamento da clínica."
+      :title="blogSections.banner.title"
+      :description="blogSections.banner.description"
     />
   </main>
 </template>

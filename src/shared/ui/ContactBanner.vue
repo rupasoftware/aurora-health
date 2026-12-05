@@ -1,12 +1,13 @@
 <script setup>
 import { useId } from 'vue'
+import { contactBannerContent } from './content.js'
 
 // Reusable call-to-action banner used at the bottom of listing pages.
 defineProps({
   title: { type: String, required: true },
   description: { type: String, required: true },
   to: { type: String, default: '/contato#mensagem' },
-  action: { type: String, default: 'Enviar uma pergunta' },
+  action: { type: String, default: contactBannerContent.defaultAction },
 })
 
 // Unique id keeps the aria-labelledby reference valid when several banners coexist.

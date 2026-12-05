@@ -1,4 +1,6 @@
 <script setup>
+import { blogSections } from './content.js'
+
 // Article summary card used by the blog listing.
 defineOptions({ name: 'ArticleCard' })
 defineProps({
@@ -24,7 +26,7 @@ defineProps({
       <div>
         <h3 :id="'guide-' + article.id + '-title'">{{ article.title }}</h3>
         <p>{{ article.summary }}</p>
-        <span class="home-text-link" aria-hidden="true">Ler artigo →</span>
+        <span class="home-text-link" aria-hidden="true">{{ blogSections.readAction }} →</span>
       </div>
     </RouterLink>
   </article>

@@ -2,14 +2,15 @@
 import { computed } from 'vue'
 import PageBreadcrumbs from '../../shared/ui/Breadcrumbs.vue'
 import { services } from '../services/content.js'
-import { doctors } from './content.js'
+import { doctorDetailsContent, doctors } from './content.js'
 import { doctorDetails } from './doctorDetails.js'
 import RelatedDoctors from './Related.vue'
 
 defineOptions({ name: 'DoctorDetailsPage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
-const parent = { to: '/medicos', label: 'Médicos' }
+const content = doctorDetailsContent
+const parent = { to: '/medicos', label: content.parentLabel }
 
 // Resolve the doctor, its extended profile, and the matching specialty.
 const doctor = computed(() => doctors.find((item) => item.id === id))
@@ -18,11 +19,11 @@ const service = computed(() => services.find((item) => item.id === profile.value
 
 // Static consultation facts shown in the sidebar.
 const facts = computed(() => [
-  { icon: 'fa-calendar-o', label: 'Disponibilidade', text: profile.value.availability },
-  { icon: 'fa-clock-o', label: 'Duração', text: profile.value.duration },
-  { icon: 'fa-map-marker', label: 'Localização', text: 'Unidade principal · São Paulo (SP)' },
-  { icon: 'fa-video-camera', label: 'Modalidade de atendimento', text: profile.value.format },
-  { icon: 'fa-credit-card', label: 'Valor da consulta', text: 'Fale com a clínica' },
+  { icon: 'fa-calendar-o', label: content.facts.availability, text: profile.value.availability },
+  { icon: 'fa-clock-o', label: content.facts.duration, text: profile.value.duration },
+  { icon: 'fa-map-marker', label: content.facts.location, text: content.facts.locationText },
+  { icon: 'fa-video-camera', label: content.facts.format, text: profile.value.format },
+  { icon: 'fa-credit-card', label: content.facts.price, text: content.facts.priceText },
 ])
 </script>
 
@@ -45,14 +46,14 @@ const facts = computed(() => [
               <p class="home-label">{{ doctor.specialty }}</p>
               <h1 id="doctor-profile-title">{{ doctor.label }}</h1>
               <p class="clinic-doctor-role">{{ profile.role }}</p>
-              <p class="clinic-doctor-example">Perfil profissional fictício</p>
+              <p class="clinic-doctor-example">{{ content.example }}</p>
               <p class="clinic-doctor-experience">
                 {{ doctor.experience }} <span aria-hidden="true">·</span>
                 {{ doctor.audience }}
               </p>
               <p class="clinic-doctor-languages">
                 <i class="fa fa-language" aria-hidden="true"></i>
-                <span><strong>Idiomas</strong> {{ profile.languages }}</span>
+                <span><strong>{{ content.languagesLabel }}</strong> {{ profile.languages }}</span>
               </p>
               <RouterLink
                 class="home-button"
@@ -62,7 +63,7 @@ const facts = computed(() => [
                   hash: '#mensagem',
                 }"
               >
-                <i class="fa fa-envelope-o" aria-hidden="true"></i> Pergunte sobre este perfil
+                <i class="fa fa-envelope-o" aria-hidden="true"></i> {{ content.contactAction }}
                 <span aria-hidden="true">→</span>
               </RouterLink>
             </div>
@@ -71,11 +72,11 @@ const facts = computed(() => [
             <!-- Main profile content -->
             <div class="clinic-doctor-sections">
               <section>
-                <h2>Sobre o médico</h2>
+                <h2>{{ content.aboutTitle }}</h2>
                 <p>{{ profile.about }}</p>
               </section>
               <section>
-                <h2>Áreas de atuação</h2>
+                <h2>{{ content.expertiseTitle }}</h2>
                 <ul class="clinic-doctor-expertise">
                   <li v-for="area in doctor.expertise" :key="area">
                     <i class="fa fa-check-circle-o" aria-hidden="true"></i>{{ area }}
@@ -83,19 +84,19 @@ const facts = computed(() => [
                 </ul>
               </section>
               <section class="clinic-doctor-education">
-                <h2>Formação e qualificações</h2>
+                <h2>{{ content.educationTitle }}</h2>
                 <ul>
                   <li>
                     <i class="fa fa-graduation-cap" aria-hidden="true"></i>
                     <div>
-                      <strong>Educação médica</strong>
-                      <p>Graduação em Medicina (exemplo)</p>
+                      <strong>{{ content.educationMedical }}</strong>
+                      <p>{{ content.educationMedicalText }}</p>
                     </div>
                   </li>
                   <li>
                     <i class="fa fa-certificate" aria-hidden="true"></i>
                     <div>
-                      <strong>Formação especializada</strong>
+                      <strong>{{ content.educationSpecialized }}</strong>
                       <p>{{ profile.specialistTraining }}</p>
                     </div>
                   </li>
@@ -104,7 +105,7 @@ const facts = computed(() => [
             </div>
             <!-- Consultation facts -->
             <aside class="clinic-doctor-facts" aria-labelledby="consultation-details-title">
-              <h2 id="consultation-details-title">Informações sobre a consulta</h2>
+              <h2 id="consultation-details-title">{{ content.consultationTitle }}</h2>
               <dl>
                 <div v-for="fact in facts" :key="fact.label">
                   <dt><i class="fa" :class="fact.icon" aria-hidden="true"></i>{{ fact.label }}</dt>
@@ -115,23 +116,27 @@ const facts = computed(() => [
           </div>
           <!-- Patient quote -->
           <section class="clinic-doctor-feedback">
-            <h2>Relatos de pacientes</h2>
+            <h2>{{ content.feedbackTitle }}</h2>
             <figure>
               <blockquote>{{ profile.quote }}</blockquote>
-              <figcaption>Relato ilustrativo de paciente</figcaption>
+              <figcaption>{{ content.feedbackCaption }}</figcaption>
             </figure>
           </section>
           <!-- Link to the matching specialty page -->
           <RouterLink class="clinic-doctor-related" :to="'/servicos/detalhes/' + service.id">
             <span
               ><strong>{{ service.label }}</strong
-              ><small>Saiba mais sobre esta especialidade no catálogo de serviços.</small></span
+              ><small>{{ content.relatedNote }}</small></span
             >
             <span aria-hidden="true">→</span>
           </RouterLink>
         </article>
       </div>
     </section>
-    <RelatedDoctors :ids="profile.relatedIds" title="Mais perfis médicos" label="Explore a equipe" />
+    <RelatedDoctors
+      :ids="profile.relatedIds"
+      :title="content.relatedTitle"
+      :label="content.relatedLabel"
+    />
   </main>
 </template>

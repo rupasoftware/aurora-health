@@ -94,3 +94,8 @@ export const faqQuestions = [
     ]
   }
 ]
+
+// Accessibility label for the FAQ list section.
+export const faqUi = {
+  listLabel: 'Perguntas e respostas',
+}

@@ -2,7 +2,7 @@
 import { site } from '../../app/config/site.js'
 import InnerPageHeader from '../../shared/ui/PageHeader.vue'
 import ContactForm from './Form.vue'
-import { contactHeader, contactItems } from './content.js'
+import { contactHeader, contactInfo, contactItems, contactMessage } from './content.js'
 
 defineOptions({ name: 'ContactPage' })
 </script>
@@ -14,9 +14,9 @@ defineOptions({ name: 'ContactPage' })
       <div class="home-wrap clinic-contact-grid">
         <!-- Clinic details pulled from the shared site configuration -->
         <section class="clinic-contact-info">
-          <p class="home-label">Informação clínica</p>
-          <h2 id="contact-details">Planeje sua visita</h2>
-          <p>São detalhes de uma clínica fictícia.</p>
+          <p class="home-label">{{ contactInfo.label }}</p>
+          <h2 id="contact-details">{{ contactInfo.title }}</h2>
+          <p>{{ contactInfo.description }}</p>
           <ul class="clinic-contact-list">
             <li v-for="{ field, icon, label } in contactItems" :key="field">
               <span class="home-service-icon"><i class="fa" :class="icon" aria-hidden="true"></i></span>
@@ -29,12 +29,12 @@ defineOptions({ name: 'ContactPage' })
         </section>
         <!-- Message panel: the form only prepares an email draft -->
         <section class="clinic-contact-panel" id="mensagem" aria-labelledby="contact-message-title">
-          <h2 id="contact-message-title">Envie uma pergunta</h2>
+          <h2 id="contact-message-title">{{ contactMessage.title }}</h2>
           <p id="contact-demo-note">
-            Este formulário prepara um rascunho no seu aplicativo de e-mail. O endereço de exemplo é
+            {{ contactMessage.noteBefore }}
             <a class="home-text-link" id="clinic-contact-email" :href="'mailto:' + site.email">{{
               site.email
-            }}</a>.
+            }}</a>{{ contactMessage.noteAfter }}
           </p>
           <ContactForm />
         </section>

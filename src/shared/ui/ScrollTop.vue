@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, onUnmounted, shallowRef } from 'vue'
 import { scrollMotion } from './scrollMotion.js'
+import { scrollTopContent } from './content.js'
 
 // Floating button that appears after the visitor scrolls down the page.
 const visible = shallowRef(false)
@@ -25,7 +26,7 @@ onUnmounted(() => window.removeEventListener('scroll', updateVisibility))
     type="button"
     class="scroll-to-top"
     :class="{ 'medics-visible': visible }"
-    aria-label="Voltar ao topo"
+    :aria-label="scrollTopContent.label"
     @click="goToTop"
   >
     <span class="fa fa-chevron-circle-up" aria-hidden="true"></span>

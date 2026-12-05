@@ -1,4 +1,6 @@
 <script setup>
+import { breadcrumbsContent } from './content.js'
+
 // Props: the current page label and an optional parent link ({ to, label }).
 defineOptions({ name: 'PageBreadcrumbs' })
 defineProps({
@@ -8,8 +10,8 @@ defineProps({
 </script>
 
 <template>
-  <nav class="clinic-crumbs" aria-label="Caminho de navegação">
-    <RouterLink to="/">Início</RouterLink><span aria-hidden="true">/</span>
+  <nav class="clinic-crumbs" :aria-label="breadcrumbsContent.label">
+    <RouterLink to="/">{{ breadcrumbsContent.home }}</RouterLink><span aria-hidden="true">/</span>
     <template v-if="parent">
       <RouterLink :to="parent.to">{{ parent.label }}</RouterLink><span aria-hidden="true">/</span>
     </template>

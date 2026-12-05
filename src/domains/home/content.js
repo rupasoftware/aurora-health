@@ -49,3 +49,45 @@ export const reviews = [
     author: 'Roberto A. C.',
   },
 ]
+
+// Section copy, calls to action, and accessibility labels for the home page.
+export const homeSections = {
+  hero: {
+    careTypesLabel: 'Tipos de cuidados',
+    questionAction: 'Envie uma pergunta',
+    servicesAction: 'Explorar serviços',
+    aboutAction: 'Saiba mais sobre nós',
+    allServicesAction: 'Ver todos os serviços',
+  },
+  visit: {
+    label: 'Seu atendimento',
+    title: 'Como funciona o atendimento',
+    description: 'Do primeiro contato ao acompanhamento.',
+  },
+  faq: {
+    label: 'Dúvidas comuns',
+    title: 'Perguntas frequentes',
+    description: 'Confira as principais dúvidas sobre os serviços e o funcionamento da clínica.',
+    action: 'Ver todas as perguntas',
+  },
+  banner: {
+    title: 'Perguntas sobre a sua visita?',
+    description: 'Encontre os dados de contato da amostra da clínica e horário de atendimento.',
+    action: 'Ver horário de atendimento',
+  },
+  team: {
+    label: 'A nossa equipe',
+    title: 'Conheçam nossos médicos',
+    description: 'Escolha o médico ideal para a sua necessidade.',
+    action: 'Ver todos os médicos',
+    trackLabel: 'Perfis médicos ilustrativos',
+    controlsLabel: 'Perfis médicos de rolagem',
+    previousLabel: 'Perfis anteriores',
+    nextLabel: 'Próximos perfis',
+  },
+  reviews: {
+    title: 'Relatos ilustrativos de pacientes',
+    controlsLabel: 'Escolher avaliação de exemplo',
+    itemLabel: 'Mostrar avaliação de exemplo',
+  },
+}

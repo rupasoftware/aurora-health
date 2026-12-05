@@ -1,5 +1,5 @@
 <script setup>
-import { site } from '../config/site.js'
+import { footerContent, site } from '../config/site.js'
 
 defineOptions({ name: 'SiteFooter' })
 </script>
@@ -15,25 +15,23 @@ defineOptions({ name: 'SiteFooter' })
         <p>{{ site.description }}</p>
       </div>
       <div>
-        <h2>Links úteis</h2>
+        <h2>{{ footerContent.usefulTitle }}</h2>
         <ul>
-          <li><RouterLink to="/">Início</RouterLink></li>
-          <li><RouterLink to="/sobre">Sobre nós</RouterLink></li>
-          <li><RouterLink to="/servicos">Nossos serviços</RouterLink></li>
-          <li><RouterLink to="/medicos">Nossa equipe médica</RouterLink></li>
-          <li><RouterLink to="/contato">Fale conosco</RouterLink></li>
+          <li v-for="link in footerContent.usefulLinks" :key="link.to">
+            <RouterLink :to="link.to">{{ link.label }}</RouterLink>
+          </li>
         </ul>
       </div>
       <div>
-        <h2>Ajuda</h2>
+        <h2>{{ footerContent.helpTitle }}</h2>
         <ul>
-          <li><RouterLink to="/perguntas-frequentes">Perguntas frequentes</RouterLink></li>
-          <li><RouterLink to="/termos-e-condicoes">Termos e condições</RouterLink></li>
-          <li><RouterLink to="/politica-de-privacidade">Política de privacidade</RouterLink></li>
+          <li v-for="link in footerContent.helpLinks" :key="link.to">
+            <RouterLink :to="link.to">{{ link.label }}</RouterLink>
+          </li>
         </ul>
       </div>
       <div>
-        <h2>Fale conosco</h2>
+        <h2>{{ footerContent.contactTitle }}</h2>
         <ul class="home-footer-contact">
           <li><i class="fa fa-map-marker" aria-hidden="true"></i> {{ site.address }}</li>
           <li><i class="fa fa-phone" aria-hidden="true"></i> {{ site.phone }}</li>
@@ -44,8 +42,8 @@ defineOptions({ name: 'SiteFooter' })
     </div>
     <div class="home-footer-bottom">
       <div class="home-wrap">
-        <span>{{ site.name }}. Todos os direitos reservados.</span>
-        <span>Site de uma clínica fictícia</span>
+        <span>{{ site.name }}. {{ footerContent.rights }}</span>
+        <span>{{ footerContent.demoNote }}</span>
       </div>
     </div>
   </footer>

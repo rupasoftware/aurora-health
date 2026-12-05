@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import PageBreadcrumbs from '../../shared/ui/Breadcrumbs.vue'
 import { site } from '../../app/config/site.js'
-import { articles } from './content.js'
+import { articles, blogSections } from './content.js'
 import { articleSections } from './articleSections.js'
 
 defineOptions({ name: 'ArticlePage' })
@@ -12,7 +12,7 @@ const { id } = defineProps({ id: { type: String, required: true } })
 // Resolve the article metadata and its long-form sections.
 const article = computed(() => articles.find((item) => item.id === id))
 const sections = computed(() => articleSections[id])
-const parent = { to: '/blog', label: 'Blog' }
+const parent = { to: '/blog', label: blogSections.parentLabel }
 </script>
 
 <template>
@@ -22,7 +22,7 @@ const parent = { to: '/blog', label: 'Blog' }
         <PageBreadcrumbs :current="article.title" :parent="parent" />
         <h1>{{ article.title }}</h1>
         <p class="home-lead">{{ article.summary }}</p>
-        <p class="editorial-post-byline">Por {{ site.name }}</p>
+        <p class="editorial-post-byline">{{ blogSections.bylinePrefix }}{{ site.name }}</p>
       </header>
       <img
         class="editorial-post-cover"

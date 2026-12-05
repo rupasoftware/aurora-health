@@ -1,7 +1,7 @@
 <script setup>
 import InnerPageHeader from '../../shared/ui/PageHeader.vue'
 import Questions from './Questions.vue'
-import { faqHeader, faqQuestions } from './content.js'
+import { faqHeader, faqQuestions, faqUi } from './content.js'
 
 defineOptions({ name: 'FaqPage' })
 </script>
@@ -10,7 +10,7 @@ defineOptions({ name: 'FaqPage' })
   <main id="home-content">
     <InnerPageHeader v-bind="faqHeader" />
     <!-- Full FAQ list, including the questions reused from the home page. -->
-    <section class="editorial-policy-section" aria-label="Perguntas e respostas">
+    <section class="editorial-policy-section" :aria-label="faqUi.listLabel">
       <div class="home-wrap editorial-faq">
         <Questions :questions="faqQuestions" />
       </div>
