@@ -1,50 +1,50 @@
 export const homeHero = {
-  label: 'Clínica fictícia com várias especialidades',
-  title: 'Atendimento especializado',
-  emphasis: 'perto de casa',
-  description: 'Consultas, diagnósticos e fisioterapia para toda a família, em uma clínica.',
+  label: 'Clínica multidisciplinar em São Paulo',
+  title: 'Cuidado integral',
+  emphasis: 'para toda a família',
+  description: 'Consultas médicas, exames diagnósticos e fisioterapia em um só lugar, com atendimento humanizado.',
   careTypes: [
-    { icon: 'fa-stethoscope', label: 'Consultas' },
-    { icon: 'fa-flask', label: 'Diagnósticos' },
+    { icon: 'fa-stethoscope', label: 'Consultas médicas' },
+    { icon: 'fa-flask', label: 'Exames laboratoriais' },
     { icon: 'fa-plus-square-o', label: 'Fisioterapia' },
   ],
 }
 
 export const homeAbout = {
   label: 'Sobre a Aurora Health',
-  title: 'Uma clínica para toda a família',
-  description: 'A Aurora Health é uma clínica fictícia com várias especialidades em São Paulo (SP). Conheça os serviços e os perfis médicos ilustrativos.',
+  title: 'Uma clínica para cada etapa da vida',
+  description: 'A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, em São Paulo. Oferece atendimento desde pediatria até geriatria, com foco em acolhimento e qualidade.',
   features: [
-    { icon: 'fa-users', label: 'Perfis médicos da amostra' },
-    { icon: 'fa-medkit', label: 'Diretório de especialidades' },
-    { icon: 'fa-calendar-o', label: 'Informação clínica' },
+    { icon: 'fa-users', label: 'Equipe médica qualificada' },
+    { icon: 'fa-medkit', label: '+10 especialidades' },
+    { icon: 'fa-calendar-o', label: 'Agendamento facilitado' },
   ],
 }
 
 export const homeServices = {
   label: 'Nossos serviços',
-  title: 'Cuidado integral, tudo em um só lugar',
-  description: 'Acesse as especialidades de amostra no diretório da clínica.',
+  title: 'Saúde completa em um só lugar',
+  description: 'Conheça as especialidades médicas, exames e serviços de reabilitação da Aurora Health.',
 }
 
 export const visitSteps = [
-  { icon: 'fa-calendar-o', title: 'Escolha o serviço', description: 'Encontre a especialidade que atende à sua necessidade.' },
-  { icon: 'fa-comment-o', title: 'Entre em contato', description: 'Tire dúvidas e saiba como consultar a disponibilidade.' },
-  { icon: 'fa-user-md', title: 'Realize a consulta', description: 'Converse com o profissional sobre suas necessidades.' },
-  { icon: 'fa-heartbeat', title: 'Acompanhe seu cuidado', description: 'Siga as orientações e combine o acompanhamento, se necessário.' },
+  { icon: 'fa-calendar-o', title: 'Escolha a especialidade', description: 'Encontre o médico certo para a sua necessidade.' },
+  { icon: 'fa-comment-o', title: 'Tire suas dúvidas', description: 'Envie uma mensagem ou ligue para a clínica.' },
+  { icon: 'fa-user-md', title: 'Realize sua consulta', description: 'Compareça ao consultório no dia e horário marcados.' },
+  { icon: 'fa-heartbeat', title: 'Acompanhe seu tratamento', description: 'Siga as orientações e retorne para reavaliação.' },
 ]
 
 export const reviews = [
   {
-    quote: '“A apresentação da clínica me ajudou a entender quais serviços estão disponíveis.”',
-    author: 'Visitante Exemplo 01',
+    quote: '“Fui muito bem atendido na ortopedia. O Dr. Carlos explicou tudo com clareza.”',
+    author: 'Marcos Vinícius S.',
   },
   {
-    quote: '“O catálogo facilitou a busca pelas especialidades.”',
-    author: 'Visitante Exemplo 02',
+    quote: '“A Dra. Fernanda é ótima com crianças. Meu filho saiu da consulta tranquilo.”',
+    author: 'Patrícia L. M.',
   },
   {
-    quote: '“Encontrei com facilidade o horário de atendimento e o endereço de e-mail.”',
-    author: 'Visitante Exemplo 03',
+    quote: '“Excelente atendimento em cardiologia. Recomendo a todos.”',
+    author: 'Roberto A. C.',
   },
 ]

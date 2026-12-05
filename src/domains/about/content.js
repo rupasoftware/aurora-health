@@ -3,15 +3,15 @@ export const imagePlaceholder = '/medics/placeholders/home-landscape.png'
 export const aboutHeader = {
   title: 'Sobre a Aurora Health',
   current: 'Sobre nós',
-  description: 'Uma clínica fictícia com várias especialidades, onde toda a família pode conhecer os serviços e a equipe de saúde.',
+  description: 'Conheça nossa história, missão e a equipe de profissionais que cuidam da sua saúde.',
 }
 
 export const aboutStory = {
-  label: 'A clínica',
-  title: 'Cuidar de toda a família',
+  label: 'Quem somos',
+  title: 'Saúde de qualidade, perto de você',
   paragraphs: [
-    'O diretório amostral reúne consultas especializadas, serviços de diagnóstico e fisioterapia. Cada página de especialidade mostra como pode ser uma visita de exemplo.',
-    'Visite a página de contato para o horário de atendimento, detalhes da clínica e perguntas gerais.',
+    'A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, em São Paulo. Unimos diferentes especialidades médicas em um só lugar para atender pacientes de todas as idades, desde crianças até idosos.',
+    'Nosso objetivo é oferecer atendimento acolhedor, exames diagnósticos precisos e acompanhamento contínuo, sempre com foco no bem-estar e na qualidade de vida de cada paciente.',
   ],
 }
 
@@ -19,59 +19,59 @@ export const guideLinks = [
   {
     to: '/servicos',
     icon: 'fa-heartbeat',
-    title: 'Explore as especialidades',
-    description: 'Navegue pelos serviços de atendimento e diagnóstico ilustrativos da clínica.',
+    title: 'Conheça nossas especialidades',
+    description: 'Veja todas as áreas médicas atendidas pela clínica, de cardiologia a fisioterapia.',
     action: 'Ver especialidades',
   },
   {
     to: '/medicos',
     icon: 'fa-user-md',
-    title: 'Conheça a equipe de demonstração',
-    description: 'Encontre perfis médicos fictícios e suas especialidades.',
+    title: 'Conheça nossa equipe',
+    description: 'Confira os perfis dos médicos, formações e áreas de atuação de cada profissional.',
     action: 'Ver equipe',
   },
   {
     to: '/contato',
     icon: 'fa-envelope-o',
-    title: 'Fale com a clínica',
-    description: 'Encontre o horário de atendimento e veja como entrar em contato com a clínica por e-mail.',
+    title: 'Entre em contato',
+    description: 'Tire dúvidas, solicite informações ou marque uma visita pela nossa página de contato.',
     action: 'Ver contato',
   },
 ]
 
 export const principles = [
-  { icon: 'fa-bullseye', title: 'Missão', description: 'Oferecer um atendimento acolhedor e acessível para toda a família.' },
-  { icon: 'fa-eye', title: 'Visão', description: 'Conectar diferentes especialidades para cuidar da saúde de forma integrada.' },
-  { icon: 'fa-heart-o', title: 'Valores', description: 'Agir com ética, respeito e responsabilidade em cada etapa do cuidado.' },
+  { icon: 'fa-bullseye', title: 'Missão', description: 'Promover saúde e bem-estar com atendimento médico acessível, humanizado e de excelência.' },
+  { icon: 'fa-eye', title: 'Visão', description: 'Ser referência em cuidado multidisciplinar, integrando diferentes especialidades para a saúde da família.' },
+  { icon: 'fa-heart-o', title: 'Valores', description: 'Respeito, ética, empatia e responsabilidade em cada atendimento realizado.' },
 ]
 
 export const commitments = [
-  { icon: 'fa-users', title: 'Atendimento multidisciplinar', description: 'Diferentes especialidades reunidas em um só lugar.' },
-  { icon: 'fa-heartbeat', title: 'Cuidado humanizado', description: 'Atenção às necessidades individuais de cada paciente.' },
-  { icon: 'fa-shield', title: 'Segurança e responsabilidade', description: 'Boas práticas e atenção à qualidade do atendimento.' },
-  { icon: 'fa-wheelchair', title: 'Acolhimento e acessibilidade', description: 'Espaços pensados para receber todos com conforto e respeito.' },
+  { icon: 'fa-users', title: 'Atendimento multidisciplinar', description: 'Mais de 10 especialidades médicas reunidas em um único espaço.' },
+  { icon: 'fa-heartbeat', title: 'Cuidado humanizado', description: 'Escuta ativa e atenção individualizada para cada paciente e sua história.' },
+  { icon: 'fa-shield', title: 'Segurança e qualidade', description: 'Protocolos de atendimento baseados em evidências e boas práticas médicas.' },
+  { icon: 'fa-wheelchair', title: 'Acessibilidade', description: 'Clínica preparada para receber todos com conforto, dignidade e respeito.' },
 ]
 
 export const steps = [
-  { title: 'Conheça os serviços', description: 'Encontre a especialidade adequada para a sua necessidade.' },
-  { title: 'Entre em contato', description: 'Esclareça suas dúvidas com a clínica.' },
-  { title: 'Receba orientações', description: 'Conheça os próximos passos para se preparar para o atendimento.' },
+  { title: 'Escolha a especialidade', description: 'Identifique qual médico atende a sua necessidade de saúde.' },
+  { title: 'Entre em contato', description: 'Envie uma mensagem ou ligue para tirar dúvidas e marcar consulta.' },
+  { title: 'Compareça ao consultório', description: 'Leve documentos, exames anteriores e chegue com 15 minutos de antecedência.' },
 ]
 
 export const photos = [
   {
     caption: 'Recepção',
     icon: 'fa-user',
-    description: 'Um espaço de acolhimento desde a chegada.',
+    description: 'Espaço de acolhimento desde a sua chegada.',
   },
   {
-    caption: 'Consultório',
+    caption: 'Consultório médico',
     icon: 'fa-stethoscope',
-    description: 'Ambiente reservado para consultas e avaliações.',
+    description: 'Ambiente privativo para consultas e avaliações médicas.',
   },
   {
     caption: 'Sala de espera',
     icon: 'fa-clock-o',
-    description: 'Conforto e tranquilidade antes da consulta.',
+    description: 'Conforto e tranquilidade enquanto você aguarda sua consulta.',
   },
 ]

@@ -1,269 +1,254 @@
 export const serviceDetails = {
   35: {
     overview: [
-      'Este exemplo de serviços agrupa as preocupações de orelha, nariz e garganta em um lugar. Os visitantes podem ver que tipos de perguntas a especialidade cobre antes de entrar em contato com a clínica.',
+      'A Otorrinolaringologia cuida de ouvido, nariz e garganta em um só lugar. Você pode entender melhor os tipos de queixas atendidas antes de marcar uma consulta.',
     ],
     topics: [
       {
-        title: 'Preocupações com o ouvido e audição',
-        description:
-          'Perguntar sobre consultas relacionadas ao desconforto auditivo, alterações auditivas ou acompanhamento.',
+        title: 'Dor de ouvido e perda auditiva',
+        description: 'Consulte sobre zumbido, infecções de ouvido, dificuldade para ouvir e acompanhamento com fonoaudiólogo.',
       },
       {
-        title: 'Preocupações nasais e sinusais',
-        description: 'Encontre informações sobre visitas para problemas nasais ou sinusais em curso.',
+        title: 'Sinusite e problemas nasais',
+        description: 'Informações sobre obstrução nasal, rinite, sinusite e outras condições das fossas nasais.',
       },
       {
-        title: 'Preocupações com a garganta e com a voz',
-        description:
-          'Pergunte quais tipos de consulta cobrem as preocupações de garganta, deglutição ou voz.',
+        title: 'Dor de garganta e rouquidão',
+        description: 'Pergunte sobre faringite, amigdalite, problemas de voz e dificuldade para engolir.',
       },
     ],
     audience: 'Crianças e adultos',
-    enquiry: 'Pergunte quais faixas etárias e tipos de Otorrinolaringologia visitam a clínica.',
+    enquiry: 'Pergunte quais faixas etárias atendemos e se é necessário encaminhamento médico.',
     doctorIds: [],
     relatedIds: ['38', '41', '43'],
   },
   36: {
     overview: [
-      'Este exemplo de serviço abrange as primeiras visitas e acompanhamentos para questões de pele, cabelo e unhas. Ele dá aos pacientes uma visão geral do que eles podem discutir com a clínica.',
+      'A Dermatologia atende primeiras visitas e acompanhamentos para pele, cabelo e unhas. Veja abaixo os principais tópicos que podem ser abordados na consulta.',
     ],
     topics: [
       {
-        title: 'Perturbações da pele',
-        description: 'Pergunte sobre consultas para alterações ou preocupações em curso envolvendo a pele.',
+        title: 'Doenças de pele',
+        description: 'Consulte sobre acne, eczema, psoríase, dermatite e outras alterações cutâneas.',
       },
       {
-        title: 'Preocupações com o cabelo e couro cabeludo',
-        description: 'Encontre informações sobre visitas focadas na saúde do cabelo ou couro cabeludo.',
+        title: 'Queda de cabelo e couro cabeludo',
+        description: 'Informações sobre alopecia, caspa, seborreia e cuidados capilares.',
       },
       {
-        title: 'Visitas de unhas e de acompanhamento',
-        description: 'Pergunte como a clínica lida com preocupações de unhas ou uma revisita.',
+        title: 'Unhas e micoses',
+        description: 'Pergunte sobre micoses de unha, micoses de pele e tratamentos antifúngicos.',
       },
     ],
     audience: 'Adolescentes e adultos',
-    enquiry: 'Pergunte se relatórios anteriores ou uma lista de produtos já utilizados seriam úteis.',
+    enquiry: 'Leve exames anteriores ou uma lista de produtos de skincare que já utiliza.',
     doctorIds: ['14'],
     relatedIds: ['41', '38', '43'],
   },
   37: {
     overview: [
-      'Este exemplo de serviço mostra como uma clínica pode apresentar consultas de saúde cardíaca e consultas de acompanhamento, incluindo espaço para um paciente discutir avaliações prévias e perguntas sobre cuidados em andamento.',
+      'A Cardiologia oferece consulta para avaliação do coração, controle da pressão arterial e prevenção de infarto e AVC. Você pode levar exames anteriores para reavaliação.',
     ],
     topics: [
       {
         title: 'Consulta cardiológica',
-        description: 'Discuta preocupações e questões sobre saúde cardiovascular.',
+        description: 'Avaliação de dor no peito, palpitações, falta de ar e fatores de risco cardiovascular.',
       },
       {
-        title: 'Acompanhamento da pressão arterial',
-        description: 'Reveja questões sobre a monitorização ou acompanhamento da pressão arterial existente.',
+        title: 'Controle da pressão arterial',
+        description: 'Acompanhamento da hipertensão, ajuste de medicamentos e medidas preventivas.',
       },
       {
-        title: 'Avaliações anteriores',
-        description:
-          'Discuta resultados anteriores e como a clínica organiza as consultas de acompanhamento.',
+        title: 'Reavaliação de exames',
+        description: 'Leve ecocardiograma, teste de esforço, Holter e outros exames para interpretação.',
       },
     ],
     audience: 'Adultos e idosos',
-    enquiry:
-      'Pergunte quais tipos de consultas estão disponíveis e se os relatórios anteriores são úteis para sua visita.',
+    enquiry: 'Leve resultados de exames anteriores e lista de medicamentos em uso.',
     doctorIds: ['20'],
     relatedIds: ['41', '43', '47'],
   },
   38: {
     overview: [
-      'Este serviço de exemplo é para famílias que procuram informações sobre visitas de saúde da criança, crescimento e desenvolvimento, ou acompanhamento de cuidados.',
+      'A Pediatria acompanha crianças e adolescentes desde o nascimento até a fase adulta jovem, com foco em vacinação, crescimento, desenvolvimento e doenças infantis.',
     ],
     topics: [
       {
-        title: 'Consultas de rotina à saúde da criança',
-        description: 'Discuta perguntas gerais sobre a saúde da criança com a equipe de saúde.',
+        title: 'Consultas de rotina infantil',
+        description: 'Avaliação do desenvolvimento, vacinas em dia, alimentação e sono da criança.',
       },
       {
         title: 'Crescimento e desenvolvimento',
-        description:
-          'Pergunte sobre visitas focadas no desenvolvimento e preocupações relacionadas com a idade.',
+        description: 'Acompanhamento de marcos do desenvolvimento, comportamento e aprendizagem.',
       },
       {
-        title: 'Acompanhamento de recém-nascidos e adolescentes',
-        description: 'Descubra como a clínica organiza visitas em diferentes idades.',
+        title: 'Recém-nascidos e adolescentes',
+        description: 'Cuidados específicos para bebês de colo e saúde do adolescente.',
       },
     ],
     audience: 'Crianças, adolescentes e seus cuidadores',
-    enquiry: 'Pergunte que grupos de idade a clínica vê e se é útil trazer um registro de saúde existente.',
+    enquiry: 'Leve a caderneta de vacinação e o prontuário da criança, se tiver.',
     doctorIds: ['12'],
     relatedIds: ['41', '35', '43'],
   },
   39: {
     overview: [
-      'Este exemplo mostra como uma consulta ortopédica pode ajudar a organizar questões sobre mobilidade, problemas nas articulações, acompanhamento de lesões e avaliações anteriores.',
+      'A Ortopedia trata de ossos, articulações, lesões esportivas, fraturas e problemas de coluna e mobilidade. Você pode levar exames de imagem para a consulta.',
     ],
     topics: [
       {
-        title: 'Consultas sobre articulações e mobilidade',
-        description: 'Discuta questões sobre movimento, rigidez ou problemas nas articulações.',
+        title: 'Dor nas articulações e mobilidade',
+        description: 'Avaliação de artrose, artrite, dor no joelho, quadril, ombro e rigidez articular.',
       },
       {
-        title: 'Acompanhamento das lesões esportivas',
-        description: 'Pergunte sobre visitas para uma lesão esportiva existente ou discussão de recuperação.',
+        title: 'Lesões esportivas',
+        description: 'Tratamento de entorses, distensões, lesões de ligamentos e tendões.',
       },
       {
-        title: 'Acompanhamento da fratura e da coluna vertebral',
-        description:
-          'Encontre informações sobre consultas para avaliações prévias de fratura ou coluna vertebral.',
+        title: 'Fraturas e coluna vertebral',
+        description: 'Acompanhamento de fraturas, hérnia de disco, escoliose e problemas de coluna.',
       },
     ],
     audience: 'Adultos e idosos',
-    enquiry:
-      'Pergunte se deve trazer documentos de imagem ou de referência e onde entrar se precisar de acesso acessível.',
+    enquiry: 'Leve radiografias, ressonâncias ou tomografias que já tenha feito.',
     doctorIds: ['11'],
     relatedIds: ['47', '42', '41'],
   },
   40: {
     overview: [
-      'Esse exemplo de serviço apresenta as consultas de saúde da mulher em diferentes fases da vida, incluindo perguntas gerais de ginecologia e informações sobre o acompanhamento da gravidez.',
+      'A Ginecologia e Obstetrícia acompanha a saúde da mulher em todas as fases da vida, com consultas de rotina, planejamento familiar, pré-natal e menopausa.',
     ],
     topics: [
       {
         title: 'Consultas ginecológicas',
-        description: 'Encontre informações sobre a saúde geral das mulheres e preocupações menstruais.',
+        description: 'Exame preventivo (Papanicolau), saúde menstrual, infecções e anticoncepção.',
       },
       {
-        title: 'Visitas relacionadas com a gravidez',
-        description: 'Pergunte sobre os tipos de acompanhamento da gravidez nas listas clínicas.',
+        title: 'Acompanhamento da gravidez',
+        description: 'Pré-natal, ultrassonografias, planejamento do parto e pós-parto.',
       },
       {
-        title: 'Discussão sobre saúde reprodutiva',
-        description: 'Explore perguntas gerais sobre a fertilidade ou consultas pré-concepcionais.',
+        title: 'Saúde reprodutiva',
+        description: 'Fertilidade, planejamento familiar e aconselhamento pré-concepcional.',
       },
     ],
     audience: 'Adolescentes e adultos',
-    enquiry:
-      'Pergunte que tipo de visita se encaixa em sua pergunta e quais registros anteriores podem ser úteis.',
+    enquiry: 'Leve exames anteriores e anote a data da última menstruação.',
     doctorIds: ['18', '34'],
     relatedIds: ['38', '43', '41'],
   },
   41: {
     overview: [
-      'Este exemplo de serviço é um ponto de partida para perguntas gerais de saúde do adulto e coordenação com outras especialidades. Também ilustra como o acompanhamento contínuo do diabetes pode aparecer em um diretório clínico.',
+      'A Medicina da Família é o ponto de partida para cuidados gerais de saúde do adulto, prevenção de doenças e coordenação com outras especialidades. Inclui acompanhamento de diabetes e hipertensão.',
     ],
     topics: [
       {
         title: 'Consultas gerais de saúde',
-        description: 'Discuta preocupações comuns de saúde e perguntas sobre o acompanhamento.',
+        description: 'Check-up anual, avaliação de sintomas e encaminhamento para especialistas.',
       },
       {
         title: 'Cuidados preventivos',
-        description: 'Pergunte sobre consultas de rotina e quais serviços preventivos a clínica oferece.',
+        description: 'Exames de rotina, vacinas do adulto e orientações de estilo de vida saudável.',
       },
       {
-        title: 'Acompanhamento da diabetes',
-        description:
-          'Apresentar perguntas sobre o acompanhamento existente ou sobre as modalidades de acompanhamento em curso.',
+        title: 'Acompanhamento do diabetes',
+        description: 'Controle da glicemia, uso de insulina e medicamentos, e prevenção de complicações.',
       },
     ],
     audience: 'Adultos e idosos',
-    enquiry:
-      'Pergunte quais informações são úteis para uma visita inicial ou um acompanhamento para uma preocupação existente.',
+    enquiry: 'Leve resultados de exames de sangue recentes e lista de medicamentos.',
     doctorIds: ['13'],
     relatedIds: ['37', '43', '38'],
   },
   42: {
     overview: [
-      'Este exemplo de serviço descreve a consulta e o acompanhamento de pessoas que procuram informações sobre um encaminhamento cirúrgico e explica onde dirigir perguntas práticas antes de visitar.',
+      'A Cirurgia Geral avalia pacientes que precisam de procedimentos cirúrgicos, revisa encaminhamentos e orienta sobre o pós-operatório.',
     ],
     topics: [
       {
-        title: 'Primeiras consultas',
-        description: 'Pergunte como as revisões clínicas encaminhamentos e avaliações anteriores.',
+        title: 'Primeira consulta cirúrgica',
+        description: 'Avaliação de hérnias, vesícula, pele e outras condições que podem precisar de cirurgia.',
       },
       {
-        title: 'Preparação para uma discussão',
-        description: 'Descubra quais relatórios ou documentos a equipe cirúrgica solicita.',
+        title: 'Preparação para cirurgia',
+        description: 'Exames pré-operatórios, jejum, medicamentos a suspender e cuidados internos.',
       },
       {
-        title: 'Consultas de acompanhamento',
-        description: 'Pergunte como a clínica organiza o acompanhamento após um procedimento anterior.',
+        title: 'Pós-operatório',
+        description: 'Acompanhamento da cicatrização, retirada de pontos e retorno às atividades.',
       },
     ],
-    audience: 'Adultos com encaminhamento ou perguntas sobre consulta cirúrgica',
-    enquiry:
-      'Pergunte se é necessário um encaminhamento e quais os tipos de consulta cirúrgica que a clínica oferece.',
+    audience: 'Adultos com indicação de cirurgia ou encaminhamento médico',
+    enquiry: 'Leve o encaminhamento médico e exames que já tenha realizado.',
     doctorIds: [],
     relatedIds: ['39', '43', '41'],
   },
   43: {
     overview: [
-      'Esta entrada de diretório de exemplo explica os tipos de perguntas práticas que os pacientes podem fazer sobre os serviços de laboratório, incluindo horas de coleta e como os resultados são compartilhados.',
+      'O Laboratório coleta amostras para exames de sangue, urina e outros testes, com orientação sobre preparo e entrega de resultados.',
     ],
     topics: [
       {
-        title: 'Recolha de amostras',
-        description: 'Pergunte quais serviços de coleta estão disponíveis e onde eles acontecem.',
+        title: 'Coleta de amostras',
+        description: 'Horários de coleta, jejum necessário e onde realizar a coleta de sangue e urina.',
       },
       {
-        title: 'Pedidos de ensaio',
-        description:
-          'Confirmar se a clínica precisa de uma ordem ou encaminhamento para um teste específico.',
+        title: 'Pedidos de exames',
+        description: 'Confirme se é necessário pedido médico ou encaminhamento para cada exame.',
       },
       {
-        title: 'Resultados e acompanhamento',
-        description: 'Pergunte como os resultados são compartilhados e a quem contatar com perguntas.',
+        title: 'Resultado de exames',
+        description: 'Como acessar laudos, prazos de entrega e com quem falar sobre dúvidas nos resultados.',
       },
     ],
-    audience: 'Pessoas com perguntas laboratoriais ou um pedido de teste',
-    enquiry: 'Confirme as horas de coleta e quaisquer instruções específicas de teste com a clínica.',
+    audience: 'Pessoas com pedido de exames médicos',
+    enquiry: 'Confirme o horário de coleta e se precisa de jejum antes do exame.',
     doctorIds: [],
     relatedIds: ['41', '37', '40'],
   },
   46: {
     overview: [
-      'Este exemplo de serviço introduz consultas de saúde mental e os tipos de acompanhamento que um paciente pode solicitar à clínica.',
+      'A Psiquiatria atende adultos com queixas de ansiedade, depressão, transtornos de humor, estresse e insônia, com escuta acolhedora e plano de tratamento individualizado.',
     ],
     topics: [
       {
-        title: 'Consultas iniciais',
-        description: 'Pergunte o que a primeira conversa com um clínico geralmente inclui.',
+        title: 'Consulta inicial',
+        description: 'A primeira conversa investiga sintomas, histórico familiar e impactos na vida cotidiana.',
       },
       {
-        title: 'Preocupações de humor, estresse e sono',
-        description: 'Descubra quais os tipos de preocupações que a clínica aceita para consulta.',
+        title: 'Ansiedade, estresse e sono',
+        description: 'Tratamento de transtornos de ansiedade, estresse crônico e dificuldades para dormir.',
       },
       {
-        title: 'Apoio ao acompanhamento',
-        description: 'Pergunte como a clínica organiza conversas de acompanhamento e visitas de revisão.',
+        title: 'Acompanhamento terapêutico',
+        description: 'Ajuste de medicamentos, psicoterapia e revisão periódica do quadro clínico.',
       },
     ],
-    audience: 'Adultos em busca de informações sobre uma consulta de saúde mental',
-    enquiry:
-      'Pergunte sobre os formatos de consulta, disponibilidade clínica e o que esperar de uma primeira visita.',
+    audience: 'Adultos que buscam apoio em saúde mental',
+    enquiry: 'Pergunte sobre formatos de consulta presencial ou por telemedicina.',
     doctorIds: ['19'],
     relatedIds: ['41', '38', '47'],
   },
   47: {
     overview: [
-      'Este exemplo de serviço apresenta visitas de fisioterapia para pessoas que perguntam sobre movimento, recuperação ou como o acompanhamento de reabilitação é organizado.',
+      'A Fisioterapia oferece reabilitação para mobilidade, dor muscular, recuperação pós-cirúrgica e condições neurológicas, com avaliação funcional e plano de exercícios.',
     ],
     topics: [
       {
         title: 'Movimento e mobilidade',
-        description: 'Pergunte sobre avaliações para o movimento diário ou mobilidade funcional.',
+        description: 'Avaliação da marcha, equilíbrio, postura e limitações funcionais do dia a dia.',
       },
       {
-        title: 'Lesão e acompanhamento do procedimento',
-        description: 'Encontre informações sobre visitas de reabilitação após uma avaliação prévia.',
+        title: 'Lesões e pós-operatório',
+        description: 'Reabilitação após fraturas, cirurgias ortopédicas e lesões esportivas.',
       },
       {
-        title: 'Reabilitação em curso',
-        description:
-          'Pergunte como são organizadas as consultas de acompanhamento e as discussões de progresso.',
+        title: 'Reabilitação contínua',
+        description: 'Acompanhamento do progresso, exercícios em casa e alta do tratamento.',
       },
     ],
-    audience: 'Adultos e idosos com questões de mobilidade ou reabilitação',
-    enquiry:
-      'Pergunte se deve trazer uma nota de referência ou de reabilitação e confirmar informações de acessibilidade.',
+    audience: 'Adultos e idosos que precisam de reabilitação física',
+    enquiry: 'Leve laudo médico, exames de imagem e relatórios de fisioterapia anteriores, se houver.',
     doctorIds: [],
     relatedIds: ['39', '41', '42'],
   },

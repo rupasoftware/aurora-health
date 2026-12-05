@@ -1,38 +1,38 @@
 export const blogHeader = {
   title: 'Blog da clínica',
-  description: 'Guias práticos para encontrar informações clínicas, comparar especialidades e enviar um inquérito geral.',
+  description: 'Guias práticos para encontrar informações clínicas, comparar especialidades e tirar dúvidas antes da sua visita.',
 }
 
 export const articles = [
   {
     id: '7',
-    title: 'Como planejar uma visita de exemplo',
+    title: 'Como planejar sua primeira visita',
     summary:
-      'Use uma lista de verificação curta para encontrar detalhes práticos e escreva uma pergunta clara antes de uma visita.',
+      'Use uma lista de verificação curta para organizar documentos, anotar sintomas e escrever perguntas antes de chegar à clínica.',
   },
   {
     id: '9',
-    title: 'Onde encontrar informações sobre a clínica',
-    summary: 'Vá direto para o horário de atendimento, detalhes de contato ou uma resposta útil no FAQ.',
+    title: 'Onde encontrar informações da Aurora Health',
+    summary: 'Confira o horário de atendimento, endereço, telefones e respostas rápidas na seção de perguntas frequentes.',
   },
   {
     id: '12',
-    title: 'Como usar o formulário de contato',
-    summary: 'Escolha um tópico, adicione contexto opcional e reveja o rascunho em seu aplicativo de e-mail.',
+    title: 'Como preencher o formulário de contato',
+    summary: 'Escolha o assunto, adicione contexto sobre sua necessidade e veja como o rascunho de e-mail é preparado.',
   },
   {
     id: '10',
-    title: 'Como navegar pelo catálogo da clínica',
-    summary: 'Siga as ligações entre descrições de serviço e perfis médicos fictícios.',
+    title: 'Como navegar pelos serviços da clínica',
+    summary: 'Entenda a relação entre cada especialidade, os médicos responsáveis e os exames relacionados.',
   },
   {
     id: '11',
-    title: 'Como escolher uma especialidade',
-    summary: 'Compare o que cada serviço cobre, para quem é e quais outros serviços são relevantes.',
+    title: 'Como escolher a especialidade certa',
+    summary: 'Saiba qual médico procurar de acordo com seu sintoma, idade e histórico de saúde.',
   },
   {
     id: '14',
-    title: 'O que esperar na demonstração',
-    summary: 'Uma visita rápida ao site e as interações que você pode tentar com dados fictícios.',
+    title: 'O que esperar do site da Aurora Health',
+    summary: 'Conheça as páginas principais, como funciona o agendamento de dúvidas e quais informações estão disponíveis.',
   },
 ]

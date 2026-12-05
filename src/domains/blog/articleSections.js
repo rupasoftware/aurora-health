@@ -10,7 +10,7 @@ export const articleSections = {
             to: '/contato',
             text: 'Página de contato',
           },
-          ' traz o endereço de exemplo, horas e e-mail juntos. Nesta demonstração, esses detalhes são fictícios. Se você estiver planejando uma visita real, confirme a localização e as horas diretamente com o seu provedor. ',
+          ' traz o endereço, horários e e-mail da clínica em um só lugar. Se você estiver planejando uma visita, confirme a localização e os horários diretamente com a Aurora Health. ',
         ],
       ],
     },
@@ -28,7 +28,7 @@ export const articleSections = {
       title: 'Faça perguntas gerais por e-mail',
       paragraphs: [
         [
-          ' Para a demonstração, tente uma pergunta como “Onde posso encontrar o horário de atendimento?” Use as informações de contato de amostra e deixe de fora os detalhes médicos ou de identificação. O formulário abre um rascunho em seu aplicativo de e-mail. ',
+          ' Para começar, tente uma pergunta como “Qual o horário de atendimento da Aurora Health?” Use as informações de contato da clínica e evite incluir dados médicos pessoais ou documentos de identificação. O formulário prepara um rascunho em seu aplicativo de e-mail. ',
         ],
       ],
     },

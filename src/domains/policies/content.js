@@ -14,9 +14,9 @@ export const policies = {
     "title": "Aviso legal",
     "sections": [
       {
-        "title": "Conteúdo fictício",
+        "title": "Informações apresentadas",
         "parts": [
-          "A Aurora Health é um site demonstrativo. Os perfis, relatos e informações sobre os serviços são fictícios."
+          "As informações contidas neste site têm caráter educativo e informativo. Elas não substituem a consulta médica, o diagnóstico ou o tratamento prescrito por um profissional de saúde qualificado."
         ]
       }
     ]
@@ -36,38 +36,38 @@ export const policies = {
     "title": "Política de privacidade",
     "sections": [
       {
-        "title": "O que o formulário pede",
+        "title": "O que o formulário coleta",
         "parts": [
-          "O formulário pede um nome, um método de resposta e detalhes de contato, um tópico e uma mensagem. Você também pode selecionar uma especialidade ou médico e, se você escolher o telefone, um tempo de retorno preferido. Use detalhes fictícios ao testar."
+          "O formulário de contato solicita nome, método de contato preferido, telefone ou e-mail, assunto da mensagem e o texto da sua dúvida. Você também pode indicar uma especialidade ou médico de interesse."
         ]
       },
       {
         "title": "O que acontece com a sua mensagem",
         "parts": [
-          "Selecionar \"Abrir rascunho de e-mail\" passa os detalhes inseridos para o seu aplicativo de e-mail para preparar um rascunho. O site não envia a mensagem para um servidor web ou salvá-lo em um banco de dados do site. O destinatário mostrado no formulário é um endereço de demonstração."
+          "Ao clicar em “Abrir rascunho de e-mail”, as informações preenchidas são encaminhadas para o seu aplicativo de e-mail, que prepara uma mensagem pronta para envio. A Aurora Health não armazena esses dados em seus servidores nem os compartilha com terceiros."
         ]
       },
       {
-        "title": "O que o seu aplicativo de email pode guardar",
+        "title": "Responsabilidade do seu e-mail",
         "parts": [
-          "Seu aplicativo de e-mail pode salvar ou sincronizar o rascunho de acordo com suas configurações. Você pode editá-lo ou descartá-lo lá. Se você optar por enviá-lo, seu provedor de e-mail lida com a entrega sob seus próprios termos e configurações de privacidade."
+          "O rascunho gerado fica disponível no seu aplicativo de e-mail. Você pode editá-lo, enviar ou descartá-lo. O envio final é feito por meio do seu provedor de e-mail, sob seus próprios termos de uso e política de privacidade."
         ]
       },
       {
-        "title": "Cookies e registros de servidores",
+        "title": "Cookies e dados de navegação",
         "parts": [
-          "A demonstração não define cookies de rastreamento ou inclui scripts de análise. O servidor web pode registrar pedidos básicos, como a página solicitada, tempo de solicitação e endereço IP. O formulário de contato não envia seu conteúdo para esse servidor."
+          "O site não utiliza cookies de rastreamento nem scripts de análise de terceiros. O servidor pode registrar dados técnicos básicos de navegação, como páginas acessadas e horário de requisição, exclusivamente para fins de operação e segurança."
         ]
       },
       {
-        "title": "Informações que devem ficar de fora",
+        "title": "O que não enviar pelo formulário",
         "parts": [
-          "Manter perguntas gerais e deixar de fora sintomas, registros médicos, resultados de exames, documentos de identidade e informações de pagamento ",
+          "Não inclua prontuários médicos, resultados de exames, documentos de identidade (RG, CPF), carteirinhas de convênio ou dados bancários na mensagem. Mantenha o conteúdo restrito a dúvidas gerais sobre atendimento e especialidades. Leia nossos ",
           {
             "to": "/termos-e-condicoes",
             "text": "Termos e condições"
           },
-          "."
+          " para mais informações."
         ]
       }
     ]
@@ -87,48 +87,48 @@ export const policies = {
     "title": "Termos e condições",
     "sections": [
       {
-        "title": "Objetivo do site",
+        "title": "Sobre a clínica",
         "parts": [
-          "A Aurora Health é o site de uma clínica fictícia com várias especialidades. Os perfis médicos, serviços, relatos de pacientes, dados de contato e horários são exemplos."
+          "A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, em São Paulo. As informações de contato, horários e endereço apresentadas no site correspondem à unidade física da clínica."
         ]
       },
       {
         "title": "Informações de saúde",
         "parts": [
-          "As descrições de serviço e artigos de blog são ilustrações gerais. Eles não fornecem um diagnóstico, plano de tratamento ou aconselhamento médico. Para questões de saúde pessoal, fale com um profissional de saúde qualificado. Em uma emergência, entre em contato com seus serviços de emergência locais."
+          "As descrições de serviços e artigos do blog são de caráter geral e educativo. Eles não fornecem diagnóstico, plano de tratamento ou aconselhamento médico. Para questões de saúde pessoal, consulte um profissional de saúde qualificado. Em caso de emergência, procure o serviço de emergência mais próximo."
         ]
       },
       {
-        "title": "Agendamentos e pagamentos",
+        "title": "Agendamentos",
         "parts": [
-          "O site não agenda compromissos, confirma disponibilidade, fornece consultas ou coleta de pagamentos. O exemplo horas e localização não correspondem a uma clínica que você pode visitar."
+          "O site permite o envio de mensagens e dúvidas por meio do formulário de contato. O agendamento de consultas é realizado por telefone ou diretamente na recepção da clínica."
         ]
       },
       {
-        "title": "Usar o formulário de contato",
+        "title": "Uso do formulário de contato",
         "parts": [
-          "A ",
+          "O ",
           {
             "to": "/contato#mensagem",
-            "text": "Formulário de contato"
+            "text": "formulário de contato"
           },
-          " cria um rascunho em seu aplicativo de e-mail com um destinatário de demonstração. Use dados fictícios e mantenha sua mensagem geral. Evite incluir registros médicos, documentos de identificação ou detalhes de pagamento."
+          " prepara um rascunho de e-mail em seu aplicativo. Não envie prontuários, laudos de exames, documentos de identificação ou dados bancários pelo formulário."
         ]
       },
       {
-        "title": "Privacidade e perguntas",
+        "title": "Privacidade e dúvidas",
         "parts": [
           "A ",
           {
             "to": "/politica-de-privacidade",
             "text": "Política de privacidade"
           },
-          " explica o que acontece com o seu rascunho e como o site é servido ",
+          " detalha como seus dados são tratados no rascunho de e-mail. Acesse a ",
           {
             "to": "/perguntas-frequentes",
             "text": "FAQ"
           },
-          " para perguntas comuns sobre o uso da demonstração."
+          " para esclarecer dúvidas comuns sobre o uso do site e da clínica."
         ]
       }
     ]

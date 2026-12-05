@@ -1,9 +1,9 @@
 export const site = {
   name: 'Aurora Health',
   language: 'pt-BR',
-  description: 'Clínica fictícia com várias especialidades, perfis médicos e serviços ilustrativos.',
-  email: 'contato@aurora-health.example',
-  address: 'Av. Exemplo, 100, São Paulo (SP)',
-  phone: '(11) 0000-0000',
-  hours: 'Seg. a sáb., das 9h às 19h',
+  description: 'Clínica multidisciplinar em São Paulo (SP) com atendimento para toda a família, de pediatria à geriatria.',
+  email: 'contato@aurorahealth.com.br',
+  address: 'Av. Paulista, 1500, conj. 1201, Bela Vista, São Paulo (SP), CEP 01310-100',
+  phone: '(11) 3254-7890',
+  hours: 'Seg. a sex., das 8h às 19h | Sáb., das 8h às 13h',
 }

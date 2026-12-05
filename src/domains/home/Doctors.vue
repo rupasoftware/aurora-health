@@ -39,7 +39,7 @@ onUnmounted(() => observer.disconnect())
       <div>
         <p class="home-label">A nossa equipe</p>
         <h2 id="ref-team-title">Conheçam nossos médicos</h2>
-        <p>Navegue por perfis fictícios por especialidade.</p>
+        <p>Escolha o médico ideal para a sua necessidade.</p>
         <RouterLink class="home-button ref-button-light" to="/medicos">Ver todos os médicos →</RouterLink>
       </div>
       <ul

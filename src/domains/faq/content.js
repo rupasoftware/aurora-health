@@ -1,13 +1,13 @@
 export const faqHeader = {
   "title": "Perguntas frequentes",
-  "description": "Encontre respostas sobre a Aurora Health, suas especialidades e como funciona o formulário de contato."
+  "description": "Encontre respostas sobre a Aurora Health, nossas especialidades e como funciona o formulário de contato."
 }
 
 export const visitQuestions = [
   {
     "question": "Quais são os horários de atendimento?",
     "answer": [
-      "Consulte o horário e o endereço ilustrativos na ",
+      "Consulte o horário e o endereço na ",
       {
         "to": "/contato#contact-details",
         "text": "página de contato"
@@ -16,20 +16,25 @@ export const visitQuestions = [
     ]
   },
   {
-    "question": "Preciso de agendamento prévio?",
+    "question": "Preciso marcar consulta antes de ir?",
     "answer": [
-      "O site apresenta uma clínica fictícia e suas especialidades. O ",
+      "O ",
       {
         "to": "/contato#mensagem",
         "text": "formulário de contato"
       },
-      " recebe perguntas gerais e prepara um rascunho de e-mail, sem agendar ou confirmar consultas."
+      " recebe dúvidas gerais e prepara um rascunho de e-mail. Para marcar consulta, entre em contato diretamente pelo telefone ou e-mail da clínica."
     ]
   },
   {
-    "question": "A clínica atende convênios?",
+    "question": "A clínica atende convênios médicos?",
     "answer": [
-      "A Aurora Health é uma clínica fictícia. A demonstração não inclui informações de cobertura de convênios."
+      "Atendemos particulares e alguns convênios. Entre em contato pelo ",
+      {
+        "to": "/contato",
+        "text": "formulário de contato"
+      },
+      " ou telefone para verificar se o seu plano é aceito."
     ]
   },
   {
@@ -40,51 +45,51 @@ export const visitQuestions = [
         "to": "/contato#mensagem",
         "text": "formulário de contato"
       },
-      ", escolha um assunto e escreva sua pergunta. Se quiser, indique a especialidade ou o profissional. Ao selecionar “Abrir rascunho de e-mail”, seu aplicativo abre a mensagem para revisão com um endereço fictício."
+      ", escolha o assunto e escreva sua pergunta. Pode indicar a especialidade ou o médico desejado. Ao clicar em “Abrir rascunho de e-mail”, seu aplicativo de e-mail abre a mensagem pronta para revisão."
     ]
   }
 ]
 
 export const faqQuestions = [
   {
-    "question": "A Aurora Health é uma clínica de verdade?",
+    "question": "A Aurora Health é uma clínica real?",
     "answer": [
-      "A Aurora Health é uma clínica fictícia. Os perfis médicos, dados da clínica e relatos de pacientes são ilustrativos."
+      "Sim. A Aurora Health é uma clínica multidisciplinar localizada na Av. Paulista, em São Paulo, atendendo pacientes de todas as idades."
     ]
   },
   {
-    "question": "Que especialidades posso explorar?",
+    "question": "Quais especialidades estão disponíveis?",
     "answer": [
       "O ",
       {
         "to": "/servicos",
         "text": "catálogo de serviços"
       },
-      " reúne 11 especialidades, incluindo cardiologia, pediatria, dermatologia, laboratório e fisioterapia. Cada página apresenta os principais temas e links para serviços relacionados."
+      " reúne 11 especialidades, incluindo cardiologia, pediatria, dermatologia, ginecologia, ortopedia, fisioterapia e outras. Cada página detalha os atendimentos oferecidos."
     ]
   },
   {
-    "question": "Onde encontro os perfis médicos?",
+    "question": "Como conhecer os médicos da clínica?",
     "answer": [
-      "Consulte a ",
+      "Acesse a ",
       {
         "to": "/medicos",
         "text": "equipe médica"
       },
-      " e escolha um perfil para ver o tempo de experiência, as áreas de atuação e o público atendido. Esses dados são ilustrativos."
+      " e veja o perfil de cada profissional, com formação, especialidade, tempo de experiência e áreas de atuação."
     ]
   },
   ...visitQuestions,
   {
-    "question": "O site cobra por alguma coisa?",
+    "question": "O site permite agendamento online?",
     "answer": [
-      "O site demonstrativo não cobra valores nem processa pagamentos on-line."
+      "Não. O site serve para tirar dúvidas e enviar mensagens. O agendamento de consultas é feito por telefone ou diretamente na clínica."
     ]
   },
   {
-    "question": "Que informações devo incluir em uma pergunta?",
+    "question": "Que informações devo incluir na mensagem?",
     "answer": [
-      "Faça perguntas gerais, como quais atendimentos uma especialidade oferece. Ao testar o formulário, use dados fictícios e evite incluir prontuários, resultados de exames ou outras informações pessoais."
+      "Descreva sua dúvida de forma geral, como qual especialidade procura ou sintomas leves. Evite enviar prontuários, laudos de exames ou documentos de identidade pelo formulário."
     ]
   }
 ]
