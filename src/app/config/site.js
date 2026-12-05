@@ -1,3 +1,4 @@
+// Central site settings shared by the layout and contact features.
 export const site = {
   name: 'Aurora Health',
   language: 'pt-BR',

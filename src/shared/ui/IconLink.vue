@@ -1,4 +1,6 @@
 <script setup>
+// Link card with an icon, title, description, and optional action label.
+// `compact` renders the horizontal list variant used on the home page.
 defineProps({
   to: { type: [String, Object], required: true },
   icon: { type: String, required: true },

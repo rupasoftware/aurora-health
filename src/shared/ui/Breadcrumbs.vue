@@ -1,5 +1,5 @@
 <script setup>
-
+// Props: the current page label and an optional parent link ({ to, label }).
 defineOptions({ name: 'PageBreadcrumbs' })
 defineProps({
   current: { type: String, required: true },

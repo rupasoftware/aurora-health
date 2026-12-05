@@ -1,3 +1,4 @@
+// Extended doctor profiles keyed by doctor id; related ids point to other doctors.
 export const doctorDetails = {
   11: {
     role: 'Ortopedista',

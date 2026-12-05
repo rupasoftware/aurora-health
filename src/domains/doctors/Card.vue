@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
+// Compact variant renders a RouterLink; the full variant renders an article.
 defineOptions({ name: 'DoctorCard' })
 const { doctor } = defineProps({
   doctor: { type: Object, required: true },

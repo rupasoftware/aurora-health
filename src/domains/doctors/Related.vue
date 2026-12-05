@@ -4,6 +4,7 @@ import { doctors } from './content.js'
 import DoctorCard from './Card.vue'
 import GridSection from '../../shared/ui/GridSection.vue'
 
+// Related doctor profiles resolved from a list of ids.
 defineOptions({ name: 'RelatedDoctors' })
 
 const { ids } = defineProps({

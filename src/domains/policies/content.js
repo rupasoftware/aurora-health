@@ -1,3 +1,4 @@
+// Policy pages keyed by slug; each section holds text and optional inline links.
 export const policies = {
   "cancellation": {
     "title": "Política de cancelamento",

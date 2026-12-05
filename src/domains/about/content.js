@@ -1,3 +1,4 @@
+// Static content for the About page (all copy is pt-BR).
 export const imagePlaceholder = '/medics/placeholders/home-landscape.png'
 
 export const aboutHeader = {

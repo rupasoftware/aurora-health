@@ -1,3 +1,4 @@
+// Service catalog used by navigation, the directory, and the contact context.
 export const servicesHeader = {
   title: 'Nossos serviços',
   current: 'Serviços',

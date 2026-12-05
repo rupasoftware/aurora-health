@@ -1,5 +1,5 @@
 <script setup>
-
+// Article summary card used by the blog listing.
 defineOptions({ name: 'ArticleCard' })
 defineProps({
   article: { type: Object, required: true },

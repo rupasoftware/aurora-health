@@ -1,9 +1,21 @@
+// Route table for the Aurora Health single-page application.
 import { services } from '../../domains/services/content.js'
 import { doctors } from '../../domains/doctors/content.js'
 import { articles } from '../../domains/blog/content.js'
 import { policies } from '../../domains/policies/content.js'
 
 const Policy = () => import('../../domains/policies/Policy.vue')
+
+// Policy pages share one component and layout; only the content object differs.
+function policyRoute(path, alias, policy) {
+  return {
+    path,
+    alias: [alias],
+    component: Policy,
+    props: { policy },
+    meta: { title: policy.title, bodyClass: 'demo-home demo-inner demo-editorial' },
+  }
+}
 
 export const routes = [
   {
@@ -12,6 +24,7 @@ export const routes = [
     component: () => import('../../domains/about/About.vue'),
     meta: { title: 'Sobre', bodyClass: 'demo-home demo-inner demo-aboutus' },
   },
+  // Detailed article pages, generated from the blog catalog.
   ...articles.map(({ id, title }) => ({
     path: '/blog/detalhes/' + id,
     alias: ['/blog/details/' + id],
@@ -25,26 +38,15 @@ export const routes = [
     component: () => import('../../domains/blog/Blog.vue'),
     meta: { title: 'Blog', bodyClass: 'demo-home demo-inner demo-editorial' },
   },
-  {
-    path: '/politica-de-cancelamento',
-    alias: ['/cancellation-policy'],
-    component: Policy,
-    props: { policy: policies.cancellation },
-    meta: { title: policies.cancellation.title, bodyClass: 'demo-home demo-inner demo-editorial' },
-  },
+  policyRoute('/politica-de-cancelamento', '/cancellation-policy', policies.cancellation),
   {
     path: '/contato',
     alias: ['/contactus', '/contact'],
     component: () => import('../../domains/contact/Contact.vue'),
     meta: { title: 'Contato', bodyClass: 'demo-home demo-inner demo-contactus' },
   },
-  {
-    path: '/aviso-legal',
-    alias: ['/disclaimer-policy'],
-    component: Policy,
-    props: { policy: policies.disclaimer },
-    meta: { title: policies.disclaimer.title, bodyClass: 'demo-home demo-inner demo-editorial' },
-  },
+  policyRoute('/aviso-legal', '/disclaimer-policy', policies.disclaimer),
+  // Detailed doctor pages, generated from the doctor catalog.
   ...doctors.map(({ id, label }) => ({
     path: '/medicos/detalhes/' + id,
     alias: ['/doctors/details/' + id],
@@ -70,27 +72,10 @@ export const routes = [
     component: () => import('../../domains/home/Home.vue'),
     meta: { title: 'Aurora Health', bodyClass: 'demo-home home-reference' },
   },
-  {
-    path: '/precos-e-pagamentos',
-    alias: ['/pricing-payment-flow'],
-    component: Policy,
-    props: { policy: policies.pricing },
-    meta: { title: policies.pricing.title, bodyClass: 'demo-home demo-inner demo-editorial' },
-  },
-  {
-    path: '/politica-de-privacidade',
-    alias: ['/privacy-policy'],
-    component: Policy,
-    props: { policy: policies.privacy },
-    meta: { title: policies.privacy.title, bodyClass: 'demo-home demo-inner demo-editorial' },
-  },
-  {
-    path: '/politica-de-reembolso',
-    alias: ['/refund-policy'],
-    component: Policy,
-    props: { policy: policies.refund },
-    meta: { title: policies.refund.title, bodyClass: 'demo-home demo-inner demo-editorial' },
-  },
+  policyRoute('/precos-e-pagamentos', '/pricing-payment-flow', policies.pricing),
+  policyRoute('/politica-de-privacidade', '/privacy-policy', policies.privacy),
+  policyRoute('/politica-de-reembolso', '/refund-policy', policies.refund),
+  // Detailed service pages, generated from the service catalog.
   ...services.map(({ id, label }) => ({
     path: '/servicos/detalhes/' + id,
     alias: ['/services/details/' + id],
@@ -104,11 +89,5 @@ export const routes = [
     component: () => import('../../domains/services/Services.vue'),
     meta: { title: 'Serviços', bodyClass: 'demo-home demo-inner demo-directory' },
   },
-  {
-    path: '/termos-e-condicoes',
-    alias: ['/terms-conditions'],
-    component: Policy,
-    props: { policy: policies.terms },
-    meta: { title: policies.terms.title, bodyClass: 'demo-home demo-inner demo-editorial' },
-  },
+  policyRoute('/termos-e-condicoes', '/terms-conditions', policies.terms),
 ]

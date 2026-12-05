@@ -10,9 +10,13 @@ defineOptions({ name: 'DoctorDetailsPage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
 const parent = { to: '/medicos', label: 'Médicos' }
+
+// Resolve the doctor, its extended profile, and the matching specialty.
 const doctor = computed(() => doctors.find((item) => item.id === id))
 const profile = computed(() => doctorDetails[id])
 const service = computed(() => services.find((item) => item.id === profile.value.specialtyId))
+
+// Static consultation facts shown in the sidebar.
 const facts = computed(() => [
   { icon: 'fa-calendar-o', label: 'Disponibilidade', text: profile.value.availability },
   { icon: 'fa-clock-o', label: 'Duração', text: profile.value.duration },
@@ -28,6 +32,7 @@ const facts = computed(() => [
       <div class="home-wrap">
         <PageBreadcrumbs :current="doctor.label" :parent="parent" />
         <article class="clinic-doctor-sheet" aria-labelledby="doctor-profile-title">
+          <!-- Header: portrait, role, languages, and contact action -->
           <header class="clinic-doctor-overview">
             <img
               class="clinic-doctor-portrait"
@@ -63,6 +68,7 @@ const facts = computed(() => [
             </div>
           </header>
           <div class="clinic-doctor-info">
+            <!-- Main profile content -->
             <div class="clinic-doctor-sections">
               <section>
                 <h2>Sobre o médico</h2>
@@ -96,6 +102,7 @@ const facts = computed(() => [
                 </ul>
               </section>
             </div>
+            <!-- Consultation facts -->
             <aside class="clinic-doctor-facts" aria-labelledby="consultation-details-title">
               <h2 id="consultation-details-title">Informações sobre a consulta</h2>
               <dl>
@@ -106,6 +113,7 @@ const facts = computed(() => [
               </dl>
             </aside>
           </div>
+          <!-- Patient quote -->
           <section class="clinic-doctor-feedback">
             <h2>Relatos de pacientes</h2>
             <figure>
@@ -113,6 +121,7 @@ const facts = computed(() => [
               <figcaption>Relato ilustrativo de paciente</figcaption>
             </figure>
           </section>
+          <!-- Link to the matching specialty page -->
           <RouterLink class="clinic-doctor-related" :to="'/servicos/detalhes/' + service.id">
             <span
               ><strong>{{ service.label }}</strong

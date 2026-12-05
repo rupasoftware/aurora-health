@@ -1,6 +1,8 @@
+// End-to-end navigation checks for the public site (Playwright).
 import { expect, test } from '@playwright/test'
 import { routes } from '../../src/app/router/routes.js'
 
+// Header links must stay usable from mobile to desktop widths.
 test('mantém os controles do cabeçalho dentro da tela em larguras estreitas', async ({ page }) => {
   for (const width of [320, 360, 768, 1024, 1200]) {
     await page.setViewportSize({ width, height: 900 })
@@ -12,7 +14,15 @@ test('mantém os controles do cabeçalho dentro da tela em larguras estreitas', 
     const contact = header.getByRole('link', { name: 'Envie uma pergunta' })
     await expect(contact).toBeInViewport({ ratio: 1 })
 
-    if (width >= 768) {
+    if (width < 768) {
+      await header.getByRole('button', { name: 'Abrir ou fechar o menu' }).click()
+      const currentLink = header.getByRole('link', { name: 'Início', exact: true })
+      await expect(currentLink).toHaveCSS('color', 'rgb(6, 69, 94)')
+      const aboutLink = header.getByRole('link', { name: 'Sobre nós', exact: true })
+      await expect(aboutLink).toHaveCSS('color', 'rgb(20, 44, 71)')
+      await aboutLink.hover()
+      await expect(aboutLink).toHaveCSS('color', 'rgb(6, 69, 94)')
+    } else {
       const firstLink = header.getByRole('link', { name: 'Início', exact: true })
       const lastLink = header.getByRole('link', { name: 'Fale conosco', exact: true })
       await expect(lastLink).toBeInViewport({ ratio: 1 })
@@ -38,6 +48,7 @@ test('mantém os controles do cabeçalho dentro da tela em larguras estreitas', 
   await expect(page).toHaveURL(/\/contato#mensagem$/)
 })
 
+// Every canonical route and alias must render content and load its assets.
 test('abre todas as rotas migradas com conteúdo e recursos', async ({ page }) => {
   test.setTimeout(90000)
   const failures = []
@@ -64,6 +75,7 @@ test('abre todas as rotas migradas com conteúdo e recursos', async ({ page }) =
   expect(failures).toEqual([])
 })
 
+// The services submenu should pre-fill the matching specialty in the contact form.
 test('abre uma especialidade pelo menu e preenche o contexto do formulário', async ({ page, isMobile }) => {
   await page.goto('/')
   if (isMobile) await page.getByRole('button', { name: 'Abrir ou fechar o menu' }).click()
@@ -93,6 +105,7 @@ test('abre uma especialidade pelo menu e preenche o contexto do formulário', as
   await expect(page.getByLabel('Seu telefone')).toBeEnabled()
 })
 
+// Reviews, gallery lightbox, and the doctor carousel on the home/about pages.
 test('alterna relatos, abre a galeria e navega pelos cartões de médicos', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
@@ -111,6 +124,7 @@ test('alterna relatos, abre a galeria e navega pelos cartões de médicos', asyn
   await expect(gallery).toBeHidden()
 })
 
+// Doctor profiles should preserve their context when navigating to contact.
 test('abre a equipe pelo menu e mantém o contexto do perfil ao navegar', async ({
   page,
   isMobile,
@@ -131,12 +145,14 @@ test('abre a equipe pelo menu e mantém o contexto do perfil ao navegar', async 
   await expect(page.getByLabel('Assunto')).toHaveValue('Médicos')
 })
 
+// Legacy English paths and hash anchors must keep working.
 test('preserva links legados com contexto e âncora de contato', async ({ page }) => {
   await page.goto('/contactus?doctor=12&specialty=38#contact-message')
   await expect(page.getByLabel('Profissional (opcional)')).toHaveValue('12')
   await expect(page.getByLabel('Especialidade (opcional)')).toHaveValue('38')
 })
 
+// Shared cards, header, and footer must stay consistent across pages.
 test('reutiliza cartões e mantém cabeçalho e rodapé consistentes entre páginas', async ({ page }) => {
   await page.goto('/')
   const footer = page.getByRole('contentinfo')
@@ -173,6 +189,7 @@ test('reutiliza cartões e mantém cabeçalho e rodapé consistentes entre pági
   await expect(footer).toHaveText(footerText)
 })
 
+// Home page visit steps and the FAQ preview links.
 test('apresenta as etapas de atendimento e as dúvidas frequentes na home', async ({ page }) => {
   await page.goto('/')
   const steps = page.getByRole('region', { name: 'Como funciona o atendimento' })
@@ -185,6 +202,7 @@ test('apresenta as etapas de atendimento e as dúvidas frequentes na home', asyn
   await expect(page.getByRole('heading', { level: 1, name: 'Perguntas frequentes' })).toBeVisible()
 })
 
+// Listing banners should lead to the message panel on the contact page.
 test('leva ao formulário pelos banners de serviços, médicos e blog', async ({ page }) => {
   for (const path of ['/servicos', '/medicos', '/blog']) {
     await page.goto(path)
@@ -195,6 +213,7 @@ test('leva ao formulário pelos banners de serviços, médicos e blog', async ({
   }
 })
 
+// Home cards and directory cards should point to the same detail pages.
 test('abre os mesmos destinos pelos cards da home e pelos diretórios', async ({ page }) => {
   await page.goto('/')
   const track = page.getByRole('list', { name: 'Perfis médicos ilustrativos' })

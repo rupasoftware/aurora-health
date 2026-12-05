@@ -11,6 +11,8 @@ defineOptions({ name: 'ServiceDetailsPage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
 const parent = { to: '/servicos', label: 'Serviços' }
+
+// Resolve the service, its extended details, and related catalog entries.
 const service = computed(() => services.find((item) => item.id === id))
 const details = computed(() => serviceDetails[id])
 const relatedServices = computed(() =>
@@ -31,6 +33,7 @@ const relatedServices = computed(() =>
         </RouterLink>
       </div>
     </InnerPageHeader>
+    <!-- Service overview, key topics, and sidebar facts -->
     <section class="clinic-service-content" aria-labelledby="service-overview">
       <div class="home-wrap clinic-service-content-grid">
         <div class="clinic-service-overview">

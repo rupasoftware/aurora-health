@@ -1,14 +1,23 @@
+// Global stylesheet entry point. Every partial is loaded exactly once with @use.
 @use "base/tokens";
 @use "legacy";
 @use "components";
+
+// Application layout
 @use "../../app/layout/layout";
 @use "../../app/layout/header";
 @use "../../app/layout/footer";
+
+// Home page
 @use "../../domains/home/home";
+
+// Shared inner-page header and directories
 @use "page-header";
 @use "../../domains/about/about-layout";
 @use "../../domains/contact/contact";
 @use "directory";
+
+// Domain-specific styles
 @use "../../domains/doctors/doctors";
 @use "../../domains/services/services";
 @use "../../domains/policies/policies";

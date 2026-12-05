@@ -11,13 +11,19 @@ const topBar = useTemplateRef('topBar')
 const menuBar = useTemplateRef('menuBar')
 const navigation = useTemplateRef('navigation')
 const menuButton = useTemplateRef('menuButton')
+
+// UI state for the mobile menu, the active submenu, and the sticky header.
 const menuOpen = shallowRef(false)
 const openSubmenu = shallowRef(null)
 const sticky = shallowRef(false)
 const menuHeight = shallowRef(0)
+
 const smallScreen = window.matchMedia('(max-width: 767px)')
+
+// AbortController lets us remove every global listener on unmount.
 const listeners = new AbortController()
 
+// Match both the canonical path and any alias used by the router.
 function isCurrent(path) {
   const current = route.matched[0]?.aliasOf?.path ?? route.path
   return path === '/' ? current === '/' : current === path || current.startsWith(path + '/')
@@ -25,6 +31,7 @@ function isCurrent(path) {
 
 function toggleMenu(open) {
   menuOpen.value = open
+  // Collapse any open submenu when the whole menu closes.
   if (!open) openSubmenu.value = null
 }
 
@@ -32,6 +39,7 @@ function toggleSubmenu(item) {
   openSubmenu.value = openSubmenu.value === item.id ? null : item.id
 }
 
+// Close a submenu when keyboard focus leaves its dropdown.
 function onFocusOut(event) {
   const dropdown = event.target.closest('.dropdown')
   if (dropdown?.dataset.submenu === openSubmenu.value && !dropdown.contains(event.relatedTarget)) {
@@ -42,6 +50,7 @@ function onFocusOut(event) {
 function onEscape(event) {
   if (event.key !== 'Escape') return
   if (openSubmenu.value) {
+    // Return focus to the trigger so keyboard users keep their place.
     navigation.value.querySelector('#' + openSubmenu.value + '-toggle')?.focus()
     openSubmenu.value = null
   } else if (menuOpen.value) {
@@ -50,15 +59,21 @@ function onEscape(event) {
   }
 }
 
+// Keep the sticky header and the spacer height in sync with the real layout.
 function updateHeader() {
   sticky.value = window.scrollY > topBar.value.offsetHeight
   menuHeight.value = menuBar.value.offsetHeight
 }
 
+// Close the mobile menu whenever the route changes.
 watch(
   () => route.fullPath,
   () => toggleMenu(false),
 )
+
+function onOutsideClick(event) {
+  if (!navigation.value.contains(event.target)) toggleMenu(false)
+}
 
 onMounted(() => {
   const { signal } = listeners
@@ -66,13 +81,7 @@ onMounted(() => {
   window.addEventListener('resize', updateHeader, { signal })
   smallScreen.addEventListener('change', () => toggleMenu(false), { signal })
   document.addEventListener('keydown', onEscape, { signal })
-  document.addEventListener(
-    'click',
-    (event) => {
-      if (!navigation.value.contains(event.target)) toggleMenu(false)
-    },
-    { signal },
-  )
+  document.addEventListener('click', onOutsideClick, { signal })
   updateHeader()
 })
 
@@ -80,6 +89,7 @@ onUnmounted(() => listeners.abort())
 </script>
 
 <template>
+  <!-- Top contact bar: address, email, phone, and opening hours. -->
   <section ref="topBar" class="top-bar-area">
     <div class="container">
       <div class="row">
@@ -94,14 +104,15 @@ onUnmounted(() => listeners.abort())
         </div>
         <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
           <ul class="pull-right mb-0">
-            <li class="blink_me">
-              <RouterLink class="rp1" to="/sobre">{{ site.hours }}</RouterLink>
+            <li>
+              <RouterLink class="top-bar-hours" to="/sobre">{{ site.hours }}</RouterLink>
             </li>
           </ul>
         </div>
       </div>
     </div>
   </section>
+  <!-- Main navigation: becomes sticky after scrolling past the top bar. -->
   <section ref="menuBar" class="mainmenu-area stricky h-86" :class="{ 'stricky-fixed': sticky }">
     <div class="container">
       <div class="row">

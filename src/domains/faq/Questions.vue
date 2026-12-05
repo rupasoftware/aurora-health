@@ -1,4 +1,5 @@
 <script setup>
+// Renders a list of FAQ items; each answer may contain inline links.
 defineOptions({ name: 'FaqQuestions' })
 
 defineProps({

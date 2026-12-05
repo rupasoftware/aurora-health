@@ -12,6 +12,7 @@ defineOptions({ name: 'ContactPage' })
     <InnerPageHeader v-bind="contactHeader" />
     <section class="clinic-contact-section" aria-labelledby="contact-details">
       <div class="home-wrap clinic-contact-grid">
+        <!-- Clinic details pulled from the shared site configuration -->
         <section class="clinic-contact-info">
           <p class="home-label">Informação clínica</p>
           <h2 id="contact-details">Planeje sua visita</h2>
@@ -26,6 +27,7 @@ defineOptions({ name: 'ContactPage' })
             </li>
           </ul>
         </section>
+        <!-- Message panel: the form only prepares an email draft -->
         <section class="clinic-contact-panel" id="mensagem" aria-labelledby="contact-message-title">
           <h2 id="contact-message-title">Envie uma pergunta</h2>
           <p id="contact-demo-note">

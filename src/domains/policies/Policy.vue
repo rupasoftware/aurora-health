@@ -1,6 +1,7 @@
 <script setup>
 import PageHeader from '../../shared/ui/PageHeader.vue'
 
+// Generic policy page; the `policy` prop supplies the title and sections.
 defineOptions({ name: 'PolicyPage' })
 
 defineProps({
@@ -14,6 +15,7 @@ defineProps({
     <section class="editorial-policy-section">
       <div class="home-wrap editorial-policy-reading">
         <article class="editorial-policy-copy">
+          <!-- Each section may mix plain text with inline router links. -->
           <section v-for="section in policy.sections" :key="section.title">
             <h2>{{ section.title }}</h2>
             <p>

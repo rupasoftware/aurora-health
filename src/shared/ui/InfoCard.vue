@@ -1,4 +1,5 @@
 <script setup>
+// Non-interactive card with an icon and descriptive text.
 defineProps({
   icon: { type: String, required: true },
   title: { type: String, required: true },

@@ -1,3 +1,4 @@
+// Static content for the home page (all copy is pt-BR).
 export const homeHero = {
   label: 'Clínica multidisciplinar em São Paulo',
   title: 'Cuidado integral',

@@ -1,6 +1,10 @@
+// Call-to-action banner shared by listing pages.
 @use "../styles/base/breakpoints" as breakpoint;
 
-.contact-banner { padding-block: clamp(8px, 1.7vw, 24px) var(--page-section-space); }
+.contact-banner {
+  padding-block: clamp(8px, 1.7vw, 24px) var(--page-section-space);
+}
+
 .contact-banner-box {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -13,7 +17,13 @@
     radial-gradient(ellipse at 108% 150%, #ffffff1a 0 38%, transparent 38.5%),
     var(--callout-background);
 }
-.contact-banner-copy { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
+
+.contact-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+}
+
 .contact-banner-icon {
   display: grid;
   place-items: center;
@@ -24,15 +34,30 @@
   color: white;
   font-size: 26px;
 }
-.contact-banner-title { color: white; font-size: clamp(22px, 2.35vw, 32px); line-height: 1.15; }
-.contact-banner-description { color: white; margin: 7px 0 0; }
+
+.contact-banner-title {
+  color: white;
+  font-size: clamp(22px, 2.35vw, 32px);
+  line-height: 1.15;
+}
+
+.contact-banner-description {
+  color: white;
+  margin: 7px 0 0;
+}
+
 .home-button.contact-banner-action {
   justify-self: start;
   background: white;
   color: var(--color-heading) !important;
 }
-.home-button.contact-banner-action:hover { background: var(--color-accent-soft); }
+
+.home-button.contact-banner-action:hover {
+  background: var(--color-accent-soft);
+}
 
 @media (max-width: breakpoint.$mobile-max) {
-  .contact-banner-box { grid-template-columns: minmax(0, 1fr); }
+  .contact-banner-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

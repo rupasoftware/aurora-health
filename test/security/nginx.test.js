@@ -1,8 +1,10 @@
+// Security checks against a running Nginx instance serving the built site.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 const base = process.env.TEST_ORIGIN ?? 'http://127.0.0.1:8080'
 
+// Client-side routes must fall back to index.html and send the hardening headers.
 test('Nginx serves client routes with security headers and revalidation', async () => {
   const response = await fetch(new URL('/servicos', base))
   assert.equal(response.status, 200)
@@ -12,6 +14,7 @@ test('Nginx serves client routes with security headers and revalidation', async 
   assert.equal(response.headers.get('cache-control'), 'no-cache')
 })
 
+// Static assets and dotfiles must not be served.
 test('Nginx returns 404 for missing assets and hidden files', async () => {
   for (const path of ['/assets/missing.js', '/medics/missing.png', '/.env']) {
     assert.equal((await fetch(new URL(path, base))).status, 404)

@@ -5,6 +5,7 @@ import GridSection from '../../shared/ui/GridSection.vue'
 
 defineOptions({ name: 'AboutSpaces' })
 
+// Placeholder image shared by every gallery item in the demo.
 const placeholder = '/medics/placeholders/home-landscape.png'
 const selected = shallowRef(0)
 const activePhoto = computed(() => photos[selected.value])
@@ -15,6 +16,7 @@ function openPhoto(index) {
   lightbox.value.showModal()
 }
 
+// Move through the gallery and wrap around at both ends.
 function stepPhoto(delta) {
   selected.value = (selected.value + delta + photos.length) % photos.length
 }
@@ -28,6 +30,7 @@ function stepPhoto(delta) {
     description="Conheça os espaços de atendimento da clínica fictícia."
     grid-class="home-grid-three"
   >
+    <!-- Gallery cards -->
     <article v-for="(photo, index) in photos" :key="photo.caption" class="card-surface about-space">
       <button
         type="button"
@@ -46,6 +49,7 @@ function stepPhoto(delta) {
       </div>
     </article>
     <template #after>
+      <!-- Native dialog used as a lightweight lightbox -->
       <Teleport to="body">
         <dialog ref="lightbox" class="medics-lightbox" aria-label="Galeria">
           <button

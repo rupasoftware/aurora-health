@@ -11,6 +11,7 @@ defineOptions({ name: 'ServicesPage' })
 <template>
   <main id="home-content">
     <InnerPageHeader v-bind="servicesHeader" />
+    <!-- Directory of every service in the catalog -->
     <GridSection
       id="directory-list"
       class="home-services clinic-directory-list"

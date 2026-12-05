@@ -9,13 +9,16 @@ import ContactBanner from '../../shared/ui/ContactBanner.vue'
 import HomeDoctors from './Doctors.vue'
 import HomeReviews from './Reviews.vue'
 
+// Home page composition: hero, about, services, team, reviews, visit steps, FAQ, and banner.
 defineOptions({ name: 'HomePage' })
 
+// Only services with a short summary are featured in the list.
 const featuredServices = services.filter((service) => service.shortSummary)
 </script>
 
 <template>
   <main id="home-content">
+    <!-- Hero -->
     <section class="home-hero ref-hero">
       <div class="home-wrap ref-hero-grid" data-enter>
         <div class="ref-hero-copy">
@@ -45,6 +48,7 @@ const featuredServices = services.filter((service) => service.shortSummary)
         />
       </div>
     </section>
+    <!-- About -->
     <section class="ref-about">
       <div class="home-wrap ref-about-grid">
         <div class="ref-about-media">
@@ -70,6 +74,7 @@ const featuredServices = services.filter((service) => service.shortSummary)
         </div>
       </div>
     </section>
+    <!-- Featured services -->
     <section class="ref-services">
       <div class="home-wrap ref-services-grid">
         <div>
@@ -101,8 +106,10 @@ const featuredServices = services.filter((service) => service.shortSummary)
         </div>
       </div>
     </section>
+    <!-- Team and reviews -->
     <HomeDoctors />
     <HomeReviews />
+    <!-- Visit steps -->
     <section class="ref-visit-steps" aria-labelledby="home-visit-steps">
       <div class="home-wrap">
         <div class="home-section-intro">
@@ -117,6 +124,7 @@ const featuredServices = services.filter((service) => service.shortSummary)
         </ol>
       </div>
     </section>
+    <!-- FAQ preview -->
     <section class="ref-faq" aria-labelledby="home-faq">
       <div class="home-wrap ref-faq-grid">
         <div class="ref-faq-intro">

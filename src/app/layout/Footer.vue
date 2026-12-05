@@ -5,6 +5,7 @@ defineOptions({ name: 'SiteFooter' })
 </script>
 
 <template>
+  <!-- Footer: brand summary, navigation links, help links, and contact details. -->
   <footer class="home-footer">
     <div class="home-wrap home-footer-grid">
       <div>

@@ -1,8 +1,10 @@
+// Unit tests for the contact form validation and the generated email draft.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { prepareContactDraft } from '../../src/domains/contact/application/prepareContactDraft.js'
 import { validateContact } from '../../src/domains/contact/domain/contactMessage.js'
 
+// The phone is only validated when the visitor selects a phone reply.
 test('valida o método de retorno ativo e rejeita perguntas em branco', () => {
   const fields = { name: 'Visitante', message: '   ', phone: '123', replyByPhone: false }
   assert.deepEqual(validateContact(fields), { message: 'Escreva uma pergunta.' })
@@ -12,6 +14,7 @@ test('valida o método de retorno ativo e rejeita perguntas em branco', () => {
   })
 })
 
+// Every selected field should end up in the mailto: subject/body.
 test('inclui os dados de contato escolhidos no rascunho de e-mail', () => {
   const draft = new URL(
     prepareContactDraft(

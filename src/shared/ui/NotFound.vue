@@ -1,4 +1,5 @@
 <template>
+  <!-- Fallback page rendered for unmatched routes. -->
   <main id="home-content">
     <section class="home-wrap medics-not-found">
       <h1>Página não encontrada</h1>

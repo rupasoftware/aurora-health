@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, shallowRef } from 'vue'
 import { scrollMotion } from './scrollMotion.js'
 
+// Floating button that appears after the visitor scrolls down the page.
 const visible = shallowRef(false)
 
 function updateVisibility() {

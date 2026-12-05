@@ -1,5 +1,7 @@
 <script setup>
 import IconLink from '../../shared/ui/IconLink.vue'
+
+// Service summary card backed by the shared IconLink component.
 defineOptions({ name: 'ServiceCard' })
 defineProps({
   service: { type: Object, required: true },

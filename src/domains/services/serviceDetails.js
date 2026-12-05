@@ -1,3 +1,4 @@
+// Extended service details keyed by service id; ids link back to the catalog.
 export const serviceDetails = {
   35: {
     overview: [

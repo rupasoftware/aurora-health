@@ -11,6 +11,8 @@ import { openEmailDraft } from './adapters/openEmailDraft.js'
 defineOptions({ name: 'ContactForm' })
 
 const route = useRoute()
+
+// Form fields. `shallowRef` is enough because values are replaced, not mutated.
 const replyMethod = shallowRef('email')
 const name = shallowRef('')
 const email = shallowRef('')
@@ -21,21 +23,25 @@ const doctor = shallowRef('')
 const specialty = shallowRef('')
 const message = shallowRef('')
 const draft = shallowRef('')
+
 const replyByPhone = computed(() => replyMethod.value === 'phone')
+
+// Pre-fill specialty and doctor from query params sent by service/doctor pages.
+function applyRouteContext(specialtyId, doctorId) {
+  specialty.value = services.find((item) => item.id === specialtyId)?.id ?? ''
+  doctor.value = doctors.find((item) => item.id === doctorId)?.id ?? ''
+  topic.value = doctor.value ? 'Médicos' : specialty.value ? 'Serviços' : 'Pergunta geral'
+}
 
 watch(
   () => [route.query.especialidade ?? route.query.specialty, route.query.medico ?? route.query.doctor],
-  ([specialtyId, doctorId]) => {
-    specialty.value = services.find((item) => item.id === specialtyId)?.id ?? ''
-    doctor.value = doctors.find((item) => item.id === doctorId)?.id ?? ''
-    topic.value = doctor.value ? 'Médicos' : specialty.value ? 'Serviços' : 'Pergunta geral'
-  },
+  ([specialtyId, doctorId]) => applyRouteContext(specialtyId, doctorId),
   { immediate: true },
 )
 
-function submit(event) {
-  const form = event.currentTarget
-  const fields = {
+// Translate selected ids into the labels used in the generated email draft.
+function buildFields() {
+  return {
     name: name.value,
     email: email.value,
     phone: phone.value,
@@ -46,12 +52,20 @@ function submit(event) {
     doctor: doctors.find((item) => item.id === doctor.value)?.label,
     message: message.value,
   }
+}
+
+function submit(event) {
+  const form = event.currentTarget
+  const fields = buildFields()
   const errors = validateContact(fields)
+
+  // Surface validation errors through the native constraint API.
   for (const field of ['name', 'message', 'phone']) {
     form.elements.namedItem(field).setCustomValidity(errors[field] ?? '')
   }
   if (!form.reportValidity()) return
 
+  // The form never sends data itself; it prepares a reviewable mailto: draft.
   draft.value = prepareContactDraft(fields, site.email)
   openEmailDraft(draft.value)
 }
@@ -64,6 +78,7 @@ function submit(event) {
     autocomplete="off"
     aria-describedby="contact-demo-note"
   >
+    <!-- Reply method and contact details -->
     <fieldset>
       <legend>Como podemos responder?</legend>
       <div>
@@ -133,6 +148,7 @@ function submit(event) {
         </select>
       </div>
     </fieldset>
+    <!-- Message subject and optional service/doctor context -->
     <fieldset>
       <legend>Qual é o assunto da sua pergunta?</legend>
       <div>
@@ -175,10 +191,12 @@ function submit(event) {
         ></textarea>
       </div>
     </fieldset>
+    <!-- Review action -->
     <button class="home-button" type="submit">
       <i class="fa fa-envelope-o" aria-hidden="true"></i> Abrir rascunho de e-mail →
     </button>
   </form>
+  <!-- Status message shown after a draft has been generated -->
   <p class="medics-demo-result" role="status">
     <template v-if="draft">
       Revise e envie o rascunho no seu aplicativo de e-mail.

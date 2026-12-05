@@ -2,6 +2,7 @@
 import { reviews } from './content.js'
 import { shallowRef } from 'vue'
 
+// Single-review carousel controlled by a row of buttons.
 defineOptions({ name: 'HomeReviews' })
 
 const selected = shallowRef(0)
@@ -22,6 +23,7 @@ const selected = shallowRef(0)
       </div>
       <div>
         <h2 class="home-label">Relatos ilustrativos de pacientes</h2>
+        <!-- The live region announces the selected review to screen readers. -->
         <div aria-live="polite" id="home-review-content">
           <figure class="ref-review">
             <blockquote>{{ reviews[selected].quote }}</blockquote>

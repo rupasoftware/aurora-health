@@ -9,6 +9,7 @@ defineOptions({ name: 'FaqPage' })
 <template>
   <main id="home-content">
     <InnerPageHeader v-bind="faqHeader" />
+    <!-- Full FAQ list, including the questions reused from the home page. -->
     <section class="editorial-policy-section" aria-label="Perguntas e respostas">
       <div class="home-wrap editorial-faq">
         <Questions :questions="faqQuestions" />

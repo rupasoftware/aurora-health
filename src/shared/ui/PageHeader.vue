@@ -1,6 +1,7 @@
 <script setup>
 import PageBreadcrumbs from './Breadcrumbs.vue'
 
+// Page hero with breadcrumbs, a title, an optional description, and a default slot.
 defineProps({
   title: { type: String, required: true },
   current: { type: String, default: '' },

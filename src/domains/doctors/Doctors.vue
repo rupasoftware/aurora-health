@@ -11,6 +11,7 @@ defineOptions({ name: 'DoctorsPage' })
 <template>
   <main id="home-content">
     <InnerPageHeader v-bind="doctorsHeader" />
+    <!-- Directory of all doctor profiles -->
     <GridSection
       id="directory-list"
       class="home-services clinic-directory-list"

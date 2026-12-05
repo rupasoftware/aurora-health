@@ -1,6 +1,7 @@
 <script setup>
 import { useId } from 'vue'
 
+// Section wrapper with an optional label/description and a named "after" slot.
 defineProps({
   title: { type: String, required: true },
   label: { type: String, default: '' },
@@ -9,6 +10,7 @@ defineProps({
   gridClass: { type: String, required: true },
 })
 
+// Fallback id so sections without an explicit heading id stay accessible.
 const generatedId = useId()
 </script>
 

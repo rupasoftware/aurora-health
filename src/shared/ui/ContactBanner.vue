@@ -1,6 +1,7 @@
 <script setup>
 import { useId } from 'vue'
 
+// Reusable call-to-action banner used at the bottom of listing pages.
 defineProps({
   title: { type: String, required: true },
   description: { type: String, required: true },
@@ -8,6 +9,7 @@ defineProps({
   action: { type: String, default: 'Enviar uma pergunta' },
 })
 
+// Unique id keeps the aria-labelledby reference valid when several banners coexist.
 const headingId = useId()
 </script>
 

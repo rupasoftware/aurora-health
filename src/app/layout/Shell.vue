@@ -7,6 +7,7 @@ defineOptions({ name: 'AppShell' })
 </script>
 
 <template>
+  <!-- Global layout: header, routed page content, footer, and back-to-top button. -->
   <div class="boxed_wrapper">
     <Header />
     <RouterView />

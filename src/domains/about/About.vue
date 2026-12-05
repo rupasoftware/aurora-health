@@ -7,13 +7,14 @@ import InfoCard from '../../shared/ui/InfoCard.vue'
 import ContactBanner from '../../shared/ui/ContactBanner.vue'
 import AboutSpaces from './Spaces.vue'
 
+// About page: story, principles, spaces, visit steps, and guide links.
 defineOptions({ name: 'AboutPage' })
-
 </script>
 
 <template>
   <main id="home-content" class="about-page">
     <InnerPageHeader v-bind="aboutHeader" />
+    <!-- Clinic story and mission -->
     <section class="home-about clinic-about-story" aria-labelledby="about-story">
       <div class="home-wrap home-about-grid">
         <div class="clinic-about-photo">
@@ -32,6 +33,7 @@ defineOptions({ name: 'AboutPage' })
         </div>
       </div>
     </section>
+    <!-- Mission, vision, and values -->
     <GridSection
       class="about-section about-purpose"
       title="O que nos move"
@@ -41,6 +43,7 @@ defineOptions({ name: 'AboutPage' })
     >
       <InfoCard v-for="item in principles" :key="item.title" v-bind="item" />
     </GridSection>
+    <!-- Care commitments -->
     <section class="about-section about-commitment" aria-labelledby="about-commitment">
       <div class="home-wrap about-commitment-layout">
         <div class="about-intro">
@@ -53,7 +56,9 @@ defineOptions({ name: 'AboutPage' })
         </div>
       </div>
     </section>
+    <!-- Clinic spaces with the gallery lightbox -->
     <AboutSpaces />
+    <!-- Visit steps -->
     <section class="about-section" aria-labelledby="about-steps">
       <div class="home-wrap">
         <div class="home-section-intro">
@@ -70,6 +75,7 @@ defineOptions({ name: 'AboutPage' })
         </ol>
       </div>
     </section>
+    <!-- Links to services, doctors, and contact -->
     <GridSection
       class="home-services clinic-about-guide"
       title="Encontre o que você precisa"

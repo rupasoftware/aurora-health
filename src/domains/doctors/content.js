@@ -1,3 +1,4 @@
+// Doctor directory. `featuredExpertise` indexes select the tags shown on cards.
 export const doctorsHeader = {
   title: 'Nossa equipe médica',
   current: 'Médicos',

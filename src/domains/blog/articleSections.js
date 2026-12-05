@@ -1,3 +1,5 @@
+// Long-form article content keyed by article id.
+// Each paragraph is an array of parts: plain text, { to, text }, or { emphasis }.
 export const articleSections = {
   7: [
     {

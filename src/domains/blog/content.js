@@ -1,3 +1,4 @@
+// Static content for the blog listing (all copy is pt-BR).
 export const blogHeader = {
   title: 'Blog da clínica',
   description: 'Guias práticos para encontrar informações clínicas, comparar especialidades e tirar dúvidas antes da sua visita.',

@@ -8,6 +8,8 @@ import { articleSections } from './articleSections.js'
 defineOptions({ name: 'ArticlePage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
+
+// Resolve the article metadata and its long-form sections.
 const article = computed(() => articles.find((item) => item.id === id))
 const sections = computed(() => articleSections[id])
 const parent = { to: '/blog', label: 'Blog' }
@@ -31,6 +33,7 @@ const parent = { to: '/blog', label: 'Blog' }
         fetchpriority="high"
       />
       <div class="editorial-guide-copy">
+        <!-- Each paragraph is an array of parts: plain text, links, or bold emphasis. -->
         <section v-for="section in sections" :id="section.id" :key="section.id">
           <h2>{{ section.title }}</h2>
           <p v-for="(paragraph, index) in section.paragraphs" :key="index">
