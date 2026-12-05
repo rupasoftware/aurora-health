@@ -42,7 +42,10 @@ defineOptions({ name: 'SiteFooter' })
       </div>
     </div>
     <div class="home-footer-bottom">
-      <div class="home-wrap">{{ site.name }} <span>Site de uma clínica fictícia</span></div>
+      <div class="home-wrap">
+        <span>{{ site.name }}. Todos os direitos reservados.</span>
+        <span>Site de uma clínica fictícia</span>
+      </div>
     </div>
   </footer>
 </template>
