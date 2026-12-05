@@ -1,8 +1,9 @@
 <script setup>
+import ContactBanner from '@/shared/ui/ContactBanner.vue'
 import { computed } from 'vue'
-import RelatedDoctors from '../doctors/Related.vue'
-import InnerPageHeader from '../../shared/ui/PageHeader.vue'
-import GridSection from '../../shared/ui/GridSection.vue'
+import RelatedDoctors from '@/domains/doctors/Related.vue'
+import InnerPageHeader from '@/shared/ui/PageHeader.vue'
+import GridSection from '@/shared/ui/GridSection.vue'
 import { serviceDetailsContent, services } from './content.js'
 import { serviceDetails } from './serviceDetails.js'
 import ServiceCard from './Card.vue'
@@ -82,5 +83,6 @@ const relatedServices = computed(() =>
     >
       <ServiceCard v-for="item in relatedServices" :key="item.id" :service="item" />
     </GridSection>
+    <ContactBanner />
   </main>
 </template>

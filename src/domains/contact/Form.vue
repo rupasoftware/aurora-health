@@ -1,9 +1,9 @@
 <script setup>
 import { computed, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { site } from '../../app/config/site.js'
-import { doctors } from '../doctors/content.js'
-import { services } from '../services/content.js'
+import { site } from '@/app/config/site.js'
+import { doctors } from '@/domains/doctors/content.js'
+import { services } from '@/domains/services/content.js'
 import { contactForm } from './content.js'
 import { validateContact } from './domain/contactMessage.js'
 import { prepareContactDraft } from './application/prepareContactDraft.js'

@@ -1,7 +1,7 @@
 // Static content for the contact page (all copy is pt-BR).
 export const contactHeader = {
   title: 'Fale conosco',
-  description: 'Encontre os dados de contato da clínica, verifique o horário de atendimento ou envie uma pergunta geral por e-mail.',
+  description: 'Encontre os dados de contato da clínica, verifique os horários de atendimento ou envie sua pergunta para nossa equipe.',
 }
 
 export const contactItems = [

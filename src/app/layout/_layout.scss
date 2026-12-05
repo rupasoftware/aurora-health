@@ -1,5 +1,4 @@
 // Global layout widths for the header and footer containers.
-@use "../../shared/styles/base/breakpoints" as breakpoint;
 
 .demo-home .mainmenu-area .logo a,
 .demo-home .home-footer-brand {
@@ -7,7 +6,7 @@
   align-items: center;
   gap: 9px;
   color: var(--color-accent-deep);
-  font-family: Poppins, Lato, sans-serif;
+  font-family: var(--font-headline);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -.045em;
@@ -16,20 +15,13 @@
 
 .demo-home :is(.top-bar-area, .mainmenu-area) > .container,
 .demo-home .home-footer .home-wrap {
-  width: min(1120px, 76%);
+  width: var(--content-width);
   padding-inline: 0;
 }
 
-@media (max-width: breakpoint.$mobile-max) {
+@media (768px <= width <= 900px) {
   .demo-home :is(.top-bar-area, .mainmenu-area) > .container,
   .demo-home .home-footer .home-wrap {
     width: calc(100% - 30px);
-  }
-}
-
-@media (min-width: breakpoint.$tablet-min) and (max-width: 1280px) {
-  .demo-home :is(.top-bar-area, .mainmenu-area) > .container,
-  .demo-home .home-footer .home-wrap {
-    width: min(1000px, calc(100% - 30px));
   }
 }

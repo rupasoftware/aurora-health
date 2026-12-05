@@ -4,23 +4,23 @@
 @use "components";
 
 // Application layout
-@use "../../app/layout/layout";
-@use "../../app/layout/header";
-@use "../../app/layout/footer";
+@use "@/app/layout/layout";
+@use "@/app/layout/header";
+@use "@/app/layout/footer";
 
 // Home page
-@use "../../domains/home/home";
+@use "@/domains/home/home";
 
 // Shared inner-page header and directories
 @use "page-header";
-@use "../../domains/about/about-layout";
-@use "../../domains/contact/contact";
+@use "@/domains/about/about-layout";
+@use "@/domains/contact/contact";
 @use "directory";
 
 // Domain-specific styles
-@use "../../domains/doctors/doctors";
-@use "../../domains/services/services";
-@use "../../domains/policies/policies";
-@use "../../domains/blog/blog";
-@use "../../domains/faq/faq";
+@use "@/domains/doctors/doctors";
+@use "@/domains/services/services";
+@use "@/domains/policies/policies";
+@use "@/domains/blog/blog";
+@use "@/domains/faq/faq";
 @use "controls";

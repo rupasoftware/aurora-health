@@ -1,5 +1,7 @@
 <script setup>
-import InnerPageHeader from '../../shared/ui/PageHeader.vue'
+import ContactBanner from '@/shared/ui/ContactBanner.vue'
+import InnerPageHeader from '@/shared/ui/PageHeader.vue'
+import { site } from '@/app/config/site.js'
 import Questions from './Questions.vue'
 import { faqHeader, faqQuestions, faqUi } from './content.js'
 
@@ -11,9 +13,22 @@ defineOptions({ name: 'FaqPage' })
     <InnerPageHeader v-bind="faqHeader" />
     <!-- Full FAQ list, including the questions reused from the home page. -->
     <section class="editorial-policy-section" :aria-label="faqUi.listLabel">
-      <div class="home-wrap editorial-faq">
-        <Questions :questions="faqQuestions" />
+      <div class="home-wrap clinic-faq-layout">
+        <aside class="clinic-faq-help">
+          <i class="fa fa-headphones" aria-hidden="true"></i>
+          <h2>Ainda tem dúvidas?</h2>
+          <p>Fale com a equipe da Aurora Health para saber mais sobre o atendimento.</p>
+          <p><i class="fa fa-phone" aria-hidden="true"></i> {{ site.phone }}</p>
+          <p><i class="fa fa-clock-o" aria-hidden="true"></i> {{ site.hours }}</p>
+          <RouterLink class="home-button" to="/contato#mensagem">
+            <i class="fa fa-envelope-o" aria-hidden="true"></i> Envie uma pergunta
+          </RouterLink>
+        </aside>
+        <div class="editorial-faq">
+          <Questions :questions="faqQuestions" />
+        </div>
       </div>
     </section>
+    <ContactBanner />
   </main>
 </template>

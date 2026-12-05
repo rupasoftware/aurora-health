@@ -1,4 +1,4 @@
-import { services } from '../../domains/services/content.js'
+import { services } from '@/domains/services/content.js'
 
 // Primary navigation. The services submenu is derived from the service catalog.
 export const navigationItems = [

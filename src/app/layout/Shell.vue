@@ -1,7 +1,7 @@
 <script setup>
 import Header from './Header.vue'
 import Footer from './Footer.vue'
-import BackToTop from '../../shared/ui/ScrollTop.vue'
+import BackToTop from '@/shared/ui/ScrollTop.vue'
 
 defineOptions({ name: 'AppShell' })
 </script>

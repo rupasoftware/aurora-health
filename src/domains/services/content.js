@@ -94,16 +94,20 @@ export const services = [
     summary: 'Avaliação funcional, reabilitação ortopédica, neurológica e acompanhamento da mobilidade após lesões ou cirurgias.',
     shortSummary: 'Reabilitação e fisioterapia',
   },
+  {
+    id: 'geriatria',
+    label: 'Geriatria',
+    icon: 'fa-user-md',
+    category: 'Atendimento especializado',
+    summary: 'Acompanhamento da saúde de pessoas idosas, com atenção à autonomia, à mobilidade e à qualidade de vida.',
+    shortSummary: 'Saúde e longevidade ativa',
+  },
 ]
 
 // Service directory copy and calls to action.
 export const servicesDirectory = {
   title: 'Navegar nas especialidades',
   description: 'Veja o que cada serviço cobre e encontre a página certa para sua pergunta.',
-  banner: {
-    title: 'Dúvidas sobre os serviços?',
-    description: 'Envie sua pergunta pelo formulário de contato. Você pode indicar a especialidade de interesse.',
-  },
 }
 
 // Action label shown on each service card.

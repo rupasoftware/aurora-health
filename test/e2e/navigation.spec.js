@@ -17,11 +17,11 @@ test('mantém os controles do cabeçalho dentro da tela em larguras estreitas', 
     if (width < 768) {
       await header.getByRole('button', { name: 'Abrir ou fechar o menu' }).click()
       const currentLink = header.getByRole('link', { name: 'Início', exact: true })
-      await expect(currentLink).toHaveCSS('color', 'rgb(6, 69, 94)')
+      await expect(currentLink).toHaveCSS('color', 'rgb(0, 59, 70)')
       const aboutLink = header.getByRole('link', { name: 'Sobre nós', exact: true })
-      await expect(aboutLink).toHaveCSS('color', 'rgb(20, 44, 71)')
+      await expect(aboutLink).toHaveCSS('color', 'rgb(25, 28, 29)')
       await aboutLink.hover()
-      await expect(aboutLink).toHaveCSS('color', 'rgb(6, 69, 94)')
+      await expect(aboutLink).toHaveCSS('color', 'rgb(0, 59, 70)')
     } else {
       const firstLink = header.getByRole('link', { name: 'Início', exact: true })
       const lastLink = header.getByRole('link', { name: 'Fale conosco', exact: true })
@@ -112,14 +112,14 @@ test('alterna relatos, abre a galeria e navega pelos cartões de médicos', asyn
   await page.getByRole('button', { name: 'Próximos perfis' }).click()
   await expect(page.getByRole('button', { name: 'Perfis anteriores' })).toBeEnabled()
   await page.getByRole('button', { name: 'Mostrar avaliação de exemplo 2' }).click()
-  await expect(page.getByText('Visitante Exemplo 02')).toBeVisible()
+  await expect(page.getByText('Patrícia L. M.')).toBeVisible()
 
   await page.getByRole('link', { name: /Saiba mais sobre nós/ }).click()
   await page.getByRole('button', { name: 'Abrir Recepção' }).click()
   const gallery = page.getByRole('dialog', { name: 'Galeria' })
   await expect(gallery).toBeVisible()
   await gallery.getByRole('button', { name: 'Próxima foto' }).click()
-  await expect(gallery.getByRole('img')).toHaveAccessibleName('Consultório imagem ilustrativa')
+  await expect(gallery.getByRole('img')).toHaveAccessibleName('Consultório médico imagem ilustrativa')
   await page.keyboard.press('Escape')
   await expect(gallery).toBeHidden()
 })
@@ -137,9 +137,9 @@ test('abre a equipe pelo menu e mantém o contexto do perfil ao navegar', async 
     .click()
   await expect(page).toHaveURL(/\/medicos$/)
   await expect(page.getByRole('button', { name: 'Submenu de médicos', includeHidden: true })).toHaveCount(0)
-  await page.getByRole('link', { name: 'Ver perfil completo: Perfil médico 02' }).click()
-  await expect(page.getByRole('heading', { name: 'Perfil médico 02', level: 1 })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Ver perfil completo: Perfil médico 01' })).toBeVisible()
+  await page.getByRole('link', { name: 'Ver perfil completo: Dra. Fernanda Oliveira Costa' }).click()
+  await expect(page.getByRole('heading', { name: 'Dra. Fernanda Oliveira Costa', level: 1 })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver perfil completo: Dr. Carlos Eduardo Silva' })).toBeVisible()
   await page.getByRole('link', { name: 'Pergunte sobre este perfil' }).click()
   await expect(page.getByLabel('Profissional (opcional)')).toHaveValue('12')
   await expect(page.getByLabel('Assunto')).toHaveValue('Médicos')
@@ -177,15 +177,15 @@ test('reutiliza cartões e mantém cabeçalho e rodapé consistentes entre pági
 
   await page.goto('/servicos')
   const listingService = page.locator('.home-service-card').filter({
-    has: page.getByRole('heading', { name: 'Laboratório', exact: true }),
+    has: page.getByRole('heading', { name: 'Laboratório e Diagnóstico', exact: true }),
   })
   const serviceSummary = await listingService.locator('p').innerText()
   await page.goto('/servicos/detalhes/37')
   const relatedService = page.locator('.clinic-directory-related .home-service-card').filter({
-    has: page.getByRole('heading', { name: 'Laboratório', exact: true }),
+    has: page.getByRole('heading', { name: 'Laboratório e Diagnóstico', exact: true }),
   })
   await expect(relatedService.locator('p')).toHaveText(serviceSummary)
-  await expect(page.locator('.clinic-doctor-summary').getByRole('heading')).toHaveText('Perfil médico 07')
+  await expect(page.locator('.clinic-doctor-summary').getByRole('heading')).toHaveText('Dr. André Barbosa Souza')
   await expect(footer).toHaveText(footerText)
 })
 
@@ -207,7 +207,7 @@ test('leva ao formulário pelos banners de serviços, médicos e blog', async ({
   for (const path of ['/servicos', '/medicos', '/blog']) {
     await page.goto(path)
     const banner = page.locator('main .contact-banner')
-    await banner.getByRole('link', { name: 'Enviar uma pergunta' }).click()
+    await banner.getByRole('link', { name: 'Entrar em contato' }).click()
     await expect(page).toHaveURL(/\/contato#mensagem$/)
     await expect(page.locator('#mensagem form')).toBeVisible()
   }
@@ -217,16 +217,16 @@ test('leva ao formulário pelos banners de serviços, médicos e blog', async ({
 test('abre os mesmos destinos pelos cards da home e pelos diretórios', async ({ page }) => {
   await page.goto('/')
   const track = page.getByRole('list', { name: 'Perfis médicos ilustrativos' })
-  const compactDoctor = track.getByRole('link', { name: /Perfil médico 01/ })
+  const compactDoctor = track.getByRole('link', { name: /Dr. Carlos Eduardo Silva/ })
   const doctorPath = await compactDoctor.getAttribute('href')
   await compactDoctor.click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Perfil médico 01' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Dr. Carlos Eduardo Silva' })).toBeVisible()
 
   await page.goto('/sobre')
   const guide = page.getByRole('region', { name: 'Encontre o que você precisa' })
-  await guide.getByRole('link', { name: /Conheça a equipe de demonstração/ }).click()
+  await guide.getByRole('link', { name: /Conheça nossa equipe/ }).click()
   const doctors = page.getByRole('region', { name: 'Equipe médica' })
-  await expect(doctors.getByRole('link', { name: 'Ver perfil completo: Perfil médico 01' }))
+  await expect(doctors.getByRole('link', { name: 'Ver perfil completo: Dr. Carlos Eduardo Silva' }))
     .toHaveAttribute('href', doctorPath)
 
   await page.goto('/')

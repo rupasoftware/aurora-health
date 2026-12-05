@@ -1,12 +1,12 @@
 // Site footer layout and contact details.
-@use "../../shared/styles/base/breakpoints" as breakpoint;
+@use "@/shared/styles/base/breakpoints" as breakpoint;
 
 // ---------------------------------------------------------------------------
 // Footer shell
 // ---------------------------------------------------------------------------
 
 .demo-home .home-footer {
-  background: #073d56;
+  background: var(--color-deep-footer);
   color: white;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .demo-home .home-footer h2 {
-  font: 800 14px/1.3 Lato, sans-serif;
+  font: 700 14px/1.3 var(--font-body);
   text-transform: uppercase;
   margin: 0 0 12px;
 }

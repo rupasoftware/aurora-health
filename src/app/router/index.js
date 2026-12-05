@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { site } from '../config/site.js'
+import { site } from '@/app/config/site.js'
 import { routes } from './routes.js'
 
 // Resolve a hash to the element that should receive focus/scroll.
@@ -15,7 +15,7 @@ export const router = createRouter({
     ...routes,
     {
       path: '/:pathMatch(.*)*',
-      component: () => import('../../shared/ui/NotFound.vue'),
+      component: () => import('@/shared/ui/NotFound.vue'),
       meta: { title: 'Página não encontrada', bodyClass: 'demo-home demo-inner' },
     },
   ],

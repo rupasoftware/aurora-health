@@ -139,21 +139,21 @@
 /* Flags */
 
 #en { 
-	background-image: url("/medics/assets/language-switcher/1gb.png");
+	background-image: none;
 }
 
 #fr { 
-	background-image: url("/medics/assets/language-switcher/1fr.png");
+	background-image: none;
 }
 
 #de { 
-	background-image: url("/medics/assets/language-switcher/1it.png");
+	background-image: none;
 }
 
 #it { 
-	background-image: url("/medics/assets/language-switcher/1es.png");
+	background-image: none;
 }
 
 #es { 
-	background-image: url("/medics/assets/language-switcher/1de.png");
+	background-image: none;
 }

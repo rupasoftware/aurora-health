@@ -232,7 +232,7 @@ button{
     background-color:rgba(255,255,255,1); 
     background-position:center center; 
     background-repeat:no-repeat; 
-    background-image:url("/medics/images/icon/preloader.gif");
+    background-image:none;
 }
 
 
@@ -638,7 +638,7 @@ select:focus {
   width: 34px;
   height: 30px;
   border: 1px solid #ffffff;
-  background: url("/medics/images/icon/submenu-icon.png") center center no-repeat;
+  background: none center center no-repeat;
   background-size: 20px;
   cursor: pointer;
   z-index: 5;
@@ -752,7 +752,7 @@ select:focus {
     top: 3px;
     right: 5px;
     content: "";
-    background: url("/medics/images/icon/button-icon.png");
+    background: none;
     background-repeat: no-repeat;
     width: 30px;
     height: 20px;
@@ -6015,14 +6015,14 @@ select:focus {
     min-height: 290px;
     margin: 0px 0px 0px 0px;
     position: relative;
-    background: url("/medics/placeholders/image-108.png");
+    background: none;
     background-size: contain;
     overflow: hidden;
 }
 .multimedia {
     width: 100%;
     min-height: 211px;
-    background: url("/medics/placeholders/image-098.png");
+    background: none;
     margin: 20px 0px 0px 0px;
 }
 .multimedia h3 {
@@ -6054,7 +6054,6 @@ select:focus {
 .multimedia p span {
     width: 15px;
     height: 10px;
-    background: url("/medics/site-images/sprite.png") no-repeat 2px -72px;
     display: inline-block;
 }
 .sec-title h4{
@@ -6194,9 +6193,6 @@ select:focus {
     height: 80px;
     display: inline-block;
     background-position: 83px 95px;
-}
-.newhome-sprite { 
-    background-image: url("/medics/img/newpage-sprite-img.png");
 }
 .bestcare-message p {
     color: #fff;

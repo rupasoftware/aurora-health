@@ -17,13 +17,14 @@ defineProps({
     >
       <img
         class="home-image"
-        src="/medics/placeholders/home-landscape.png"
+        :src="article.cover"
         alt=""
         width="960"
         height="640"
         loading="lazy"
       />
       <div>
+        <small>{{ article.category }}</small>
         <h3 :id="'guide-' + article.id + '-title'">{{ article.title }}</h3>
         <p>{{ article.summary }}</p>
         <span class="home-text-link" aria-hidden="true">{{ blogSections.readAction }} →</span>

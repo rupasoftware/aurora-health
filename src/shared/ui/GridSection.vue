@@ -22,6 +22,7 @@ const generatedId = useId()
         <h2 :id="headingId || generatedId">{{ title }}</h2>
         <p v-if="description">{{ description }}</p>
       </div>
+      <slot name="before" />
       <div class="home-grid" :class="gridClass">
         <slot />
       </div>

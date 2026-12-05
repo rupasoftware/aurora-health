@@ -15,6 +15,18 @@
   scroll-margin-top: 89px;
 }
 
+.demo-directory .clinic-directory-list .home-section-intro {
+  max-width: 576px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.demo-directory .clinic-directory-list .home-section-intro h2 {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -.5px;
+}
+
 .demo-directory .clinic-directory-related {
   background: var(--section-background);
 }
@@ -22,5 +34,11 @@
 @media (max-width: breakpoint.$mobile-max) {
   .demo-directory .clinic-directory-list {
     scroll-margin-top: 16px;
+  }
+
+  .demo-directory .clinic-directory-list .home-section-intro h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -.25px;
   }
 }

@@ -1,5 +1,6 @@
 <script setup>
-import { footerContent, site } from '../config/site.js'
+import { imageUrl } from '@/shared/ui/imageUrl.js'
+import { footerContent, site } from '@/app/config/site.js'
 
 defineOptions({ name: 'SiteFooter' })
 </script>
@@ -10,7 +11,7 @@ defineOptions({ name: 'SiteFooter' })
     <div class="home-wrap home-footer-grid">
       <div>
         <RouterLink to="/" class="home-footer-brand"
-          ><span class="home-logo-mark" aria-hidden="true">+</span>{{ site.name }}</RouterLink
+          ><img class="home-logo-mark" :src="imageUrl('brand/brand-mark.webp')" alt="" width="40" height="40" />{{ site.name }}</RouterLink
         >
         <p>{{ site.description }}</p>
       </div>

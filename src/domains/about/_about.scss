@@ -1,5 +1,5 @@
 // About page sections: story, commitments, spaces, and steps.
-@use "../../shared/styles/base/breakpoints" as breakpoint;
+@use "@/shared/styles/base/breakpoints" as breakpoint;
 
 // ---------------------------------------------------------------------------
 // Shared section layout
@@ -142,15 +142,10 @@
 
 .about-page .about-steps li::before {
   content: counter(about-step, decimal-leading-zero);
-  display: grid;
-  place-items: center;
-  flex: 0 0 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #dff1f4;
+  flex: 0 0 2ch;
   color: var(--color-accent);
-  font-size: 21px;
-  font-weight: 800;
+  font: 800 clamp(36px, 3.4vw, 48px)/1 var(--font-headline);
+  font-variant-numeric: tabular-nums;
 }
 
 .about-page .about-steps p {

@@ -1,8 +1,9 @@
 <script setup>
+import { imageUrl } from '@/shared/ui/imageUrl.js'
 import { onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { navigationItems } from '../config/navigation.js'
-import { headerContent, site } from '../config/site.js'
+import { navigationItems } from '@/app/config/navigation.js'
+import { headerContent, site } from '@/app/config/site.js'
 
 defineOptions({ name: 'SiteHeader' })
 
@@ -119,7 +120,7 @@ onUnmounted(() => listeners.abort())
         <div class="col-lg-12 clearfix">
           <div class="logo pull-left">
             <RouterLink to="/"
-              ><span class="home-logo-mark" aria-hidden="true">+</span><span>{{ site.name }}</span>
+              ><img class="home-logo-mark" :src="imageUrl('brand/brand-mark.webp')" alt="" width="40" height="40" /><span>{{ site.name }}</span>
             </RouterLink>
           </div>
           <nav

@@ -3,17 +3,17 @@ import {
   aboutHeader,
   aboutSections,
   aboutStory,
-  imagePlaceholder,
+  clinicImage,
   guideLinks,
   principles,
   commitments,
   steps,
 } from './content.js'
-import InnerPageHeader from '../../shared/ui/PageHeader.vue'
-import GridSection from '../../shared/ui/GridSection.vue'
-import IconLink from '../../shared/ui/IconLink.vue'
-import InfoCard from '../../shared/ui/InfoCard.vue'
-import ContactBanner from '../../shared/ui/ContactBanner.vue'
+import InnerPageHeader from '@/shared/ui/PageHeader.vue'
+import GridSection from '@/shared/ui/GridSection.vue'
+import IconLink from '@/shared/ui/IconLink.vue'
+import InfoCard from '@/shared/ui/InfoCard.vue'
+import ContactBanner from '@/shared/ui/ContactBanner.vue'
 import AboutSpaces from './Spaces.vue'
 
 // About page: story, principles, spaces, visit steps, and guide links.
@@ -29,7 +29,7 @@ defineOptions({ name: 'AboutPage' })
         <div class="clinic-about-photo">
           <img
             class="home-image"
-            :src="imagePlaceholder"
+            :src="clinicImage"
             alt=""
             width="960"
             height="640"
@@ -94,11 +94,7 @@ defineOptions({ name: 'AboutPage' })
     >
       <IconLink v-for="link in guideLinks" :key="link.to" v-bind="link" />
     </GridSection>
-    <ContactBanner
-      :title="aboutSections.banner.title"
-      :description="aboutSections.banner.description"
-      :action="aboutSections.banner.action"
-    />
+    <ContactBanner />
   </main>
 </template>
 

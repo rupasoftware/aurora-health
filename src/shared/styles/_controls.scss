@@ -11,3 +11,33 @@
   border: 0;
   background: transparent;
 }
+
+.demo-home .clinic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-home .clinic-filters button {
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font: 600 14px/1.5 var(--font-body);
+}
+
+.demo-home .clinic-filters button:hover {
+  border-color: var(--color-accent);
+}
+
+.demo-home .clinic-filters button[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: white;
+}
+
+.demo-home .clinic-doctor-filters {
+  justify-content: center;
+  margin: -16px 0 36px;
+}

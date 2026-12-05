@@ -1,5 +1,5 @@
 // Doctor directory cards and the profile sheet.
-@use "../../shared/styles/base/breakpoints" as breakpoint;
+@use "@/shared/styles/base/breakpoints" as breakpoint;
 
 // ---------------------------------------------------------------------------
 // Doctor profile page
@@ -19,16 +19,13 @@
 
 .demo-directory .clinic-doctor-profile {
   padding-block: var(--page-section-space);
-  background: linear-gradient(var(--hero-background-start), var(--page-background) 48%);
+  background: var(--panel-background);
 }
 
 .demo-directory .clinic-doctor-profile > .home-wrap {
-  max-width: 1080px;
+  max-width: 1120px;
 }
 
-.demo-directory .clinic-doctor-profile .clinic-crumbs {
-  margin-bottom: 14px;
-}
 
 .demo-directory .clinic-doctor-sheet {
   padding: clamp(15px, 3vw, 30px);
@@ -40,7 +37,7 @@
 
 .demo-directory .clinic-doctor-overview {
   display: grid;
-  grid-template-columns: minmax(155px, 235px) minmax(0, 1fr);
+  grid-template-columns: minmax(122px, 190px) minmax(0, 1fr);
   align-items: start;
   gap: clamp(15px, 3vw, 36px);
   padding-bottom: clamp(17px, 3vw, 29px);
@@ -52,12 +49,12 @@
   width: 100%;
   height: auto;
   aspect-ratio: .83;
-  object-fit: contain;
+  object-fit: cover;
   background: #e2e5e7;
   border-radius: 13px;
 }
 
-.demo-directory .clinic-doctor-overview h1 {
+.demo-directory .clinic-doctor-sheet .clinic-doctor-overview h2 {
   font-size: clamp(29px, 4.2vw, 56px);
   line-height: 1.07;
   letter-spacing: -.055em;
@@ -96,8 +93,7 @@
 }
 
 .demo-directory .clinic-doctor-overview .home-button {
-  width: 100%;
-  max-width: 465px;
+  width: fit-content;
 }
 
 .demo-directory .clinic-doctor-info {
@@ -232,7 +228,7 @@
     gap: 12px;
   }
 
-  .demo-directory .clinic-doctor-overview h1 {
+  .demo-directory .clinic-doctor-sheet .clinic-doctor-overview h2 {
     font-size: clamp(23px, 7.2vw, 34px);
   }
 
@@ -252,10 +248,9 @@
 // ---------------------------------------------------------------------------
 
 .demo-directory .clinic-doctor-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: clamp(13px, 1.9vw, 22px);
-  max-width: 960px;
   margin-inline: auto;
 }
 
@@ -270,7 +265,7 @@
 }
 
 .demo-directory .clinic-doctor-summary h3 {
-  font-size: clamp(19px, 2.1vw, 24px);
+  font-size: clamp(18px, 1.6vw, 22px);
 }
 
 .demo-directory .clinic-doctor-summary .clinic-summary-specialty {
@@ -286,20 +281,15 @@
 
 .demo-directory .clinic-summary-details {
   width: 100%;
-  text-align: left;
-  border-top: 1px solid var(--color-border);
-  margin-top: 18px;
-  padding-top: 14px;
+  text-align: center;
+  margin-top: 14px;
 }
 
-.demo-directory .clinic-doctor-summary .clinic-summary-details > p:first-child {
-  margin: 0 0 8px;
-  font-weight: 700;
-}
 
 .demo-directory .clinic-summary-tags {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   margin: 0 0 11px;
   padding: 0;
@@ -309,11 +299,10 @@
 .demo-directory .clinic-summary-tags li {
   display: flex;
   align-items: center;
-  min-height: calc(2lh + 6px);
   overflow-wrap: anywhere;
   padding: 3px 7px;
-  border-radius: 6px;
-  background: #e8f4f6;
+  border-radius: 99px;
+  background: var(--color-accent-soft);
   color: var(--color-accent-deep);
   font-size: 13px;
   line-height: 1.35;
@@ -321,6 +310,7 @@
 
 .demo-directory .clinic-doctor-summary .clinic-summary-audience {
   display: flex;
+  justify-content: center;
   align-items: baseline;
   gap: 7px;
   margin: 0 0 14px;
@@ -336,7 +326,7 @@
   width: 100%;
   margin: auto 0 0 !important;
   min-height: 42px;
-  border-radius: 8px;
+  border-radius: 2px;
   background: var(--color-accent);
   color: white !important;
   padding: 7px 12px;

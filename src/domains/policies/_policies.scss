@@ -35,6 +35,85 @@
   max-width: 850px;
 }
 
+.demo-editorial .editorial-policy-with-index {
+  display: grid;
+  align-items: start;
+  gap: 32px;
+  max-width: 1200px;
+}
+
+.demo-editorial .editorial-policy-index {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--panel-background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.demo-editorial .editorial-policy-index h2,
+.demo-editorial .editorial-policy-with-index .editorial-policy-copy h2 {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+.demo-editorial .editorial-policy-index ol {
+  padding-inline-start: 20px;
+  margin: 0;
+}
+
+.demo-editorial .editorial-policy-index li {
+  list-style: decimal;
+  margin-top: 6px;
+  color: var(--color-accent);
+}
+
+.demo-editorial .editorial-policy-index a {
+  color: var(--color-accent);
+}
+
+.demo-editorial .editorial-policy-index a:hover {
+  text-decoration: underline;
+}
+
+.demo-editorial .editorial-policy-index-notes {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.demo-editorial .editorial-policy-index-notes p {
+  margin: 0;
+}
+
+.demo-editorial .editorial-policy-with-index .editorial-policy-copy section {
+  display: flex;
+  gap: 16px;
+}
+
+.demo-editorial .editorial-policy-with-index .editorial-policy-copy section + section {
+  margin-top: 28px;
+  padding-top: 28px;
+}
+
+.demo-editorial .editorial-policy-with-index .editorial-policy-copy p {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.demo-editorial .editorial-policy-section-icon {
+  flex: 0 0 24px;
+  padding-top: 5px;
+  color: var(--color-accent);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .demo-editorial .editorial-policy-with-index {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
 .demo-editorial .editorial-policy-copy,
 .demo-home .editorial-policy-nav {
   padding: clamp(19px, 3vw, 36px);

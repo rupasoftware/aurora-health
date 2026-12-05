@@ -1,7 +1,7 @@
 // FAQ content. `visitQuestions` is reused on the home page.
 export const faqHeader = {
   "title": "Perguntas frequentes",
-  "description": "Encontre respostas sobre a Aurora Health, nossas especialidades e como funciona o formulário de contato."
+  "description": "Encontre respostas claras sobre a Aurora Health, nossas especialidades médicas, convênios e como agendar sua consulta."
 }
 
 export const visitQuestions = [

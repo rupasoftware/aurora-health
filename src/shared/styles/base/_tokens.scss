@@ -1,24 +1,30 @@
 // Design tokens (colors, surfaces, spacing) scoped to the .demo-home wrapper.
 .demo-home {
-  --color-heading: #142c47;
-  --color-accent: #06647b;
-  --color-accent-deep: #06455e;
-  --color-accent-soft: #d9f3f8;
-  --color-text-muted: #435368;
-  --color-border: #dce9ef;
+  --content-width: min(1296px, 90%);
+  --color-heading: #191c1d;
+  --color-accent: #003b46;
+  --color-accent-deep: #003b46;
+  --color-accent-soft: #eaf2f5;
+  --color-text-muted: #40484b;
+  --color-border: #bfc8cb;
   --surface-shadow: 0 7px 18px #16466217;
   --card-padding: clamp(15px, 2vw, 25px);
   --focus-ring: #058aa0;
   --page-background: #fff;
-  --hero-background-start: #f0f8fb;
-  --hero-background: linear-gradient(115deg, var(--hero-background-start), #d9edf2);
-  --section-background: linear-gradient(115deg, #edf7f9, #dceff3);
-  --panel-background: #f7fafb;
-  --callout-background: linear-gradient(120deg, #177483, #074f5e);
+  --hero-background-start: #eaf2f5;
+  --hero-background: var(--hero-background-start);
+  --section-background: #eaf2f5;
+  --panel-background: #f2f4f5;
+  --callout-background: #0c5361;
   --page-section-space: clamp(40px, 5.5vw, 88px);
-  --page-hero-space: clamp(36px, 4vw, 64px);
+  --page-hero-space: 64px;
   --content-group-space: clamp(28px, 3.4vw, 48px);
+  --color-primary-container: #0c5361;
+  --color-deep-footer: #062d36;
+  --color-on-deep-footer: #ebf5f7;
+  --font-headline: "Afacad Flux", Arial, sans-serif;
+  --font-body: "Instrument Sans", Arial, sans-serif;
   background: var(--page-background);
   color: var(--color-heading);
-  font-family: Lato, Arial, sans-serif;
+  font-family: var(--font-body);
 }

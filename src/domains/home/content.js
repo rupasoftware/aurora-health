@@ -1,31 +1,27 @@
 // Static content for the home page (all copy is pt-BR).
 export const homeHero = {
-  label: 'Clínica multidisciplinar em São Paulo',
-  title: 'Cuidado integral',
-  emphasis: 'para toda a família',
-  description: 'Consultas médicas, exames diagnósticos e fisioterapia em um só lugar, com atendimento humanizado.',
+  title: 'Cuidado integral para toda a família',
+  description: 'Consultas médicas, exames diagnósticos e fisioterapia em um só lugar, com atendimento humanizado da pediatria à geriatria na Avenida Paulista.',
   careTypes: [
-    { icon: 'fa-stethoscope', label: 'Consultas médicas' },
-    { icon: 'fa-flask', label: 'Exames laboratoriais' },
-    { icon: 'fa-plus-square-o', label: 'Fisioterapia' },
+    'Consultas médicas',
+    'Exames laboratoriais',
+    'Fisioterapia',
   ],
 }
 
 export const homeAbout = {
-  label: 'Sobre a Aurora Health',
   title: 'Uma clínica para cada etapa da vida',
-  description: 'A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, em São Paulo. Oferece atendimento desde pediatria até geriatria, com foco em acolhimento e qualidade.',
+  description: 'A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, em São Paulo. Oferecemos atendimento integrado desde a pediatria até a geriatria, unindo acolhimento humano, diagnósticos ágeis e rigor clínico.',
   features: [
-    { icon: 'fa-users', label: 'Equipe médica qualificada' },
-    { icon: 'fa-medkit', label: '+10 especialidades' },
-    { icon: 'fa-calendar-o', label: 'Agendamento facilitado' },
+    { label: 'Equipe qualificada', description: 'Corpo clínico experiente' },
+    { label: '+10 especialidades', description: 'Cuidado no mesmo lugar' },
+    { label: 'Agendamento ágil', description: 'Horários flexíveis' },
   ],
 }
 
 export const homeServices = {
-  label: 'Nossos serviços',
   title: 'Saúde completa em um só lugar',
-  description: 'Conheça as especialidades médicas, exames e serviços de reabilitação da Aurora Health.',
+  description: 'Conheça as especialidades médicas, exames diagnósticos e serviços de reabilitação da Aurora Health.',
 }
 
 export const visitSteps = [
@@ -37,7 +33,7 @@ export const visitSteps = [
 
 export const reviews = [
   {
-    quote: '“Fui muito bem atendido na ortopedia. O Dr. Carlos explicou tudo com clareza.”',
+    quote: '“Fui muito bem atendido na ortopedia. O Dr. Carlos explicou tudo com clareza e me passou muita segurança no tratamento.”',
     author: 'Marcos Vinícius S.',
   },
   {
@@ -57,7 +53,7 @@ export const homeSections = {
     questionAction: 'Envie uma pergunta',
     servicesAction: 'Explorar serviços',
     aboutAction: 'Saiba mais sobre nós',
-    allServicesAction: 'Ver todos os serviços',
+    servicesContactAction: 'Consultar disponibilidade',
   },
   visit: {
     label: 'Seu atendimento',
@@ -69,11 +65,6 @@ export const homeSections = {
     title: 'Perguntas frequentes',
     description: 'Confira as principais dúvidas sobre os serviços e o funcionamento da clínica.',
     action: 'Ver todas as perguntas',
-  },
-  banner: {
-    title: 'Perguntas sobre a sua visita?',
-    description: 'Encontre os dados de contato da amostra da clínica e horário de atendimento.',
-    action: 'Ver horário de atendimento',
   },
   team: {
     label: 'A nossa equipe',

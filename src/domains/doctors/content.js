@@ -1,13 +1,16 @@
+import { imageUrl } from '../../shared/ui/imageUrl.js'
+
 // Doctor directory. `featuredExpertise` indexes select the tags shown on cards.
 export const doctorsHeader = {
   title: 'Nossa equipe médica',
   current: 'Médicos',
-  description: 'Conheça os profissionais da Aurora Health e suas especialidades de atuação.',
+  description: 'Conheça os especialistas da Aurora Health, suas áreas de atuação e escolha o profissional ideal para o seu atendimento.',
 }
 
 export const doctors = [
   {
     id: '11',
+    portrait: imageUrl('team/portrait-11.webp'),
     label: 'Dr. Carlos Eduardo Silva',
     specialty: 'Ortopedia',
     experience: '12 anos de experiência',
@@ -17,6 +20,7 @@ export const doctors = [
   },
   {
     id: '12',
+    portrait: imageUrl('team/portrait-12.webp'),
     label: 'Dra. Fernanda Oliveira Costa',
     specialty: 'Pediatria',
     experience: '8 anos de experiência',
@@ -31,6 +35,7 @@ export const doctors = [
   },
   {
     id: '13',
+    portrait: imageUrl('team/portrait-13.webp'),
     label: 'Dr. Roberto Almeida Santos',
     specialty: 'Medicina da Família',
     experience: '10 anos de experiência',
@@ -45,6 +50,7 @@ export const doctors = [
   },
   {
     id: '14',
+    portrait: imageUrl('team/portrait-14.webp'),
     label: 'Dra. Juliana Mendes Pereira',
     specialty: 'Dermatologia',
     experience: '9 anos de experiência',
@@ -59,6 +65,7 @@ export const doctors = [
   },
   {
     id: '18',
+    portrait: imageUrl('team/directory-18.webp'),
     label: 'Dra. Mariana Rocha Lima',
     specialty: 'Ginecologia e Obstetrícia',
     experience: '11 anos de experiência',
@@ -73,6 +80,7 @@ export const doctors = [
   },
   {
     id: '19',
+    portrait: imageUrl('team/directory-19.webp'),
     label: 'Dr. Ricardo Nunes Ferreira',
     specialty: 'Psiquiatria',
     experience: '13 anos de experiência',
@@ -87,6 +95,7 @@ export const doctors = [
   },
   {
     id: '20',
+    portrait: imageUrl('team/directory-20.webp'),
     label: 'Dr. André Barbosa Souza',
     specialty: 'Cardiologia',
     experience: '14 anos de experiência',
@@ -101,6 +110,7 @@ export const doctors = [
   },
   {
     id: '34',
+    portrait: imageUrl('team/directory-34.webp'),
     label: 'Dra. Luciana Alves Gomes',
     specialty: 'Saúde Reprodutiva',
     experience: '10 anos de experiência',
@@ -119,11 +129,7 @@ export const doctors = [
 export const doctorsDirectory = {
   title: 'Equipe médica',
   description: 'Escolha um perfil para aprender sobre sua especialidade.',
-  note: 'As informações desta demonstração são fictícias.',
-  banner: {
-    title: 'Dúvidas sobre a equipe médica?',
-    description: 'Use o formulário de contato para perguntar sobre um perfil ou uma especialidade.',
-  },
+  note: 'Perfis fictícios com fotografias ilustrativas.',
 }
 
 // Labels shared by the compact and full doctor cards.
@@ -136,7 +142,7 @@ export const doctorCardContent = {
 // Extended profile page labels, sidebar facts, and related sections.
 export const doctorDetailsContent = {
   parentLabel: 'Médicos',
-  example: 'Perfil profissional fictício',
+  example: 'Perfil fictício · Fotografia ilustrativa',
   languagesLabel: 'Idiomas',
   contactAction: 'Pergunte sobre este perfil',
   aboutTitle: 'Sobre o médico',

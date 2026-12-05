@@ -1,5 +1,5 @@
 // Inner-page About layout overrides.
-@use "../../shared/styles/base/breakpoints" as breakpoint;
+@use "@/shared/styles/base/breakpoints" as breakpoint;
 
 .demo-inner .clinic-about-story {
   padding-block: var(--page-section-space) 0;

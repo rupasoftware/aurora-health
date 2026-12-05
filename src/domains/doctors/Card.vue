@@ -22,7 +22,7 @@ const profile = computed(() => '/medicos/detalhes/' + doctor.id)
   >
     <img
       class="home-portrait"
-      src="/medics/placeholders/home-portrait.png"
+      :src="doctor.portrait"
       alt=""
       width="384"
       height="384"
@@ -34,7 +34,6 @@ const profile = computed(() => '/medicos/detalhes/' + doctor.id)
       <p class="clinic-summary-specialty">{{ doctor.specialty }}</p>
       <p class="clinic-summary-experience">{{ doctor.experience }}</p>
       <div class="clinic-summary-details">
-        <p>{{ doctorCardContent.expertiseLabel }}</p>
         <ul class="clinic-summary-tags" :aria-label="doctorCardContent.expertiseLabel">
           <li v-for="index in doctor.featuredExpertise" :key="index">{{ doctor.expertise[index] }}</li>
         </ul>

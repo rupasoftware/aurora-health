@@ -1,7 +1,8 @@
 <script setup>
+import ContactBanner from '@/shared/ui/ContactBanner.vue'
 import { computed } from 'vue'
-import PageBreadcrumbs from '../../shared/ui/Breadcrumbs.vue'
-import { services } from '../services/content.js'
+import PageHeader from '@/shared/ui/PageHeader.vue'
+import { services } from '@/domains/services/content.js'
 import { doctorDetailsContent, doctors } from './content.js'
 import { doctorDetails } from './doctorDetails.js'
 import RelatedDoctors from './Related.vue'
@@ -29,22 +30,24 @@ const facts = computed(() => [
 
 <template>
   <main id="home-content">
+    <PageHeader :title="doctor.label" :description="profile.role" :parent="parent">
+      <p class="clinic-doctor-experience">{{ doctor.experience }} · {{ doctor.audience }}</p>
+    </PageHeader>
     <section class="clinic-doctor-profile">
       <div class="home-wrap">
-        <PageBreadcrumbs :current="doctor.label" :parent="parent" />
         <article class="clinic-doctor-sheet" aria-labelledby="doctor-profile-title">
           <!-- Header: portrait, role, languages, and contact action -->
           <header class="clinic-doctor-overview">
             <img
               class="clinic-doctor-portrait"
-              src="/medics/placeholders/home-portrait.png"
+              :src="doctor.portrait"
               alt=""
               width="384"
               height="384"
             />
             <div>
               <p class="home-label">{{ doctor.specialty }}</p>
-              <h1 id="doctor-profile-title">{{ doctor.label }}</h1>
+              <h2 id="doctor-profile-title">{{ doctor.label }}</h2>
               <p class="clinic-doctor-role">{{ profile.role }}</p>
               <p class="clinic-doctor-example">{{ content.example }}</p>
               <p class="clinic-doctor-experience">
@@ -138,5 +141,6 @@ const facts = computed(() => [
       :title="content.relatedTitle"
       :label="content.relatedLabel"
     />
+    <ContactBanner />
   </main>
 </template>

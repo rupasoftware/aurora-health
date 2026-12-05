@@ -1,6 +1,7 @@
 // Extended service details keyed by service id; ids link back to the catalog.
 export const serviceDetails = {
   35: {
+    lead: 'Consultas especializadas para ouvido, nariz, garganta, alterações auditivas, sinusite e outras condições respiratórias.',
     overview: [
       'A Otorrinolaringologia cuida de ouvido, nariz e garganta em um só lugar. Você pode entender melhor os tipos de queixas atendidas antes de marcar uma consulta.',
     ],
@@ -252,5 +253,24 @@ export const serviceDetails = {
     enquiry: 'Leve laudo médico, exames de imagem e relatórios de fisioterapia anteriores, se houver.',
     doctorIds: [],
     relatedIds: ['39', '41', '42'],
+  },
+  geriatria: {
+    overview: [
+      'A Geriatria acompanha a saúde de pessoas idosas e considera a rotina, o histórico de saúde e a autonomia no atendimento.',
+    ],
+    topics: [
+      {
+        title: 'Avaliação da saúde',
+        description: 'Conversa sobre histórico, rotina e necessidades de cuidado.',
+      },
+      {
+        title: 'Autonomia e mobilidade',
+        description: 'Acompanhamento das dificuldades que afetam as atividades do dia a dia.',
+      },
+    ],
+    audience: 'Pessoas idosas e seus cuidadores',
+    enquiry: 'Consulte a equipe sobre disponibilidade e como preparar a primeira visita.',
+    doctorIds: [],
+    relatedIds: ['41', '47', '37'],
   },
 }

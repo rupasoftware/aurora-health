@@ -15,5 +15,7 @@ export const scrollTopContent = {
 }
 
 export const contactBannerContent = {
-  defaultAction: 'Enviar uma pergunta',
+  title: 'Fale com a Aurora Health',
+  description: 'Tire suas dúvidas sobre os serviços, convênios e o horário de atendimento.',
+  action: 'Entrar em contato',
 }

@@ -2,9 +2,10 @@ FROM node:24-bookworm-slim AS frontend
 WORKDIR /build
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY index.html vite.config.js ./
+COPY index.html vite.config.js .env.production ./
 COPY src/ ./src/
 COPY public/ ./public/
+ARG VITE_R2_IMAGES_URL
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime

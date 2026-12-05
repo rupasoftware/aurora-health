@@ -1,5 +1,5 @@
 // Call-to-action banner shared by listing pages.
-@use "../styles/base/breakpoints" as breakpoint;
+@use "@/shared/styles/base/breakpoints" as breakpoint;
 
 .contact-banner {
   padding-block: clamp(8px, 1.7vw, 24px) var(--page-section-space);
@@ -10,44 +10,28 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(18px, 2.5vw, 32px);
-  padding: clamp(22px, 3vw, 42px) clamp(18px, 4vw, 54px);
-  border-radius: 18px;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 16px;
   background:
-    radial-gradient(ellipse at -8% -50%, #ffffff1a 0 40%, transparent 40.5%),
-    radial-gradient(ellipse at 108% 150%, #ffffff1a 0 38%, transparent 38.5%),
-    var(--callout-background);
-}
-
-.contact-banner-copy {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 24px);
-}
-
-.contact-banner-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 clamp(42px, 4vw, 54px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ffffff24;
-  color: white;
-  font-size: 26px;
+    radial-gradient(circle at right top, transparent 70px, #95d0e01a 71px 72px, transparent 73px 105px, #95d0e01a 106px 107px, transparent 108px),
+    linear-gradient(105deg, var(--callout-background), var(--color-accent));
+  box-shadow: var(--surface-shadow);
 }
 
 .contact-banner-title {
   color: white;
-  font-size: clamp(22px, 2.35vw, 32px);
-  line-height: 1.15;
+  font-size: 28px;
+  line-height: 34px;
 }
 
 .contact-banner-description {
-  color: white;
-  margin: 7px 0 0;
+  color: var(--color-on-deep-footer);
+  margin: 4px 0 0;
 }
 
 .home-button.contact-banner-action {
   justify-self: start;
+  border-radius: 4px;
   background: white;
   color: var(--color-heading) !important;
 }

@@ -1,6 +1,7 @@
 <script setup>
-import { site } from '../../app/config/site.js'
-import InnerPageHeader from '../../shared/ui/PageHeader.vue'
+import ContactBanner from '@/shared/ui/ContactBanner.vue'
+import { site } from '@/app/config/site.js'
+import InnerPageHeader from '@/shared/ui/PageHeader.vue'
 import ContactForm from './Form.vue'
 import { contactHeader, contactInfo, contactItems, contactMessage } from './content.js'
 
@@ -40,5 +41,6 @@ defineOptions({ name: 'ContactPage' })
         </section>
       </div>
     </section>
+    <ContactBanner />
   </main>
 </template>

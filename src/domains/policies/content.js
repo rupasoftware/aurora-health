@@ -35,43 +35,67 @@ export const policies = {
   },
   "privacy": {
     "title": "Política de privacidade",
+    "description": "Transparência sobre como tratamos suas informações de contato e protegemos a privacidade de nossos pacientes.",
     "sections": [
       {
+        "id": "coleta",
         "title": "O que o formulário coleta",
+        "indexLabel": "O que o formulário coleta",
+        "icon": "fa-clipboard",
         "parts": [
-          "O formulário de contato solicita nome, método de contato preferido, telefone ou e-mail, assunto da mensagem e o texto da sua dúvida. Você também pode indicar uma especialidade ou médico de interesse."
+          "O formulário de contato solicita apenas seu nome, canal de retorno preferido (e-mail ou telefone), assunto da mensagem e o texto da sua dúvida. Você também pode indicar, de forma opcional, uma especialidade ou profissional de interesse."
         ]
       },
       {
+        "id": "tratamento",
         "title": "O que acontece com a sua mensagem",
+        "indexLabel": "O que acontece com a mensagem",
+        "icon": "fa-lock",
         "parts": [
-          "Ao clicar em “Abrir rascunho de e-mail”, as informações preenchidas são encaminhadas para o seu aplicativo de e-mail, que prepara uma mensagem pronta para envio. A Aurora Health não armazena esses dados em seus servidores nem os compartilha com terceiros."
+          "As informações preenchidas são utilizadas exclusivamente para responder à sua solicitação de atendimento ou esclarecer dúvidas sobre a clínica. Não comercializamos nem compartilhamos seus dados de contato com terceiros."
         ]
       },
       {
+        "id": "email",
         "title": "Responsabilidade do seu e-mail",
+        "indexLabel": "Responsabilidade do e-mail",
+        "icon": "fa-envelope-o",
         "parts": [
-          "O rascunho gerado fica disponível no seu aplicativo de e-mail. Você pode editá-lo, enviar ou descartá-lo. O envio final é feito por meio do seu provedor de e-mail, sob seus próprios termos de uso e política de privacidade."
+          "Quando o envio é feito pelo seu aplicativo de e-mail, você pode revisar, editar ou descartar a mensagem antes da transmissão. O tráfego final ocorre por meio do seu próprio provedor, sujeito às políticas de segurança dele."
         ]
       },
       {
+        "id": "cookies",
         "title": "Cookies e dados de navegação",
+        "indexLabel": "Cookies e dados de navegação",
+        "icon": "fa-shield",
         "parts": [
-          "O site não utiliza cookies de rastreamento nem scripts de análise de terceiros. O servidor pode registrar dados técnicos básicos de navegação, como páginas acessadas e horário de requisição, exclusivamente para fins de operação e segurança."
+          "Este site não utiliza cookies de rastreamento publicitário nem scripts invasivos de terceiros. Registros técnicos básicos de acesso podem ser mantidos apenas para estabilidade, desempenho e segurança da plataforma."
         ]
       },
       {
+        "id": "boas-praticas",
         "title": "O que não enviar pelo formulário",
+        "indexLabel": "O que não enviar no formulário",
+        "icon": "fa-exclamation-circle",
         "parts": [
-          "Não inclua prontuários médicos, resultados de exames, documentos de identidade (RG, CPF), carteirinhas de convênio ou dados bancários na mensagem. Mantenha o conteúdo restrito a dúvidas gerais sobre atendimento e especialidades. Leia nossos ",
+          "Não inclua prontuários médicos, resultados de exames, documentos de identidade (RG, CPF), carteirinhas de convênio ou dados bancários na mensagem. Leia também nossos ",
           {
             "to": "/termos-e-condicoes",
             "text": "Termos e condições"
           },
-          " para mais informações."
+          "."
         ]
       }
-    ]
+    ],
+    "index": {
+      "title": "Resumo e índice",
+      "icon": "fa-shield",
+      "notes": [
+        "Conformidade LGPD",
+        "Dúvidas sobre seus dados podem ser enviadas para contato@aurorahealth.com.br."
+      ]
+    }
   },
   "refund": {
     "title": "Política de reembolso",
@@ -86,52 +110,75 @@ export const policies = {
   },
   "terms": {
     "title": "Termos e condições",
+    "description": "Condições gerais de uso do portal informativo da Aurora Health e orientações sobre agendamentos e atendimento.",
     "sections": [
       {
+        "id": "sobre-clinica",
         "title": "Sobre a clínica",
+        "indexLabel": "Sobre a clínica",
+        "icon": "fa-hospital-o",
         "parts": [
-          "A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, em São Paulo. As informações de contato, horários e endereço apresentadas no site correspondem à unidade física da clínica."
+          "A Aurora Health é uma clínica multidisciplinar localizada na Avenida Paulista, 1500, em São Paulo (SP). As informações de contato, horários de funcionamento e especialidades apresentadas neste site correspondem à nossa unidade de atendimento presencial e por telemedicina."
         ]
       },
       {
+        "id": "info-saude",
         "title": "Informações de saúde",
+        "indexLabel": "Informações de saúde",
+        "icon": "fa-medkit",
         "parts": [
-          "As descrições de serviços e artigos do blog são de caráter geral e educativo. Eles não fornecem diagnóstico, plano de tratamento ou aconselhamento médico. Para questões de saúde pessoal, consulte um profissional de saúde qualificado. Em caso de emergência, procure o serviço de emergência mais próximo."
+          "As descrições de serviços e artigos do blog têm caráter informativo e educativo. Elas não substituem avaliação clínica individualizada, diagnóstico ou prescrição médica. Em casos de urgência ou emergência, procure imediatamente o pronto-socorro mais próximo."
         ]
       },
       {
+        "id": "agendamentos",
         "title": "Agendamentos",
+        "indexLabel": "Agendamentos",
+        "icon": "fa-calendar-o",
         "parts": [
-          "O site permite o envio de mensagens e dúvidas por meio do formulário de contato. O agendamento de consultas é realizado por telefone ou diretamente na recepção da clínica."
+          "O site permite o envio de perguntas e solicitações pelo formulário de contato. A confirmação de datas e horários de consultas é realizada por nossa equipe de recepção por telefone, e-mail ou presencialmente na clínica."
         ]
       },
       {
+        "id": "uso-formulario",
         "title": "Uso do formulário de contato",
+        "indexLabel": "Uso do formulário de contato",
+        "icon": "fa-envelope-o",
         "parts": [
-          "O ",
+          "Ao utilizar o ",
           {
             "to": "/contato#mensagem",
             "text": "formulário de contato"
           },
-          " prepara um rascunho de e-mail em seu aplicativo. Não envie prontuários, laudos de exames, documentos de identificação ou dados bancários pelo formulário."
+          ", mantenha sua mensagem objetiva sobre especialidades, horários ou convênios. Não envie prontuários completos, laudos de exames, documentos de identidade ou dados bancários pelo formulário."
         ]
       },
       {
+        "id": "privacidade-duvidas",
         "title": "Privacidade e dúvidas",
+        "indexLabel": "Privacidade e dúvidas",
+        "icon": "fa-shield",
         "parts": [
-          "A ",
+          "Nossa ",
           {
             "to": "/politica-de-privacidade",
             "text": "Política de privacidade"
           },
-          " detalha como seus dados são tratados no rascunho de e-mail. Acesse a ",
+          " detalha como tratamos os dados informados no contato. Você também pode acessar as ",
           {
             "to": "/perguntas-frequentes",
-            "text": "FAQ"
+            "text": "Perguntas frequentes"
           },
-          " para esclarecer dúvidas comuns sobre o uso do site e da clínica."
+          " para esclarecer dúvidas comuns."
         ]
       }
-    ]
+    ],
+    "index": {
+      "title": "Índice da página",
+      "icon": "fa-gavel",
+      "notes": [
+        "Atualizado em dezembro de 2026"
+      ]
+    }
   }
 }

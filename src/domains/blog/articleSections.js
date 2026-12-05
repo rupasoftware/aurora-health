@@ -1,6 +1,53 @@
 // Long-form article content keyed by article id.
 // Each paragraph is an array of parts: plain text, { to, text }, or { emphasis }.
 export const articleSections = {
+  "check-up-anual": [
+    {
+      "id": "sec-importancia",
+      "title": "Por que manter uma rotina anual de avaliação",
+      "paragraphs": [
+        [
+          "Alterações silenciosas — como aumento gradual da pressão arterial, alterações no colesterol, resistência à insulina ou deficiências vitamínicas — raramente causam sintomas nos estágios iniciais. Quando acompanhadas ano a ano pelo mesmo médico de referência, pequenas variações ficam visíveis antes que evoluam para quadros mais complexos."
+        ]
+      ]
+    },
+    {
+      "id": "sec-exames",
+      "title": "Principais grupos de exames por faixa etária",
+      "paragraphs": [
+        [
+          "Embora cada paciente tenha necessidades individuais, alguns exames formam a base do acompanhamento adulto e sênior na Aurora Health:"
+        ],
+        [
+          {
+            "emphasis": "Dos 20 aos 39 anos:"
+          },
+          " hemograma completo, glicemia de jejum, perfil lipídico, função hepática e renal, além de aferição regular da pressão arterial."
+        ],
+        [
+          {
+            "emphasis": "Dos 40 aos 59 anos:"
+          },
+          " avaliação cardiológica periódica, rastreamento metabólico completo, exames tireoidianos e acompanhamento específico conforme sexo e histórico familiar."
+        ],
+        [
+          {
+            "emphasis": "A partir dos 60 anos:"
+          },
+          " monitoramento de saúde óssea, vitaminas B12 e D, rastreio cardiovascular ampliado e revisão contínua de medicações em uso."
+        ]
+      ]
+    },
+    {
+      "id": "sec-agendamento",
+      "title": "Como funciona o check-up integrado na clínica",
+      "paragraphs": [
+        [
+          "Na unidade da Av. Paulista, você realiza a consulta clínica inicial, coleta os exames laboratoriais no mesmo local e retorna com o especialista para revisar todos os resultados em conjunto, sem precisar deslocar-se entre diferentes endereços."
+        ]
+      ]
+    }
+  ],
   7: [
     {
       id: 'section-1',

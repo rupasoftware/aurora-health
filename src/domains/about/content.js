@@ -1,10 +1,12 @@
+import { imageUrl } from '../../shared/ui/imageUrl.js'
+
 // Static content for the About page (all copy is pt-BR).
-export const imagePlaceholder = '/medics/placeholders/home-landscape.png'
+export const clinicImage = imageUrl('consultations/family-consultation.webp')
 
 export const aboutHeader = {
   title: 'Sobre a Aurora Health',
   current: 'Sobre nós',
-  description: 'Conheça nossa história, missão e a equipe de profissionais que cuidam da sua saúde.',
+  description: 'Conheça nossa história, missão e a equipe multidisciplinar dedicada a cuidar da saúde da sua família.',
 }
 
 export const aboutStory = {
@@ -62,16 +64,19 @@ export const steps = [
 export const photos = [
   {
     caption: 'Recepção',
+    image: imageUrl('clinic/clinic-lobby.webp'),
     icon: 'fa-user',
     description: 'Espaço de acolhimento desde a sua chegada.',
   },
   {
     caption: 'Consultório médico',
+    image: imageUrl('clinic/about-office.webp'),
     icon: 'fa-stethoscope',
     description: 'Ambiente privativo para consultas e avaliações médicas.',
   },
   {
     caption: 'Sala de espera',
+    image: imageUrl('clinic/about-waiting.webp'),
     icon: 'fa-clock-o',
     description: 'Conforto e tranquilidade enquanto você aguarda sua consulta.',
   },
@@ -96,11 +101,6 @@ export const aboutSections = {
   guide: {
     title: 'Encontre o que você precisa',
     label: 'Explore a clínica',
-  },
-  banner: {
-    title: 'Fale com a Aurora Health',
-    description: 'Tire suas dúvidas sobre os serviços e o horário de atendimento.',
-    action: 'Entrar em contato',
   },
   spaces: {
     title: 'Um ambiente pensado para você',

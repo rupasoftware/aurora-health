@@ -1,5 +1,5 @@
 <script setup>
-import IconLink from '../../shared/ui/IconLink.vue'
+import IconLink from '@/shared/ui/IconLink.vue'
 import { serviceCardContent } from './content.js'
 
 // Service summary card backed by the shared IconLink component.

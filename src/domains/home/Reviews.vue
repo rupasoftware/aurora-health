@@ -9,28 +9,15 @@ const selected = shallowRef(0)
 </script>
 
 <template>
-  <section class="ref-reviews" id="example-reviews">
+  <section class="ref-reviews" id="example-reviews" :aria-label="homeSections.reviews.title">
     <div class="home-wrap ref-review-grid">
-      <div class="ref-review-media">
-        <img
-          class="home-portrait"
-          src="/medics/placeholders/home-portrait.png"
-          alt=""
-          width="384"
-          height="384"
-          loading="lazy"
-        /><span aria-hidden="true">“</span>
-      </div>
-      <div>
-        <h2 class="home-label">{{ homeSections.reviews.title }}</h2>
-        <!-- The live region announces the selected review to screen readers. -->
-        <div aria-live="polite" id="home-review-content">
-          <figure class="ref-review">
-            <blockquote>{{ reviews[selected].quote }}</blockquote>
-            <figcaption>{{ reviews[selected].author }}</figcaption>
-          </figure>
-        </div>
-      </div>
+      <figure class="ref-review" aria-live="polite" id="home-review-content">
+        <blockquote>{{ reviews[selected].quote }}</blockquote>
+        <figcaption>
+          <i class="fa fa-user-circle" aria-hidden="true"></i>
+          <span>{{ reviews[selected].author }}<small>Relato ilustrativo</small></span>
+        </figcaption>
+      </figure>
       <div class="ref-review-controls" :aria-label="homeSections.reviews.controlsLabel">
         <button
           v-for="(review, index) in reviews"

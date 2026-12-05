@@ -22,3 +22,45 @@
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+
+.demo-editorial .clinic-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 40px);
+}
+
+.demo-editorial .clinic-faq-help {
+  padding: var(--card-padding);
+  border-radius: 14px;
+  background: var(--panel-background);
+  color: var(--color-accent);
+}
+
+.demo-editorial .clinic-faq-help h2 {
+  margin-top: 8px;
+}
+
+.demo-editorial .clinic-faq-help .home-button {
+  width: 100%;
+}
+
+.demo-editorial .clinic-faq-layout .editorial-faq,
+.home-reference .ref-faq .editorial-faq {
+  gap: 0;
+}
+
+.demo-editorial .clinic-faq-layout .editorial-policy-nav,
+.home-reference .ref-faq .editorial-faq .editorial-policy-nav {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: var(--page-background);
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .demo-editorial .clinic-faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

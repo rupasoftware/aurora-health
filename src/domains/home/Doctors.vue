@@ -1,9 +1,9 @@
 <script setup>
-import { doctors } from '../doctors/content.js'
+import { doctors } from '@/domains/doctors/content.js'
 import { homeSections } from './content.js'
-import DoctorCard from '../doctors/Card.vue'
+import DoctorCard from '@/domains/doctors/Card.vue'
 import { onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
-import { scrollMotion } from '../../shared/ui/scrollMotion.js'
+import { scrollMotion } from '@/shared/ui/scrollMotion.js'
 
 defineOptions({ name: 'HomeDoctors' })
 
@@ -45,26 +45,13 @@ onUnmounted(() => observer.disconnect())
 <template>
   <section class="ref-team" aria-labelledby="ref-team-title">
     <div class="home-wrap ref-team-grid">
-      <div>
-        <p class="home-label">{{ homeSections.team.label }}</p>
+      <div class="ref-team-intro">
         <h2 id="ref-team-title">{{ homeSections.team.title }}</h2>
         <p>{{ homeSections.team.description }}</p>
         <RouterLink class="home-button ref-button-light" to="/medicos"
           >{{ homeSections.team.action }} →</RouterLink
         >
       </div>
-      <!-- Scrollable list of compact doctor cards -->
-      <ul
-        class="ref-doctor-track"
-        id="home-doctor-track"
-        ref="track"
-        @scroll.passive="updateControls"
-        :aria-label="homeSections.team.trackLabel"
-      >
-        <li v-for="doctor in doctors" :key="doctor.id">
-          <DoctorCard :doctor="doctor" compact />
-        </li>
-      </ul>
       <div class="ref-doctor-controls" :aria-label="homeSections.team.controlsLabel">
         <button
           type="button"
@@ -87,6 +74,18 @@ onUnmounted(() => observer.disconnect())
           ›
         </button>
       </div>
+      <!-- Scrollable list of compact doctor cards -->
+      <ul
+        class="ref-doctor-track"
+        id="home-doctor-track"
+        ref="track"
+        @scroll.passive="updateControls"
+        :aria-label="homeSections.team.trackLabel"
+      >
+        <li v-for="doctor in doctors" :key="doctor.id">
+          <DoctorCard :doctor="doctor" compact />
+        </li>
+      </ul>
     </div>
   </section>
 </template>

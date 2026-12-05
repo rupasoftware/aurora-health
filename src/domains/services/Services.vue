@@ -1,9 +1,9 @@
 <script setup>
 import { services, servicesDirectory, servicesHeader } from './content.js'
 import ServiceCard from './Card.vue'
-import InnerPageHeader from '../../shared/ui/PageHeader.vue'
-import GridSection from '../../shared/ui/GridSection.vue'
-import ContactBanner from '../../shared/ui/ContactBanner.vue'
+import InnerPageHeader from '@/shared/ui/PageHeader.vue'
+import GridSection from '@/shared/ui/GridSection.vue'
+import ContactBanner from '@/shared/ui/ContactBanner.vue'
 
 defineOptions({ name: 'ServicesPage' })
 </script>
@@ -21,9 +21,6 @@ defineOptions({ name: 'ServicesPage' })
     >
       <ServiceCard v-for="service in services" :key="service.id" :service="service" />
     </GridSection>
-    <ContactBanner
-      :title="servicesDirectory.banner.title"
-      :description="servicesDirectory.banner.description"
-    />
+    <ContactBanner />
   </main>
 </template>

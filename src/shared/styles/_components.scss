@@ -6,7 +6,7 @@
 // ---------------------------------------------------------------------------
 
 .demo-home .home-wrap {
-  width: min(1200px, calc(100% - 48px));
+  width: var(--content-width);
   margin-inline: auto;
 }
 
@@ -15,7 +15,7 @@
 .demo-home main h3 {
   margin: 0;
   color: var(--color-heading);
-  font-family: Poppins, Lato, sans-serif;
+  font-family: var(--font-headline) !important;
   font-weight: 700;
 }
 
@@ -30,15 +30,13 @@
 
 .demo-home .home-logo-mark {
   flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  border: 2px solid #28a4b5;
-  color: var(--color-accent);
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
   background: white;
-  font: 700 25px/1 Arial, sans-serif;
+  object-fit: contain;
 }
 
 // ---------------------------------------------------------------------------
@@ -60,7 +58,7 @@
   border-radius: 12px;
   background: var(--color-accent);
   color: white !important;
-  font: 700 15px/1.35 Lato, sans-serif;
+  font: 700 15px/1.35 var(--font-body);
   text-decoration: none;
   transition: background .18s, transform .18s;
 
@@ -294,8 +292,6 @@
 .demo-home .home-service-icon {
   display: inline-grid;
   place-items: center;
-  border-radius: 50%;
-  background: var(--color-accent-soft);
   color: var(--color-accent);
   width: 58px;
   height: 58px;
@@ -349,7 +345,7 @@
 
 .demo-home .home-quote {
   color: #3db1bc;
-  font: 800 42px/.7 Poppins, sans-serif;
+  font: 800 42px/.7 var(--font-headline);
 }
 
 .demo-home .home-stars {
@@ -503,7 +499,7 @@
 
 @media (max-width: breakpoint.$mobile-max) {
   .demo-home .home-wrap {
-    width: calc(100% - 30px);
+    width: var(--content-width);
   }
 
   .demo-home .home-logo-mark {
