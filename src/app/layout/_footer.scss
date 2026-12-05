@@ -17,12 +17,8 @@
   padding-block: clamp(36px, 4vw, 60px);
 }
 
-.demo-home .home-footer-brand,
 .demo-home .home-footer h2 {
   color: white;
-}
-
-.demo-home .home-footer h2 {
   font: 700 14px/1.3 var(--font-body);
   text-transform: uppercase;
   margin: 0 0 12px;
@@ -46,7 +42,6 @@
 
 .demo-home .home-footer p {
   max-width: 30ch;
-  margin-top: 14px;
 }
 
 .demo-home .home-footer a:hover {

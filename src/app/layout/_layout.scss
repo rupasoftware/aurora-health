@@ -1,16 +1,16 @@
 // Global layout widths for the header and footer containers.
 
-.demo-home .mainmenu-area .logo a,
-.demo-home .home-footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--color-accent-deep);
-  font-family: var(--font-headline);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -.045em;
-  white-space: nowrap;
+.demo-home .mainmenu-area .logo a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.demo-home .home-logo {
+  display: block;
+  width: clamp(124px, 17vw, 176px);
+  max-width: 100%;
+  height: auto;
 }
 
 .demo-home :is(.top-bar-area, .mainmenu-area) > .container,

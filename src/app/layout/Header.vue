@@ -119,8 +119,8 @@ onUnmounted(() => listeners.abort())
       <div class="row">
         <div class="col-lg-12 clearfix">
           <div class="logo pull-left">
-            <RouterLink to="/"
-              ><img class="home-logo-mark" :src="imageUrl('brand/brand-mark.webp')" alt="" width="40" height="40" /><span>{{ site.name }}</span>
+            <RouterLink to="/">
+              <img class="home-logo" :src="imageUrl('brand/logo.png')" :alt="site.name" width="2172" height="724" />
             </RouterLink>
           </div>
           <nav

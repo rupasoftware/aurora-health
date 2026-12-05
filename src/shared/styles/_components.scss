@@ -28,17 +28,6 @@
   outline-offset: 4px;
 }
 
-.demo-home .home-logo-mark {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  padding: 2px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: white;
-  object-fit: contain;
-}
-
 // ---------------------------------------------------------------------------
 // Buttons and text links
 // ---------------------------------------------------------------------------
@@ -500,12 +489,6 @@
 @media (max-width: breakpoint.$mobile-max) {
   .demo-home .home-wrap {
     width: var(--content-width);
-  }
-
-  .demo-home .home-logo-mark {
-    width: 29px;
-    height: 29px;
-    font-size: 21px;
   }
 
   .demo-home .home-hero-grid,

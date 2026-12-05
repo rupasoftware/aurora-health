@@ -1,7 +1,7 @@
 <p align="center">
   <img
-      src="public/images/consultations/family-consultation.webp"
-      alt="Aurora Health Banner"
+      src="https://pub-bfa3749535d64e01a6e1da3d9aef1d2a.r2.dev/images/brand/logo.png"
+      alt="Aurora Health"
       width="100%"
     />
 </p>
