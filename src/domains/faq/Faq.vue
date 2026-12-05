@@ -1,0 +1,18 @@
+<script setup>
+import InnerPageHeader from '../../shared/ui/PageHeader.vue'
+import Questions from './Questions.vue'
+import { faqHeader, faqQuestions } from './content.js'
+
+defineOptions({ name: 'FaqPage' })
+</script>
+
+<template>
+  <main id="home-content">
+    <InnerPageHeader v-bind="faqHeader" />
+    <section class="editorial-policy-section" aria-label="Perguntas e respostas">
+      <div class="home-wrap editorial-faq">
+        <Questions :questions="faqQuestions" />
+      </div>
+    </section>
+  </main>
+</template>

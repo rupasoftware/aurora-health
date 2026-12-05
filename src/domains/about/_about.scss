@@ -1,0 +1,72 @@
+@use "../../shared/styles/base/breakpoints" as breakpoint;
+
+.about-page > :not(.clinic-inner-hero) .home-wrap { width: min(1120px, 85%); }
+.about-page .clinic-about-story .home-about-grid { align-items: start; gap: clamp(22px, 3.5vw, 48px); }
+.about-page .clinic-about-story .clinic-about-photo { border-radius: 17px; }
+.about-page .clinic-about-story .clinic-about-photo .home-image { aspect-ratio: 2.15; }
+.about-page .clinic-about-story h2, .about-page .about-section h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.13;
+  letter-spacing: -.05em;
+}
+.about-page .clinic-about-story p, .about-page .about-intro p { margin: 8px 0 0; }
+.about-page .clinic-about-story .home-label, .about-page .about-intro .home-label { margin: 0 0 6px; }
+.about-page .about-section { padding-block: var(--page-section-space); }
+.about-page .about-section .home-section-intro { margin-bottom: clamp(16px, 2vw, 25px); }
+.about-page .about-section .home-section-intro > p:not(.home-label) { margin: 6px auto 0; }
+.about-page .about-purpose .card-surface, .about-page .about-space { background: var(--panel-background); }
+.about-page .about-commitment { background: var(--section-background); }
+.about-page .about-commitment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+}
+.about-page .about-commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.about-page .about-commitment-grid .info-card { padding: 14px; }
+.about-page .about-commitment-grid .info-card .home-service-icon { width: 44px; height: 44px; font-size: 23px; }
+.about-page .about-space { overflow: hidden; }
+.about-page .about-space button:focus-visible { outline-offset: -4px; }
+.about-page .about-space .home-image { aspect-ratio: 2.15; }
+.about-page .about-space-copy { display: flex; gap: 12px; padding: 13px 16px 16px; }
+.about-page .about-space-copy > .fa { color: var(--color-accent); flex: none; font-size: 23px; }
+.about-page .about-space-copy p { margin: 4px 0 0; }
+.about-page .about-steps {
+  list-style: none;
+  counter-reset: about-step;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+.about-page .about-steps li { display: flex; align-items: flex-start; gap: 14px; counter-increment: about-step; }
+.about-page .about-steps li::before {
+  content: counter(about-step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #dff1f4;
+  color: var(--color-accent);
+  font-size: 21px;
+  font-weight: 800;
+}
+.about-page .about-steps p { margin: 5px 0 0; }
+@media (max-width: 991px) {
+  .about-page .about-commitment-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: breakpoint.$mobile-max) {
+  .about-page > :not(.clinic-inner-hero) .home-wrap { width: calc(100% - 30px); }
+  .about-page .clinic-about-story .clinic-about-photo { order: 0; }
+  .about-page .about-section .home-grid-three,
+  .about-page .about-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .about-page .about-commitment-grid { grid-template-columns: minmax(0, 1fr); }
+}

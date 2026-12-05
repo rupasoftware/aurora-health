@@ -1,0 +1,23 @@
+.demo-home {
+  --color-heading: #142c47;
+  --color-accent: #06647b;
+  --color-accent-deep: #06455e;
+  --color-accent-soft: #d9f3f8;
+  --color-text-muted: #435368;
+  --color-border: #dce9ef;
+  --surface-shadow: 0 7px 18px #16466217;
+  --card-padding: clamp(15px, 2vw, 25px);
+  --focus-ring: #058aa0;
+  --page-background: #fff;
+  --hero-background-start: #f0f8fb;
+  --hero-background: linear-gradient(115deg, var(--hero-background-start), #d9edf2);
+  --section-background: linear-gradient(115deg, #edf7f9, #dceff3);
+  --panel-background: #f7fafb;
+  --callout-background: linear-gradient(120deg, #177483, #074f5e);
+  --page-section-space: clamp(40px, 5.5vw, 88px);
+  --page-hero-space: clamp(36px, 4vw, 64px);
+  --content-group-space: clamp(28px, 3.4vw, 48px);
+  background: var(--page-background);
+  color: var(--color-heading);
+  font-family: Lato, Arial, sans-serif;
+}

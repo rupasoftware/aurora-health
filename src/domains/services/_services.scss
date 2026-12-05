@@ -1,0 +1,54 @@
+@use "../../shared/styles/base/breakpoints" as breakpoint;
+
+.demo-directory .home-service-card h3 { overflow-wrap: anywhere; }
+.demo-directory .clinic-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.demo-directory .clinic-service-content { padding-block: var(--page-section-space); }
+.demo-directory .clinic-service-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
+  align-items: start;
+  gap: clamp(20px,5vw,65px);
+}
+.demo-directory .clinic-service-content h2 {
+  font-size: clamp(22px,3vw,35px);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.demo-directory .clinic-service-overview > p:not(.home-label) {
+  max-width: 64ch;
+  margin: 0 0 26px;
+  line-height: 1.6;
+  font-size: 16px;
+}
+.demo-directory .clinic-service-overview .home-label { margin: 0 0 6px; }
+.demo-directory .clinic-service-points { margin: 0; padding: 0; list-style: none; }
+.demo-directory .clinic-service-points li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.demo-directory .clinic-service-points .fa { color: var(--color-accent); flex: none; }
+.demo-directory .clinic-service-points p { margin: 6px 0 0; line-height: 1.5; }
+.demo-directory .clinic-service-facts {
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: clamp(15px, 2.6vw, 26px);
+  background: var(--panel-background);
+}
+.demo-directory .clinic-service-facts h2 { font-size: clamp(20px,2.5vw,27px); }
+.demo-directory .clinic-service-facts dl { margin: 0; }
+.demo-directory .clinic-service-facts dl > div { padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+.demo-directory .clinic-service-facts dt { color: var(--color-heading); font-weight: 800; }
+.demo-directory .clinic-service-facts dt .fa { width: 18px; color: var(--color-accent); }
+.demo-directory .clinic-service-facts dd { margin: 4px 0 0; line-height: 1.5; color: var(--color-text-muted); }
+.demo-directory .clinic-service-facts > p { margin: 11px 0 0; font-size: 13px; }
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-directory .clinic-service-content-grid { grid-template-columns: minmax(0,1fr); }
+  .demo-directory .clinic-service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .demo-directory .clinic-service-grid { grid-template-columns: minmax(0,1fr); }
+}

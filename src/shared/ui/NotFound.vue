@@ -8,8 +8,4 @@
   </main>
 </template>
 
-<style scoped>
-.medics-not-found {
-  padding-block: max(72px, var(--page-section-space));
-}
-</style>
+<style scoped lang="scss" src="./_not-found.scss"></style>

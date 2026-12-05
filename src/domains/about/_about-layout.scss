@@ -1,0 +1,20 @@
+@use "../../shared/styles/base/breakpoints" as breakpoint;
+
+.demo-inner .clinic-about-story { padding-block: var(--page-section-space) 0; }
+.demo-inner .clinic-about-story .home-about-grid { grid-template-columns: 1fr 1fr; }
+.demo-inner .clinic-about-photo { overflow: hidden; border-radius: 26px; }
+.demo-inner .clinic-about-photo .home-image {
+  aspect-ratio: 1.62;
+  border-radius: 0;
+  transition: transform .2s;
+}
+.demo-inner .clinic-about-photo:hover .home-image { transform: scale(1.025); }
+.demo-inner .clinic-about-story .home-text-link { display: inline-block; margin-top: 5px; }
+.demo-inner .clinic-about-guide { padding-block: var(--page-section-space); }
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-inner .clinic-about-photo { order: 1; border-radius: 20px; }
+  .demo-inner .clinic-about-guide .home-grid-three { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-inner .clinic-about-photo .home-image { transition: none; }
+}

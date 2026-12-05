@@ -1,0 +1,17 @@
+@use "base/tokens";
+@use "legacy";
+@use "components";
+@use "../../app/layout/layout";
+@use "../../app/layout/header";
+@use "../../app/layout/footer";
+@use "../../domains/home/home";
+@use "page-header";
+@use "../../domains/about/about-layout";
+@use "../../domains/contact/contact";
+@use "directory";
+@use "../../domains/doctors/doctors";
+@use "../../domains/services/services";
+@use "../../domains/policies/policies";
+@use "../../domains/blog/blog";
+@use "../../domains/faq/faq";
+@use "controls";

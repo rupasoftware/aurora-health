@@ -1,0 +1,51 @@
+.demo-editorial .clinic-inner-hero h1 { overflow-wrap: anywhere; }
+.demo-editorial .editorial-policy-copy section + section {
+  margin-top: var(--content-group-space);
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+.demo-editorial .editorial-policy-copy h2 {
+  font-size: clamp(23px, 3vw, 33px);
+  letter-spacing: -.043em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.demo-editorial .editorial-policy-copy p { max-width: 68ch; margin: 0; font-size: 17px; line-height: 1.65; }
+.demo-editorial .editorial-policy-section { padding-block: var(--page-section-space); }
+.demo-editorial .editorial-policy-reading { max-width: 850px; }
+.demo-editorial .editorial-policy-copy,
+.demo-home .editorial-policy-nav {
+  padding: clamp(19px, 3vw, 36px);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  box-shadow: var(--surface-shadow);
+}
+.demo-home .editorial-policy-nav { background: var(--panel-background); padding: 14px 16px; }
+.demo-home .editorial-policy-nav summary {
+  cursor: pointer;
+  color: var(--color-accent-deep);
+  font-size: 16px;
+  font-weight: 800;
+  padding: 2px;
+}
+.demo-home .editorial-policy-nav summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+}
+.demo-home .editorial-policy-nav summary::-webkit-details-marker { display: none; }
+.demo-home .editorial-policy-nav summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin: -4px 3px 0 0;
+}
+.demo-home .editorial-policy-nav[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}

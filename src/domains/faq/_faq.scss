@@ -1,0 +1,20 @@
+.demo-home .editorial-faq {
+  display: grid;
+  gap: 14px;
+}
+.demo-home .editorial-faq summary {
+  min-height: 44px;
+  gap: 16px;
+}
+.demo-home .editorial-faq p {
+  max-width: 70ch;
+  margin: 8px 0 12px;
+  line-height: 1.6;
+}
+.demo-home .editorial-faq p a {
+  display: inline;
+  padding: 0;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}

@@ -1,0 +1,12 @@
+@use "base/breakpoints" as breakpoint;
+
+.demo-directory .clinic-inner-hero h1 { overflow-wrap: anywhere; }
+.demo-directory .clinic-directory-list,
+.demo-directory .clinic-directory-related {
+  padding-block: var(--page-section-space);
+}
+.demo-directory .clinic-directory-list { background: var(--page-background); scroll-margin-top: 89px; }
+.demo-directory .clinic-directory-related { background: var(--section-background); }
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-directory .clinic-directory-list { scroll-margin-top: 16px; }
+}

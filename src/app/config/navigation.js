@@ -1,4 +1,4 @@
-import { services } from '../../domains/services/domain/services.js'
+import { services } from '../../domains/services/content.js'
 
 export const navigationItems = [
   { path: '/', label: 'Início' },

@@ -18,10 +18,12 @@ O site abre na URL impressa pelo Vite. No PowerShell, use `npm.cmd` se a execuç
 | Diretório | Responsabilidade |
 |---|---|
 | `src/app` | Layout, configuração e rotas |
-| `src/domains` | Páginas, catálogos e regras por domínio |
-| `src/shared` | Componentes e estilos compartilhados |
+| `src/domains` | Componentes Vue, conteúdo em `content.js` e estilos Sass agrupados por domínio |
+| `src/shared` | Componentes, tokens e estilos reutilizados entre domínios |
 | `public/medics` | Imagens, fontes e folhas de estilo herdadas do site anterior |
 | `test` | Testes unitários e de navegação |
+
+O ponto de entrada dos estilos é `src/shared/styles/main.scss`. Ele carrega os parciais com `@use`. Os demais arquivos Sass usam o prefixo `_`, inclusive os estilos com escopo vinculados aos componentes Vue. Os tokens de cor, espaçamento e superfícies ficam em `src/shared/styles/base/_tokens.scss`.
 
 As rotas principais são `/sobre`, `/servicos`, `/medicos`, `/blog`, `/contato` e `/perguntas-frequentes`. Os endereços anteriores continuam funcionando como aliases.
 
