@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import AppShell from './app/layout/AppShell.vue'
+import AppShell from './app/layout/Shell.vue'
 import { router } from './app/router/index.js'
 import './shared/styles/main.css'
 

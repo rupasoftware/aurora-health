@@ -1,7 +1,9 @@
 <script setup>
 import { site } from '../../../app/config/site.js'
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
-import ContactForm from './ContactForm.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+import ContactForm from './Form.vue'
+
+defineOptions({ name: 'ContactPage' })
 </script>
 
 <template>

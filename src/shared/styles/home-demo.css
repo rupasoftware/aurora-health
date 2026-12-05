@@ -20,14 +20,14 @@
 .demo-home .top-contact-info .fa { margin-right: 6px; }
 .demo-home .top-bar-area .rp1 { display: block; color: white!important; font-size: 13px!important; font-weight: 700; margin: 0!important; white-space: nowrap; }
 .demo-home .top-bar-area .blink_me { animation: none; }
-.demo-home .mainmenu-area { background: #fff; border-bottom: 1px solid #e6eff2; height: auto!important; min-height: 85px; }
-.demo-home .mainmenu-area > .container > .row > div { display: flex; align-items: center; min-height: 85px; gap: 18px; }
+.demo-home .mainmenu-area { background: #fff; border-bottom: 1px solid #e6eff2; height: auto!important; min-height: 65px; }
+.demo-home .mainmenu-area > .container > .row > div { display: flex; align-items: center; min-height: 65px; gap: 18px; }
 .demo-home .mainmenu-area .logo { float: none!important; padding: 0!important; margin: 0!important; flex: none; }
 .demo-home .mainmenu-area .logo a, .demo-home .home-footer-brand { display: flex; align-items: center; gap: 9px; color: var(--home-deep); font-family: Poppins, Lato, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
 .demo-home .home-logo-mark { flex: none; display: inline-grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; border: 2px solid #28a4b5; color: var(--home-teal); background: white; font: 700 25px/1 Arial, sans-serif; }
 .demo-home .main-menu { margin-left: auto; float: none!important; padding: 0; }
 .demo-home .main-menu .navigation > li { margin: 0; }
-.demo-home .main-menu .navigation > li > a { padding: 25px 12px!important; border: 0; color: var(--home-navy); text-transform: none; font-size: 15px; font-weight: 700; line-height: 34px; }
+.demo-home .main-menu .navigation > li > a { padding: 15px 12px!important; border: 0; color: var(--home-navy); text-transform: none; font-size: 15px; font-weight: 700; line-height: 34px; }
 .demo-home .main-menu .navigation > li > a::before { display: none; }
 .demo-home .main-menu .navigation > li.current > a { color: var(--home-teal); box-shadow: inset 0 -3px #2baebd; }
 .demo-home .main-menu .navigation > li > ul { border-radius: 9px; border: 1px solid var(--home-line); box-shadow: var(--home-shadow); max-height: 70vh; overflow: auto; }
@@ -155,6 +155,8 @@
   .demo-home .home-about { padding: 33px 0; }
   .demo-home .home-grid-four, .demo-home .home-grid-three { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .demo-home .home-visit-box { padding: 21px; }
+}
+@media (max-width: 900px) {
   .demo-home .home-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px 12px; }
 }
 @media (max-width: 410px) {
@@ -163,6 +165,20 @@
   .demo-home .home-post { padding: 9px; }
   .demo-home .home-service-card p, .demo-home .home-review blockquote { font-size: 14px; }
   .demo-home main h3 { font-size: 16px; }
+}
+@media (max-width: 389px) {
+  .demo-home .home-footer-grid > :first-child { grid-column: 1 / -1; }
+  .demo-home .mainmenu-area > .container > .row > div {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+  .demo-home .main-menu { margin-left: 0; }
+  .demo-home .mainmenu-right-box .rp1-02 {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+  .demo-home .mainmenu-right-box .rp1-02 .fa { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .demo-home .home-hero-grid { animation: none; }
@@ -190,8 +206,9 @@
   pointer-events: none;
 }
 .demo-home .medics-gallery-caption { margin: 7px 0; font-weight: 700; color: var(--home-navy); }
-.demo-home :is(.top-bar-area,.mainmenu-area) > .container {
-  width: min(1200px,calc(100% - 48px));
+.demo-home :is(.top-bar-area,.mainmenu-area) > .container,
+.demo-home .home-footer .home-wrap {
+  width: min(1120px, 76%);
   padding-inline: 0;
 }
 .demo-home .mainmenu-area .mainmenu-right-box { right: auto; }
@@ -200,6 +217,7 @@
   grid-template-columns: 16px minmax(0,1fr);
   align-items: baseline;
   gap: 5px;
+  overflow-wrap: anywhere;
 }
 .demo-home .home-footer-contact .fa { width: auto; }
 .demo-home .home-doctor-card {
@@ -209,8 +227,15 @@
 }
 .demo-home .home-doctor-card a { margin-top: auto; }
 @media (max-width: 767px) {
-  .demo-home :is(.top-bar-area,.mainmenu-area) > .container { width: calc(100% - 30px); }
+  .demo-home :is(.top-bar-area,.mainmenu-area) > .container,
+  .demo-home .home-footer .home-wrap { width: calc(100% - 30px); }
   .demo-home .top-bar-area .row > div { padding-inline: 15px; }
+}
+@media (max-width: 1128px) {
+  .demo-home .home-footer-bottom .home-wrap {
+    gap: 12px;
+    padding-right: 56px;
+  }
 }
 .demo-home .top-bar-area > .container > .row::before,
 .demo-home .top-bar-area > .container > .row::after,
@@ -327,8 +352,9 @@
 @media (min-width: 768px) {
   .demo-home .main-menu .medics-disclosures .navigation > li.dropdown > a { margin-right: 22px; }
 }
-@media (max-width: 1100px) {
-  .home-reference .mainmenu-area > .container { width: calc(100% - 30px); }
+@media (min-width: 768px) and (max-width: 1280px) {
+  .demo-home :is(.top-bar-area,.mainmenu-area) > .container,
+  .demo-home .home-footer .home-wrap { width: min(1000px, calc(100% - 30px)); }
 }
 @media (max-width: 767px) {
   .demo-home #contact-message { scroll-margin-top: 85px; }
@@ -384,7 +410,7 @@
     width: 245px;
   }
 }
-@media (min-width: 768px) and (max-width: 1050px) {
+@media (min-width: 768px) and (max-width: 1200px) {
   .demo-home .mainmenu-area > .container > .row > div { gap: 8px; }
   .demo-home .main-menu .navbar-collapse .navigation > li > a {
     padding-inline: 6px !important;
@@ -393,4 +419,9 @@
   .demo-home .main-menu .medics-disclosures .navigation > li.dropdown > a { margin-right: 17px; }
   .demo-home .main-menu .navbar-collapse .navigation > li.dropdown > .dropdown-btn { width: 20px; }
   .demo-home .mainmenu-area .mainmenu-right-box .rp1-02 { padding-inline: 10px; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .demo-home .mainmenu-area .logo a { font-size: 18px; }
+  .demo-home .main-menu .navbar-collapse .navigation > li > a { padding-inline: 4px !important; }
+  .demo-home .mainmenu-area .mainmenu-right-box .rp1-02 { font-size: 13px; }
 }

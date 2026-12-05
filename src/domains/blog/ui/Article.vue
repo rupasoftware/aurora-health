@@ -1,9 +1,11 @@
 <script setup>
 import { computed } from 'vue'
-import PageBreadcrumbs from '../../../shared/ui/PageBreadcrumbs.vue'
+import PageBreadcrumbs from '../../../shared/ui/Breadcrumbs.vue'
 import { site } from '../../../app/config/site.js'
 import { articles } from '../domain/articles.js'
 import { articleSections } from '../domain/articleSections.js'
+
+defineOptions({ name: 'ArticlePage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
 const article = computed(() => articles.find((item) => item.id === id))

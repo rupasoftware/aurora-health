@@ -1,4 +1,6 @@
 <script setup>
+
+defineOptions({ name: 'DoctorCard' })
 defineProps({
   doctor: { type: Object, required: true },
 })

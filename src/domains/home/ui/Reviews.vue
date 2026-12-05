@@ -1,6 +1,8 @@
 <script setup>
 import { shallowRef } from 'vue'
 
+defineOptions({ name: 'HomeReviews' })
+
 const selected = shallowRef(0)
 const reviews = [
   {

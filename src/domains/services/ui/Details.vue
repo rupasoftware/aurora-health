@@ -1,10 +1,12 @@
 <script setup>
 import { computed } from 'vue'
-import RelatedDoctors from '../../doctors/ui/RelatedDoctors.vue'
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+import RelatedDoctors from '../../doctors/ui/Related.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
 import { services } from '../domain/services.js'
 import { serviceDetails } from '../domain/serviceDetails.js'
-import ServiceCard from './ServiceCard.vue'
+import ServiceCard from './Card.vue'
+
+defineOptions({ name: 'ServiceDetailsPage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
 const parent = { to: '/servicos', label: 'Serviços' }

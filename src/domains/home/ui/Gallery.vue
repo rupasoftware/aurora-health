@@ -1,6 +1,8 @@
 <script setup>
 import { computed, shallowRef, useTemplateRef } from 'vue'
 
+defineOptions({ name: 'HomeGallery' })
+
 const photos = [
   {
     source: '/medics/placeholders/home-landscape.png',

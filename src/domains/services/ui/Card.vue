@@ -1,4 +1,6 @@
 <script setup>
+
+defineOptions({ name: 'ServiceCard' })
 defineProps({
   service: { type: Object, required: true },
 })

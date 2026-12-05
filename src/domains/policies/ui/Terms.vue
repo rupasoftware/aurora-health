@@ -1,5 +1,7 @@
 <script setup>
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+
+defineOptions({ name: 'TermsConditionsPage' })
 </script>
 
 <template>

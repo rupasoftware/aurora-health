@@ -1,7 +1,9 @@
 <script setup>
 import { computed } from 'vue'
 import { doctors } from '../domain/doctors.js'
-import DoctorCard from './DoctorCard.vue'
+import DoctorCard from './Card.vue'
+
+defineOptions({ name: 'RelatedDoctors' })
 
 const { ids } = defineProps({
   ids: { type: Array, required: true },

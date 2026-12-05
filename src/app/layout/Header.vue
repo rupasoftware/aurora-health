@@ -4,6 +4,8 @@ import { useRoute } from 'vue-router'
 import { navigationItems } from '../config/navigation.js'
 import { site } from '../config/site.js'
 
+defineOptions({ name: 'SiteHeader' })
+
 const route = useRoute()
 const topBar = useTemplateRef('topBar')
 const menuBar = useTemplateRef('menuBar')
@@ -26,16 +28,12 @@ function toggleMenu(open) {
   if (!open) openSubmenu.value = null
 }
 
-function hasSubmenu(item) {
-  return Boolean(item.children && (!item.childrenOnCurrentRoute || isCurrent(item.path)))
-}
-
 function toggleSubmenu(item) {
   openSubmenu.value = openSubmenu.value === item.id ? null : item.id
 }
 
 function openOnHover(event, item) {
-  if (hasSubmenu(item) && !smallScreen.matches && event.pointerType === 'mouse') {
+  if (item.children && !smallScreen.matches && event.pointerType === 'mouse') {
     openSubmenu.value = item.id
   }
 }
@@ -161,13 +159,13 @@ onUnmounted(() => listeners.abort())
                 <li
                   v-for="item in navigationItems"
                   :key="item.path"
-                  :class="{ current: isCurrent(item.path), dropdown: hasSubmenu(item) }"
+                  :class="{ current: isCurrent(item.path), dropdown: item.children }"
                   :data-submenu="item.id"
                   @pointerenter="openOnHover($event, item)"
                   @pointerleave="closeOnLeave($event, item)"
                 >
                   <RouterLink :to="item.path">{{ item.label }}</RouterLink>
-                  <template v-if="hasSubmenu(item)">
+                  <template v-if="item.children">
                     <button
                       :id="item.id + '-toggle'"
                       type="button"

@@ -1,7 +1,9 @@
 <script setup>
 import { services } from '../domain/services.js'
-import ServiceCard from './ServiceCard.vue'
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+import ServiceCard from './Card.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+
+defineOptions({ name: 'ServicesPage' })
 </script>
 
 <template>

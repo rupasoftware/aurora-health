@@ -8,7 +8,7 @@ export const router = createRouter({
     ...routes,
     {
       path: '/:pathMatch(.*)*',
-      component: () => import('../../shared/ui/NotFoundPage.vue'),
+      component: () => import('../../shared/ui/NotFound.vue'),
       meta: { title: 'Página não encontrada', bodyClass: 'demo-home demo-inner' },
     },
   ],

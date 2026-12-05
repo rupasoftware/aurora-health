@@ -1,5 +1,5 @@
 <script setup>
-import PageBreadcrumbs from './PageBreadcrumbs.vue'
+import PageBreadcrumbs from './Breadcrumbs.vue'
 
 defineProps({
   title: { type: String, required: true },

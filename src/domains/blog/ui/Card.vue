@@ -1,4 +1,6 @@
 <script setup>
+
+defineOptions({ name: 'ArticleCard' })
 defineProps({
   article: { type: Object, required: true },
 })

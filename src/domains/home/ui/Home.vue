@@ -1,10 +1,12 @@
 <script setup>
 import { articles } from '../../blog/domain/articles.js'
-import ArticleCard from '../../blog/ui/ArticleCard.vue'
+import ArticleCard from '../../blog/ui/Card.vue'
 import { services } from '../../services/domain/services.js'
-import HomeDoctors from './HomeDoctors.vue'
-import HomeReviews from './HomeReviews.vue'
-import HomeGallery from './HomeGallery.vue'
+import HomeDoctors from './Doctors.vue'
+import HomeReviews from './Reviews.vue'
+import HomeGallery from './Gallery.vue'
+
+defineOptions({ name: 'HomePage' })
 
 const featuredServices = services.filter((service) => service.shortSummary)
 const featuredArticles = ['7', '10', '11'].map((id) => articles.find((article) => article.id === id))

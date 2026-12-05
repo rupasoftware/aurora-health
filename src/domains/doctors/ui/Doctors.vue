@@ -1,7 +1,9 @@
 <script setup>
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
 import { doctors } from '../domain/doctors.js'
-import DoctorCard from './DoctorCard.vue'
+import DoctorCard from './Card.vue'
+
+defineOptions({ name: 'DoctorsPage' })
 
 const visibleDoctors = doctors
 </script>

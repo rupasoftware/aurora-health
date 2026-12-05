@@ -1,5 +1,7 @@
 <script setup>
 import { site } from '../config/site.js'
+
+defineOptions({ name: 'SiteFooter' })
 </script>
 
 <template>

@@ -1,4 +1,6 @@
 <script setup>
+
+defineOptions({ name: 'PageBreadcrumbs' })
 defineProps({
   current: { type: String, required: true },
   parent: { type: Object, default: null },

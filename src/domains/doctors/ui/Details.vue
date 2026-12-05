@@ -1,10 +1,12 @@
 <script setup>
 import { computed } from 'vue'
-import PageBreadcrumbs from '../../../shared/ui/PageBreadcrumbs.vue'
+import PageBreadcrumbs from '../../../shared/ui/Breadcrumbs.vue'
 import { services } from '../../services/domain/services.js'
 import { doctors } from '../domain/doctors.js'
 import { doctorDetails } from '../domain/doctorDetails.js'
-import RelatedDoctors from './RelatedDoctors.vue'
+import RelatedDoctors from './Related.vue'
+
+defineOptions({ name: 'DoctorDetailsPage' })
 
 const { id } = defineProps({ id: { type: String, required: true } })
 const parent = { to: '/medicos', label: 'Médicos' }

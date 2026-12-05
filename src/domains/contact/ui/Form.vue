@@ -8,6 +8,8 @@ import { validateContact } from '../domain/contactMessage.js'
 import { prepareContactDraft } from '../application/prepareContactDraft.js'
 import { openEmailDraft } from '../adapters/openEmailDraft.js'
 
+defineOptions({ name: 'ContactForm' })
+
 const route = useRoute()
 const replyMethod = shallowRef('email')
 const name = shallowRef('')

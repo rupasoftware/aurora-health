@@ -1,18 +1,19 @@
 <script setup>
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+
+defineOptions({ name: 'CancellationPolicyPage' })
 </script>
 
 <template>
   <main id="home-content">
-    <InnerPageHeader title="Aviso legal" />
+    <InnerPageHeader title="Política de cancelamento" />
     <section class="editorial-policy-section">
       <div class="home-wrap editorial-policy-reading">
         <article class="editorial-policy-copy">
           <section>
-            <h2>Conteúdo fictício</h2>
+            <h2>Perguntas sobre cancelamento de uma visita</h2>
             <p>
-              A Aurora Health é um site demonstrativo. Os perfis, relatos e informações sobre os serviços são
-              fictícios.
+              Entre em contato com a clínica com perguntas gerais sobre mudança ou cancelamento de uma visita.
             </p>
           </section>
         </article>

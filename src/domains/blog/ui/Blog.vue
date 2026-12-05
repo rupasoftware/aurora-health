@@ -1,7 +1,9 @@
 <script setup>
-import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
 import { articles } from '../domain/articles.js'
-import ArticleCard from './ArticleCard.vue'
+import ArticleCard from './Card.vue'
+
+defineOptions({ name: 'BlogPage' })
 
 const visitArticles = articles.slice(0, 3)
 const serviceArticles = articles.slice(3)

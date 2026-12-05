@@ -3,6 +3,8 @@ import { doctors } from '../../doctors/domain/doctors.js'
 import { onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
 import { scrollMotion } from '../../../shared/ui/scrollMotion.js'
 
+defineOptions({ name: 'HomeDoctors' })
+
 const track = useTemplateRef('track')
 const atStart = shallowRef(true)
 const atEnd = shallowRef(false)
