@@ -15,7 +15,7 @@ const serviceArticles = articles.slice(3)
       title="Blog da clínica"
       description="Guias práticos para encontrar informações clínicas, comparar especialidades e enviar um inquérito geral."
     />
-    <div class="home-articles editorial-blog-list" id="article-list">
+    <div class="editorial-blog-list" id="article-list">
       <div class="home-wrap">
         <section class="editorial-blog-group" id="visit-contact" aria-labelledby="visit-contact-title">
           <h2 id="visit-contact-title">Visita e contato</h2>

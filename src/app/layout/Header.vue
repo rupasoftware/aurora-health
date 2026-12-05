@@ -32,24 +32,6 @@ function toggleSubmenu(item) {
   openSubmenu.value = openSubmenu.value === item.id ? null : item.id
 }
 
-function openOnHover(event, item) {
-  if (item.children && !smallScreen.matches && event.pointerType === 'mouse') {
-    openSubmenu.value = item.id
-  }
-}
-
-function closeOnLeave(event, item) {
-  if (
-    openSubmenu.value &&
-    openSubmenu.value === item.id &&
-    !smallScreen.matches &&
-    event.pointerType === 'mouse' &&
-    !event.currentTarget.querySelector('ul').contains(document.activeElement)
-  ) {
-    openSubmenu.value = null
-  }
-}
-
 function onFocusOut(event) {
   const dropdown = event.target.closest('.dropdown')
   if (dropdown?.dataset.submenu === openSubmenu.value && !dropdown.contains(event.relatedTarget)) {
@@ -161,29 +143,37 @@ onUnmounted(() => listeners.abort())
                   :key="item.path"
                   :class="{ current: isCurrent(item.path), dropdown: item.children }"
                   :data-submenu="item.id"
-                  @pointerenter="openOnHover($event, item)"
-                  @pointerleave="closeOnLeave($event, item)"
                 >
-                  <RouterLink :to="item.path">{{ item.label }}</RouterLink>
                   <template v-if="item.children">
                     <button
                       :id="item.id + '-toggle'"
                       type="button"
-                      class="dropdown-btn"
-                      :aria-label="'Submenu de ' + item.label.toLowerCase()"
+                      class="nav-trigger"
                       :aria-controls="item.id + '-submenu'"
                       :aria-expanded="openSubmenu === item.id"
                       @click="toggleSubmenu(item)"
-                    ></button>
+                    >
+                      {{ item.label }}
+                    </button>
                     <ul
                       :id="item.id + '-submenu'"
                       :class="{ 'medics-submenu-open': openSubmenu === item.id }"
                     >
                       <li v-for="child in item.children" :key="child.path">
-                        <RouterLink :to="child.path">{{ child.label }}</RouterLink>
+                        <RouterLink class="submenu-link" :to="child.path">
+                          <i v-if="child.icon" class="fa" :class="child.icon" aria-hidden="true"></i>
+                          <span>{{ child.label }}</span>
+                        </RouterLink>
+                      </li>
+                      <li v-if="item.overviewLabel" class="submenu-overview">
+                        <RouterLink class="submenu-link" :to="item.path">
+                          {{ item.overviewLabel }}
+                          <span aria-hidden="true">&rarr;</span>
+                        </RouterLink>
                       </li>
                     </ul>
                   </template>
+                  <RouterLink v-else :to="item.path">{{ item.label }}</RouterLink>
                 </li>
               </ul>
             </div>

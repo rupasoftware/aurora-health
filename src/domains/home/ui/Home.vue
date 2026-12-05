@@ -1,15 +1,20 @@
 <script setup>
-import { articles } from '../../blog/domain/articles.js'
-import ArticleCard from '../../blog/ui/Card.vue'
 import { services } from '../../services/domain/services.js'
+import VisitQuestions from '../../faq/ui/VisitQuestions.vue'
+import IconLink from '../../../shared/ui/IconLink.vue'
+import InfoCard from '../../../shared/ui/InfoCard.vue'
 import HomeDoctors from './Doctors.vue'
 import HomeReviews from './Reviews.vue'
-import HomeGallery from './Gallery.vue'
 
 defineOptions({ name: 'HomePage' })
 
 const featuredServices = services.filter((service) => service.shortSummary)
-const featuredArticles = ['7', '10', '11'].map((id) => articles.find((article) => article.id === id))
+const visitSteps = [
+  { icon: 'fa-calendar-o', title: 'Escolha o serviço', description: 'Encontre a especialidade que atende à sua necessidade.' },
+  { icon: 'fa-comment-o', title: 'Entre em contato', description: 'Tire dúvidas e saiba como consultar a disponibilidade.' },
+  { icon: 'fa-user-md', title: 'Realize a consulta', description: 'Converse com o profissional sobre suas necessidades.' },
+  { icon: 'fa-heartbeat', title: 'Acompanhe seu cuidado', description: 'Siga as orientações e combine o acompanhamento, se necessário.' },
+]
 </script>
 
 <template>
@@ -81,14 +86,13 @@ const featuredArticles = ['7', '10', '11'].map((id) => articles.find((article) =
         </div>
         <ul class="ref-services-list">
           <li v-for="service in featuredServices" :key="service.id">
-            <RouterLink :to="'/servicos/detalhes/' + service.id">
-              <i class="fa" :class="service.icon" aria-hidden="true"></i>
-              <span
-                ><strong>{{ service.label }}</strong
-                ><small>{{ service.shortSummary }}</small></span
-              >
-              <span class="ref-service-arrow" aria-hidden="true">→</span>
-            </RouterLink>
+            <IconLink
+              :to="'/servicos/detalhes/' + service.id"
+              :icon="service.icon"
+              :title="service.label"
+              :description="service.shortSummary"
+              compact
+            />
           </li>
         </ul>
         <div class="ref-service-media">
@@ -105,6 +109,33 @@ const featuredArticles = ['7', '10', '11'].map((id) => articles.find((article) =
     </section>
     <HomeDoctors />
     <HomeReviews />
+    <section class="ref-visit-steps" aria-labelledby="home-visit-steps">
+      <div class="home-wrap">
+        <div class="home-section-intro">
+          <p class="home-label">Seu atendimento</p>
+          <h2 id="home-visit-steps">Como funciona o atendimento</h2>
+          <p>Do primeiro contato ao acompanhamento.</p>
+        </div>
+        <ol class="ref-steps-grid">
+          <li v-for="(step, index) in visitSteps" :key="step.title">
+            <InfoCard :icon="step.icon" :title="(index + 1) + '. ' + step.title" :description="step.description" />
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="ref-faq" aria-labelledby="home-faq">
+      <div class="home-wrap ref-faq-grid">
+        <div class="ref-faq-intro">
+          <p class="home-label">Dúvidas comuns</p>
+          <h2 id="home-faq">Perguntas frequentes</h2>
+          <p>Confira as principais dúvidas sobre os serviços e o funcionamento da clínica.</p>
+          <RouterLink class="home-button ref-faq-link" to="/perguntas-frequentes">Ver todas as perguntas →</RouterLink>
+        </div>
+        <div class="editorial-faq">
+          <VisitQuestions />
+        </div>
+      </div>
+    </section>
     <section class="home-visit ref-visit">
       <div class="home-wrap home-visit-box">
         <div class="ref-visit-copy">
@@ -117,19 +148,6 @@ const featuredArticles = ['7', '10', '11'].map((id) => articles.find((article) =
         <RouterLink class="home-button ref-button-light" to="/contato#contact-details"
           >Ver horário de atendimento →</RouterLink
         >
-      </div>
-    </section>
-    <HomeGallery />
-    <section class="home-articles ref-articles">
-      <div class="home-wrap ref-articles-grid">
-        <div>
-          <p class="home-label">Do blog</p>
-          <h2>Guias e artigos clínicos</h2>
-          <p>Saiba como explorar a demonstração e planejar uma visita de exemplo.</p>
-        </div>
-        <div class="ref-article-cards">
-          <ArticleCard v-for="article in featuredArticles" :key="article.id" :article="article" />
-        </div>
       </div>
     </section>
   </main>

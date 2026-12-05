@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import RelatedDoctors from '../../doctors/ui/Related.vue'
 import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+import GridSection from '../../../shared/ui/GridSection.vue'
 import { services } from '../domain/services.js'
 import { serviceDetails } from '../domain/serviceDetails.js'
 import ServiceCard from './Card.vue'
@@ -64,13 +65,8 @@ const relatedServices = computed(() =>
       </div>
     </section>
     <RelatedDoctors :ids="details.doctorIds" title="Médicos desta especialidade" label="Nossa equipe" />
-    <section class="clinic-directory-related">
-      <div class="home-wrap">
-        <div class="home-section-intro"><h2>Serviços relacionados</h2></div>
-        <div class="home-grid clinic-service-grid">
-          <ServiceCard v-for="item in relatedServices" :key="item.id" :service="item" />
-        </div>
-      </div>
-    </section>
+    <GridSection class="clinic-directory-related" title="Serviços relacionados" grid-class="clinic-service-grid">
+      <ServiceCard v-for="item in relatedServices" :key="item.id" :service="item" />
+    </GridSection>
   </main>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
 import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+import VisitQuestions from './VisitQuestions.vue'
 
 defineOptions({ name: 'FaqPage' })
 </script>
@@ -34,29 +35,7 @@ defineOptions({ name: 'FaqPage' })
             tempo de experiência, as áreas de atuação e o público atendido. Esses dados são ilustrativos.
           </p>
         </details>
-        <details class="editorial-policy-nav">
-          <summary>Posso agendar uma consulta pelo site?</summary>
-          <p>
-            O site apresenta a clínica e seus serviços. O
-            <RouterLink to="/contato#mensagem">formulário de contato</RouterLink> prepara um rascunho de
-            e-mail para perguntas gerais. O formulário não agenda nem confirma consultas.
-          </p>
-        </details>
-        <details class="editorial-policy-nav">
-          <summary>Como faço para enviar uma pergunta?</summary>
-          <p>
-            Abra o <RouterLink to="/contato#mensagem">formulário de contato</RouterLink>, escolha um assunto e
-            escreva sua pergunta. Se quiser, indique a especialidade ou o profissional. Ao selecionar “Abrir
-            rascunho de e-mail”, seu aplicativo abre a mensagem para revisão com um endereço fictício.
-          </p>
-        </details>
-        <details class="editorial-policy-nav">
-          <summary>Onde ficam o endereço e o horário de atendimento?</summary>
-          <p>
-            A <RouterLink to="/contato">página de contato</RouterLink> informa o endereço e o horário de
-            atendimento fictícios.
-          </p>
-        </details>
+        <VisitQuestions />
         <details class="editorial-policy-nav">
           <summary>O site cobra por alguma coisa?</summary>
           <p>O site demonstrativo não cobra valores nem processa pagamentos on-line.</p>

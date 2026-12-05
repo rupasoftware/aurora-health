@@ -1,11 +1,10 @@
 <script setup>
 import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+import GridSection from '../../../shared/ui/GridSection.vue'
 import { doctors } from '../domain/doctors.js'
 import DoctorCard from './Card.vue'
 
 defineOptions({ name: 'DoctorsPage' })
-
-const visibleDoctors = doctors
 </script>
 
 <template>
@@ -15,17 +14,17 @@ const visibleDoctors = doctors
       current="Médicos"
       description="Pesquise os perfis médicos fictícios da clínica por especialidade."
     />
-    <section class="home-services clinic-directory-list" id="directory-list">
-      <div class="home-wrap">
-        <div class="home-section-intro">
-          <h2>Equipe médica</h2>
-          <p>Escolha um perfil para aprender sobre sua especialidade.</p>
-        </div>
-        <div class="home-grid home-grid-four">
-          <DoctorCard v-for="doctor in visibleDoctors" :key="doctor.id" :doctor="doctor" />
-        </div>
+    <GridSection
+      id="directory-list"
+      class="home-services clinic-directory-list"
+      title="Equipe médica"
+      description="Escolha um perfil para aprender sobre sua especialidade."
+      grid-class="home-grid-four"
+    >
+      <DoctorCard v-for="doctor in doctors" :key="doctor.id" :doctor="doctor" />
+      <template #after>
         <p class="clinic-summary-note">As informações desta demonstração são fictícias.</p>
-      </div>
-    </section>
+      </template>
+    </GridSection>
   </main>
 </template>

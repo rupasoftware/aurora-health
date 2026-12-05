@@ -7,7 +7,7 @@ defineProps({
 </script>
 
 <template>
-  <article class="home-post editorial-article-card">
+  <article class="card-surface home-post editorial-article-card">
     <RouterLink
       class="home-post-link"
       :to="'/blog/detalhes/' + article.id"

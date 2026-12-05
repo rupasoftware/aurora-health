@@ -1,3 +1,4 @@
+.demo-inner .clinic-inner-hero::before, .demo-inner .clinic-inner-hero::after { display: none; }
 .demo-inner .clinic-inner-hero-grid {
   display: grid;
   grid-template-columns: minmax(0,1fr);
@@ -85,7 +86,7 @@
 .demo-inner .clinic-contact-list h3 { font-size: 16px; }
 .demo-inner .clinic-contact-list p { margin: 3px 0 0; overflow-wrap: anywhere; }
 .demo-inner .clinic-contact-panel {
-  background: #f5fbfd;
+  background: var(--panel-background);
   border: 1px solid var(--home-line);
   border-radius: 16px;
   padding: clamp(19px,4vw,36px);

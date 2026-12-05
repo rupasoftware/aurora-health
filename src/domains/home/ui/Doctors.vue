@@ -1,5 +1,6 @@
 <script setup>
 import { doctors } from '../../doctors/domain/doctors.js'
+import DoctorCard from '../../doctors/ui/Card.vue'
 import { onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
 import { scrollMotion } from '../../../shared/ui/scrollMotion.js'
 
@@ -49,20 +50,7 @@ onUnmounted(() => observer.disconnect())
         aria-label="Perfis médicos ilustrativos"
       >
         <li v-for="doctor in doctors" :key="doctor.id">
-          <RouterLink class="ref-doctor-card" :to="'/medicos/detalhes/' + doctor.id">
-            <img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            />
-            <span
-              ><strong>{{ doctor.label }}</strong
-              ><small>{{ doctor.specialty }}</small></span
-            >
-          </RouterLink>
+          <DoctorCard :doctor="doctor" compact />
         </li>
       </ul>
       <div class="ref-doctor-controls" aria-label="Perfis médicos de rolagem">
