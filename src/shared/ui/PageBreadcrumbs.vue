@@ -1,0 +1,16 @@
+<script setup>
+defineProps({
+  current: { type: String, required: true },
+  parent: { type: Object, default: null },
+})
+</script>
+
+<template>
+  <nav class="clinic-crumbs" aria-label="Caminho de navegação">
+    <RouterLink to="/">Início</RouterLink><span aria-hidden="true">/</span>
+    <template v-if="parent">
+      <RouterLink :to="parent.to">{{ parent.label }}</RouterLink><span aria-hidden="true">/</span>
+    </template>
+    <span aria-current="page">{{ current }}</span>
+  </nav>
+</template>

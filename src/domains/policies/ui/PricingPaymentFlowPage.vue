@@ -1,14 +1,10 @@
+<script setup>
+import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+</script>
+
 <template>
   <main id="home-content">
-    <section class="home-hero clinic-inner-hero editorial-policy-hero">
-      <div class="home-wrap editorial-policy-intro" data-enter>
-        <nav class="clinic-crumbs" aria-label="Caminho de navegação">
-          <RouterLink to="/">Início</RouterLink><span aria-hidden="true">/</span
-          ><span aria-current="page">Preços e formas de pagamento</span>
-        </nav>
-        <h1>Preços e formas de pagamento</h1>
-      </div>
-    </section>
+    <InnerPageHeader title="Preços e formas de pagamento" />
     <section class="editorial-policy-section">
       <div class="home-wrap editorial-policy-reading">
         <article class="editorial-policy-copy">

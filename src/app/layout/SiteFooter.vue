@@ -1,10 +1,5 @@
 <script setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
 import { site } from '../config/site.js'
-
-const route = useRoute()
-const isHome = computed(() => route.meta.bodyClass?.includes('home-reference'))
 </script>
 
 <template>
@@ -40,14 +35,8 @@ const isHome = computed(() => route.meta.bodyClass?.includes('home-reference'))
           <li><i class="fa fa-map-marker" aria-hidden="true"></i> {{ site.address }}</li>
           <li><i class="fa fa-phone" aria-hidden="true"></i> {{ site.phone }}</li>
           <li><i class="fa fa-envelope" aria-hidden="true"></i> {{ site.email }}</li>
-          <li v-if="!isHome">
-            <i class="fa fa-calendar-o" aria-hidden="true"></i> {{ site.hours }}
-          </li>
+          <li><i class="fa fa-calendar-o" aria-hidden="true"></i> {{ site.hours }}</li>
         </ul>
-      </div>
-      <div v-if="isHome">
-        <h2>Horário de atendimento</h2>
-        <p><i class="fa fa-calendar-o" aria-hidden="true"></i> {{ site.hours }}</p>
       </div>
     </div>
     <div class="home-footer-bottom">

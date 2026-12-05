@@ -1,25 +1,15 @@
 <script setup>
 import { site } from '../../../app/config/site.js'
+import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
 import ContactForm from './ContactForm.vue'
 </script>
 
 <template>
   <main id="home-content">
-    <section class="home-hero clinic-inner-hero">
-      <div class="home-wrap clinic-inner-hero-grid" data-enter>
-        <div>
-          <nav class="clinic-crumbs" aria-label="Caminho de navegação">
-            <RouterLink to="/">Início</RouterLink><span aria-hidden="true">/</span
-            ><span aria-current="page">Fale conosco</span>
-          </nav>
-          <h1>Fale conosco</h1>
-          <p class="home-lead">
-            Encontre os dados de contato da clínica, verifique o horário de atendimento ou envie uma pergunta
-            geral por e-mail.
-          </p>
-        </div>
-      </div>
-    </section>
+    <InnerPageHeader
+      title="Fale conosco"
+      description="Encontre os dados de contato da clínica, verifique o horário de atendimento ou envie uma pergunta geral por e-mail."
+    />
     <section class="clinic-contact-section" aria-labelledby="contact-details">
       <div class="home-wrap clinic-contact-grid">
         <section class="clinic-contact-info">

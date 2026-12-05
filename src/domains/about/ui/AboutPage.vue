@@ -1,20 +1,14 @@
+<script setup>
+import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
+</script>
+
 <template>
   <main id="home-content">
-    <section class="home-hero clinic-inner-hero">
-      <div class="home-wrap clinic-inner-hero-grid" data-enter>
-        <div>
-          <nav class="clinic-crumbs" aria-label="Caminho de navegação">
-            <RouterLink to="/">Início</RouterLink><span aria-hidden="true">/</span
-            ><span aria-current="page">Sobre nós</span>
-          </nav>
-          <h1>Sobre a Aurora Health</h1>
-          <p class="home-lead">
-            Uma clínica fictícia com várias especialidades, onde toda a família pode conhecer os serviços e a
-            equipe de saúde.
-          </p>
-        </div>
-      </div>
-    </section>
+    <InnerPageHeader
+      title="Sobre a Aurora Health"
+      current="Sobre nós"
+      description="Uma clínica fictícia com várias especialidades, onde toda a família pode conhecer os serviços e a equipe de saúde."
+    />
     <section class="home-about clinic-about-story" aria-labelledby="about-story">
       <div class="home-wrap home-about-grid">
         <div class="clinic-about-photo">

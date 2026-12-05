@@ -20,7 +20,7 @@ defineProps({
     <div class="clinic-summary-details">
       <p>Áreas de atuação</p>
       <ul class="clinic-summary-tags" aria-label="Áreas de atuação">
-        <li v-for="area in doctor.expertise" :key="area">{{ area }}</li>
+        <li v-for="index in doctor.featuredExpertise" :key="index">{{ doctor.expertise[index] }}</li>
       </ul>
       <p class="clinic-summary-audience">
         <i class="fa fa-users" aria-hidden="true"></i> {{ doctor.audience }}

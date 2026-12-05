@@ -1,7 +1,13 @@
 <script setup>
+import { articles } from '../../blog/domain/articles.js'
+import ArticleCard from '../../blog/ui/ArticleCard.vue'
+import { services } from '../../services/domain/services.js'
 import HomeDoctors from './HomeDoctors.vue'
 import HomeReviews from './HomeReviews.vue'
 import HomeGallery from './HomeGallery.vue'
+
+const featuredServices = services.filter((service) => service.shortSummary)
+const featuredArticles = ['7', '10', '11'].map((id) => articles.find((article) => article.id === id))
 </script>
 
 <template>
@@ -72,37 +78,15 @@ import HomeGallery from './HomeGallery.vue'
           <RouterLink class="home-text-link" to="/servicos">Ver todos os serviços →</RouterLink>
         </div>
         <ul class="ref-services-list">
-          <li>
-            <RouterLink to="/servicos/detalhes/35"
-              ><i class="fa fa-headphones" aria-hidden="true"></i
-              ><span
-                ><strong>Otorrinolaringologia</strong
-                ><small>Cuidados com o ouvido, nariz e garganta</small></span
-              ><span class="ref-service-arrow" aria-hidden="true">→</span></RouterLink
-            >
-          </li>
-          <li>
-            <RouterLink to="/servicos/detalhes/36"
-              ><i class="fa fa-hand-paper-o" aria-hidden="true"></i
-              ><span><strong>Dermatologia</strong><small>Consultas de pele, cabelo e unhas</small></span
-              ><span class="ref-service-arrow" aria-hidden="true">→</span></RouterLink
-            >
-          </li>
-          <li>
-            <RouterLink to="/servicos/detalhes/39"
-              ><i class="fa fa-plus-square-o" aria-hidden="true"></i
-              ><span><strong>Ortopedia</strong><small>Ossos, articulações e mobilidade</small></span
-              ><span class="ref-service-arrow" aria-hidden="true">→</span></RouterLink
-            >
-          </li>
-          <li>
-            <RouterLink to="/servicos/detalhes/40"
-              ><i class="fa fa-heart-o" aria-hidden="true"></i
-              ><span
-                ><strong>Ginecologia e Obstetrícia</strong
-                ><small>Saúde das mulheres em todas as fases</small></span
-              ><span class="ref-service-arrow" aria-hidden="true">→</span></RouterLink
-            >
+          <li v-for="service in featuredServices" :key="service.id">
+            <RouterLink :to="'/servicos/detalhes/' + service.id">
+              <i class="fa" :class="service.icon" aria-hidden="true"></i>
+              <span
+                ><strong>{{ service.label }}</strong
+                ><small>{{ service.shortSummary }}</small></span
+              >
+              <span class="ref-service-arrow" aria-hidden="true">→</span>
+            </RouterLink>
           </li>
         </ul>
         <div class="ref-service-media">
@@ -142,69 +126,7 @@ import HomeGallery from './HomeGallery.vue'
           <p>Saiba como explorar a demonstração e planejar uma visita de exemplo.</p>
         </div>
         <div class="ref-article-cards">
-          <article class="home-post">
-            <RouterLink
-              class="home-post-link"
-              to="/blog/detalhes/7"
-              aria-label="Como planejar uma visita de exemplo"
-            >
-              <img
-                class="home-image"
-                src="/medics/placeholders/home-landscape.png"
-                alt=""
-                width="960"
-                height="640"
-                loading="lazy"
-              />
-              <div>
-                <h3>Como planejar uma visita de exemplo</h3>
-                <p>Verifique as horas da clínica, localização e informações de contato.</p>
-                <span class="home-text-link" aria-hidden="true">Leia mais →</span>
-              </div>
-            </RouterLink>
-          </article>
-          <article class="home-post">
-            <RouterLink
-              class="home-post-link"
-              to="/blog/detalhes/10"
-              aria-label="Como navegar pelo catálogo da clínica"
-            >
-              <img
-                class="home-image"
-                src="/medics/placeholders/home-landscape.png"
-                alt=""
-                width="960"
-                height="640"
-                loading="lazy"
-              />
-              <div>
-                <h3>Como navegar pelo catálogo da clínica</h3>
-                <p>Procure serviços de exemplo e veja como eles se ligam aos perfis médicos.</p>
-                <span class="home-text-link" aria-hidden="true">Leia mais →</span>
-              </div>
-            </RouterLink>
-          </article>
-          <article class="home-post">
-            <RouterLink
-              class="home-post-link"
-              to="/blog/detalhes/11"
-              aria-label="Como escolher uma especialidade"
-            >
-              <img
-                class="home-image"
-                src="/medics/placeholders/home-landscape.png"
-                alt=""
-                width="960"
-                height="640"
-                loading="lazy"
-              />
-              <div>
-                <h3>Como escolher uma especialidade</h3>
-                <p>Explore serviços relacionados e consultas de exemplo.</p>
-                <span class="home-text-link" aria-hidden="true">Leia mais →</span>
-              </div>
-            </RouterLink>
-          </article>
+          <ArticleCard v-for="article in featuredArticles" :key="article.id" :article="article" />
         </div>
       </div>
     </section>

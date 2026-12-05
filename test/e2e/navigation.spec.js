@@ -14,7 +14,7 @@ test('abre todas as rotas migradas com conteúdo e recursos', async ({ page }) =
   for (const route of routes) {
     for (const path of [route.path, ...(route.alias ?? [])]) {
       await page.goto(path, { waitUntil: 'domcontentloaded' })
-      await expect(page.locator('main h1')).toBeVisible()
+      await expect(page.locator('main h1'), path).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
       await expect(page).toHaveTitle(
         route.meta.title === 'Aurora Health' ? 'Aurora Health' : route.meta.title + ' | Aurora Health',
@@ -83,4 +83,35 @@ test('preserva links legados com contexto e âncora de contato', async ({ page }
   await page.goto('/contactus?doctor=12&specialty=38#contact-message')
   await expect(page.getByLabel('Profissional (opcional)')).toHaveValue('12')
   await expect(page.getByLabel('Especialidade (opcional)')).toHaveValue('38')
+})
+
+test('reutiliza cartões e mantém o rodapé consistente entre páginas', async ({ page }) => {
+  await page.goto('/')
+  const footer = page.getByRole('contentinfo')
+  const footerText = await footer.textContent()
+  const homeArticle = page.locator('.editorial-article-card').first()
+  const articleTitle = await homeArticle.getByRole('heading').innerText()
+  const articleSummary = await homeArticle.locator('p').innerText()
+
+  await page.goto('/blog')
+  const listingArticle = page.locator('.editorial-article-card').filter({ hasText: articleTitle })
+  await expect(listingArticle.locator('p')).toHaveText(articleSummary)
+  await expect(footer).toHaveText(footerText)
+  await listingArticle.getByRole('link').click()
+  await expect(page.locator('main h1')).toHaveText(articleTitle)
+  await expect(page.locator('main .home-lead')).toHaveText(articleSummary)
+  await expect(page.locator('.editorial-guide-copy > section')).toHaveCount(3)
+
+  await page.goto('/servicos')
+  const listingService = page.locator('.home-service-card').filter({
+    has: page.getByRole('heading', { name: 'Laboratório', exact: true }),
+  })
+  const serviceSummary = await listingService.locator('p').innerText()
+  await page.goto('/servicos/detalhes/37')
+  const relatedService = page.locator('.clinic-directory-related .home-service-card').filter({
+    has: page.getByRole('heading', { name: 'Laboratório', exact: true }),
+  })
+  await expect(relatedService.locator('p')).toHaveText(serviceSummary)
+  await expect(page.locator('.clinic-doctor-summary').getByRole('heading')).toHaveText('Perfil médico 07')
+  await expect(footer).toHaveText(footerText)
 })

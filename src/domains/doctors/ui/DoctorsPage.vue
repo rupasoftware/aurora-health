@@ -1,4 +1,5 @@
 <script setup>
+import InnerPageHeader from '../../../shared/ui/InnerPageHeader.vue'
 import { doctors } from '../domain/doctors.js'
 import DoctorCard from './DoctorCard.vue'
 
@@ -7,18 +8,11 @@ const visibleDoctors = doctors
 
 <template>
   <main id="home-content">
-    <section class="home-hero clinic-inner-hero">
-      <div class="home-wrap clinic-inner-hero-grid" data-enter>
-        <div>
-          <nav class="clinic-crumbs" aria-label="Caminho de navegação">
-            <RouterLink to="/">Início</RouterLink><span aria-hidden="true">/</span
-            ><span aria-current="page">Médicos</span>
-          </nav>
-          <h1>Nossa equipe médica</h1>
-          <p class="home-lead">Pesquise os perfis médicos fictícios da clínica por especialidade.</p>
-        </div>
-      </div>
-    </section>
+    <InnerPageHeader
+      title="Nossa equipe médica"
+      current="Médicos"
+      description="Pesquise os perfis médicos fictícios da clínica por especialidade."
+    />
     <section class="home-services clinic-directory-list" id="directory-list">
       <div class="home-wrap">
         <div class="home-section-intro">

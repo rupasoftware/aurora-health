@@ -1,4 +1,5 @@
 <script setup>
+import { doctors } from '../../doctors/domain/doctors.js'
 import { onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
 import { scrollMotion } from '../../../shared/ui/scrollMotion.js'
 
@@ -45,101 +46,21 @@ onUnmounted(() => observer.disconnect())
         @scroll.passive="updateControls"
         aria-label="Perfis médicos ilustrativos"
       >
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/11"
-            ><img
+        <li v-for="doctor in doctors" :key="doctor.id">
+          <RouterLink class="ref-doctor-card" :to="'/medicos/detalhes/' + doctor.id">
+            <img
               class="home-portrait"
               src="/medics/placeholders/home-portrait.png"
               alt=""
               width="384"
               height="384"
               loading="lazy"
-            /><span><strong>Perfil médico 01</strong><small>Ortopedia</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/12"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 02</strong><small>Pediatria</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/13"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 03</strong><small>Atenção Primária</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/14"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 04</strong><small>Dermatologia</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/18"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 05</strong><small>Saúde da Mulher</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/19"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 06</strong><small>Saúde Mental</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/20"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 07</strong><small>Cardiologia</small></span></RouterLink
-          >
-        </li>
-        <li>
-          <RouterLink class="ref-doctor-card" to="/medicos/detalhes/34"
-            ><img
-              class="home-portrait"
-              src="/medics/placeholders/home-portrait.png"
-              alt=""
-              width="384"
-              height="384"
-              loading="lazy"
-            /><span><strong>Perfil médico 08</strong><small>Saúde Reprodutiva</small></span></RouterLink
-          >
+            />
+            <span
+              ><strong>{{ doctor.label }}</strong
+              ><small>{{ doctor.specialty }}</small></span
+            >
+          </RouterLink>
         </li>
       </ul>
       <div class="ref-doctor-controls" aria-label="Perfis médicos de rolagem">
