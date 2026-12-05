@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "test:security": "node --test \"test/security/*.test.js\"",
     "test:performance:budgets": "npm run build && node --test test/performance/budgets.test.js",
+    "test:performance:container": "node --test test/performance/nginx.test.js",
     "test:performance": "npm run build && npx --yes --package=@lhci/cli@0.15.1 lhci autorun --config=test/performance/lighthouserc.json"
   },
   "dependencies": {

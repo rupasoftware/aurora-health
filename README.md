@@ -110,8 +110,11 @@ Os arquivos Sass usam o prefixo `_`, inclusive os estilos com escopo vinculados 
 | Rodar testes de navegação | `npm run test:e2e` |
 | Rodar testes de segurança | `npm run test:security` |
 | Verificar orçamentos de performance | `npm run test:performance:budgets` |
-| Auditar performance com Lighthouse | `npm run test:performance` |
+| Verificar gzip e cache no Nginx | `npm run test:performance:container` |
+| Auditar performance, acessibilidade, boas práticas e SEO com Lighthouse | `npm run test:performance` |
 | Gerar o build de produção | `npm run build` |
+
+O CI exige pelo menos 95 pontos em cada categoria nas três medições de `/` e `/contato`. Os relatórios ficam no artefato `lighthouse-reports`.
 
 Na primeira execução dos testes de navegação, instale o navegador do Playwright:
 
@@ -127,6 +130,7 @@ Com o Docker em execução, suba o build servido pelo Nginx na porta 8080:
 ```sh
 docker compose up --build --wait
 npm run test:security
+npm run test:performance:container
 docker compose down
 ```
 

@@ -8,6 +8,22 @@ permissions:
   contents: read
 
 jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+
   checks:
     strategy:
       fail-fast: false
@@ -28,6 +44,23 @@ jobs:
       - run: npx playwright install chromium
       - run: npm run test:e2e
 
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: latest
+          cache: npm
+      - run: npm ci
+      - run: npm run test:performance
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports/
+          include-hidden-files: true
+
   container:
     runs-on: ubuntu-latest
     steps:
@@ -37,5 +70,6 @@ jobs:
           node-version: '24.12.0'
       - run: docker compose up --build --wait
       - run: npm run test:security
+      - run: npm run test:performance:container
       - if: always()
         run: docker compose down

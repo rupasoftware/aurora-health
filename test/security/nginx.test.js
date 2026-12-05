@@ -11,12 +11,18 @@ test('Nginx serves client routes with security headers and revalidation', async 
   assert.match(await response.text(), /id="app"/)
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff')
   assert.equal(response.headers.get('x-frame-options'), 'DENY')
+  assert.equal(response.headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
+  assert.doesNotMatch(response.headers.get('server') ?? '', /nginx\//i)
   assert.equal(response.headers.get('cache-control'), 'no-cache')
 })
 
 // Static assets and dotfiles must not be served.
 test('Nginx returns 404 for missing assets and hidden files', async () => {
-  for (const path of ['/assets/missing.js', '/medics/missing.png', '/.env']) {
-    assert.equal((await fetch(new URL(path, base))).status, 404)
+  for (const path of ['/assets/missing.js', '/medics/missing.png', '/images/missing.webp', '/.env', '/.git/config']) {
+    const response = await fetch(new URL(path, base))
+    assert.equal(response.status, 404, path)
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff', path)
+    assert.equal(response.headers.get('x-frame-options'), 'DENY', path)
+    assert.doesNotMatch(await response.text(), /nginx\//i, path)
   }
 })
