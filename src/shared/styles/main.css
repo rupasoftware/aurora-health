@@ -1,0 +1,19 @@
+@import url('./local.css');
+@import url('./home-demo.css');
+@import url('./home-reference.css');
+@import url('./clinic-inner.css');
+@import url('./clinic-directory.css');
+@import url('./clinic-editorial.css');
+
+.scroll-to-top {
+  border: 0;
+  padding: 0;
+}
+
+.ref-gallery-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}

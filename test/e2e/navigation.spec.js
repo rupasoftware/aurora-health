@@ -1,0 +1,86 @@
+import { expect, test } from '@playwright/test'
+import { routes } from '../../src/app/router/routes.js'
+
+test('abre todas as rotas migradas com conteúdo e recursos', async ({ page }) => {
+  test.setTimeout(90000)
+  const failures = []
+  page.on('pageerror', (error) => failures.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() >= 400 && new URL(response.url()).pathname.startsWith('/medics/')) {
+      failures.push(response.url())
+    }
+  })
+
+  for (const route of routes) {
+    for (const path of [route.path, ...(route.alias ?? [])]) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('main h1')).toBeVisible()
+      await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+      await expect(page).toHaveTitle(
+        route.meta.title === 'Aurora Health' ? 'Aurora Health' : route.meta.title + ' | Aurora Health',
+      )
+    }
+  }
+
+  await page.goto('/unknown-page')
+  await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
+  expect(failures).toEqual([])
+})
+
+test('abre uma especialidade pelo menu e preenche o contexto do formulário', async ({ page, isMobile }) => {
+  await page.goto('/')
+  if (isMobile) await page.getByRole('button', { name: 'Abrir ou fechar o menu' }).click()
+
+  await page.getByRole('button', { name: 'Submenu de serviços' }).focus()
+  await page.keyboard.press('Enter')
+  await page.getByRole('navigation').getByRole('link', { name: 'Cardiologia' }).click()
+  await expect(page).toHaveURL(/\/servicos\/detalhes\/37$/)
+  await page.locator('main').locator('a[href*="especialidade=37"]').first().click()
+  await expect(page.getByLabel('Especialidade (opcional)')).toHaveValue('37')
+  await expect(page.getByLabel('Assunto')).toHaveValue('Serviços')
+  await page.getByLabel('Como prefere receber a resposta?').selectOption('phone')
+  await expect(page.getByLabel('Seu e-mail')).toBeHidden()
+  await expect(page.getByLabel('Seu telefone')).toBeEnabled()
+})
+
+test('alterna relatos, abre a galeria e navega pelos cartões de médicos', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Próximos perfis' }).click()
+  await expect(page.getByRole('button', { name: 'Perfis anteriores' })).toBeEnabled()
+  await page.getByRole('button', { name: 'Mostrar avaliação de exemplo 2' }).click()
+  await expect(page.getByText('Visitante Exemplo 02')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Abrir Recepção' }).click()
+  const gallery = page.getByRole('dialog', { name: 'Galeria' })
+  await expect(gallery).toBeVisible()
+  await gallery.getByRole('button', { name: 'Próxima foto' }).click()
+  await expect(gallery.getByRole('img')).toHaveAccessibleName('Consultório imagem ilustrativa')
+  await page.keyboard.press('Escape')
+  await expect(gallery).toBeHidden()
+})
+
+test('mantém o submenu de médicos e o contexto do perfil ao navegar', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/medicos')
+  if (isMobile) await page.getByRole('button', { name: 'Abrir ou fechar o menu' }).click()
+  await page.getByRole('button', { name: 'Submenu de médicos' }).focus()
+  await page.keyboard.press('Enter')
+  await page
+    .getByRole('navigation', { name: 'Menu principal' })
+    .getByRole('link', { name: 'Perfil médico 02' })
+    .click()
+  await expect(page.getByRole('heading', { name: 'Perfil médico 02', level: 1 })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver perfil completo: Perfil médico 01' })).toBeVisible()
+  await page.getByRole('link', { name: 'Pergunte sobre este perfil' }).click()
+  await expect(page.getByLabel('Profissional (opcional)')).toHaveValue('12')
+  await expect(page.getByLabel('Assunto')).toHaveValue('Médicos')
+})
+
+test('preserva links legados com contexto e âncora de contato', async ({ page }) => {
+  await page.goto('/contactus?doctor=12&specialty=38#contact-message')
+  await expect(page.getByLabel('Profissional (opcional)')).toHaveValue('12')
+  await expect(page.getByLabel('Especialidade (opcional)')).toHaveValue('38')
+})

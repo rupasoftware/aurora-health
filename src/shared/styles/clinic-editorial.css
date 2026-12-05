@@ -1,0 +1,187 @@
+.demo-editorial .clinic-inner-hero h1 { overflow-wrap: anywhere; }
+.demo-editorial .editorial-blog-list { padding-block: clamp(33px, 5vw, 68px); scroll-margin-top: 90px; }
+.demo-editorial .editorial-article-grid { gap: clamp(13px, 2vw, 24px); }
+.demo-editorial .editorial-article-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.demo-editorial .editorial-article-card .home-post-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+}
+.demo-editorial .editorial-article-card .home-image {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1.9;
+  border-radius: 0;
+}
+.demo-editorial .editorial-article-card .home-post-link > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: clamp(15px, 2vw, 25px);
+}
+.demo-editorial .editorial-article-card h3 { font-size: clamp(17px, 1.65vw, 23px); }
+.demo-editorial .editorial-article-card p { font-size: 16px; margin: 9px 0 14px; }
+.demo-editorial .editorial-article-card .home-text-link { margin-top: auto; font-size: 15px; }
+.demo-editorial .editorial-policy-copy section + section {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--home-line);
+}
+.demo-editorial .editorial-policy-copy h2 {
+  font-size: clamp(23px, 3vw, 33px);
+  letter-spacing: -.043em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.demo-editorial .editorial-policy-copy p { max-width: 68ch; margin: 0; font-size: 17px; line-height: 1.65; }
+.demo-editorial .editorial-policy-intro {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(23px, 3.4vw, 45px);
+  animation: home-enter .45s ease both;
+}
+.demo-editorial .editorial-policy-intro .home-lead { margin-bottom: 0; }
+.demo-editorial .editorial-policy-section { padding-block: clamp(30px, 6vw, 74px); }
+.demo-editorial .editorial-policy-reading { max-width: 850px; }
+.demo-editorial .editorial-policy-copy,
+.demo-editorial .editorial-policy-nav {
+  padding: clamp(19px, 3vw, 36px);
+  border: 1px solid var(--home-line);
+  border-radius: 15px;
+  box-shadow: var(--home-shadow);
+}
+.demo-editorial .editorial-policy-nav { background: #f2fafc; padding: 14px 16px; }
+.demo-editorial .editorial-policy-nav summary {
+  cursor: pointer;
+  color: var(--home-deep);
+  font-size: 16px;
+  font-weight: 800;
+  padding: 2px;
+}
+@media (max-width: 767px) {
+  .demo-editorial .editorial-article-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .demo-editorial .editorial-blog-list { scroll-margin-top: 20px; }
+}
+@media (max-width: 460px) {
+  .demo-editorial .editorial-article-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-editorial .editorial-policy-intro { animation: none; }
+}
+.demo-editorial .editorial-policy-nav summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+}
+.demo-editorial .editorial-policy-nav summary::-webkit-details-marker { display: none; }
+.demo-editorial .editorial-policy-nav summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin: -4px 3px 0 0;
+}
+.demo-editorial .editorial-policy-nav[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.demo-editorial .editorial-faq {
+  display: grid;
+  gap: 14px;
+}
+.demo-editorial .editorial-faq summary {
+  min-height: 44px;
+  gap: 16px;
+}
+.demo-editorial .editorial-faq p {
+  max-width: 70ch;
+  margin: 8px 0 12px;
+  line-height: 1.6;
+}
+.demo-editorial .editorial-faq p a {
+  display: inline;
+  padding: 0;
+  color: var(--home-teal);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.demo-editorial .editorial-blog-hero .clinic-inner-hero-grid {
+  padding-block: clamp(36px, 5.5vw, 76px);
+}
+.demo-editorial .editorial-blog-list { padding-block: clamp(44px, 6vw, 84px); }
+.demo-editorial .editorial-blog-group { scroll-margin-top: 100px; }
+.demo-editorial .editorial-blog-group + .editorial-blog-group { margin-top: clamp(42px, 6vw, 78px); }
+.demo-editorial .editorial-blog-group > h2 { margin-bottom: 22px; }
+.demo-editorial .editorial-article-card { transition: box-shadow .2s ease; }
+.demo-editorial .editorial-article-card:focus-within { outline: 2px solid var(--home-teal); outline-offset: 3px; }
+.demo-editorial .editorial-article-card p { line-height: 1.55; margin: 12px 0 18px; }
+
+.demo-editorial .editorial-post { background: #fff; }
+.demo-editorial .editorial-post-inner {
+  max-width: 760px;
+  padding-block: clamp(35px, 6vw, 80px);
+}
+.demo-editorial .editorial-post-header .clinic-crumbs { margin-bottom: clamp(22px, 3vw, 36px); }
+.demo-editorial .editorial-post-header h1,
+.demo-editorial .editorial-post .editorial-guide-copy h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  color: var(--home-navy);
+}
+.demo-editorial .editorial-post-header h1 {
+  font-size: clamp(35px, 5.4vw, 62px);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.demo-editorial .editorial-post-header .home-lead {
+  margin: 16px 0;
+  max-width: 58ch;
+  line-height: 1.5;
+}
+.demo-editorial .editorial-post-byline {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.demo-editorial .editorial-post-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-block: clamp(22px, 4vw, 40px) clamp(30px, 5vw, 54px);
+}
+.demo-editorial .editorial-post .editorial-guide-copy {
+  font: clamp(17px, 1.5vw, 20px)/1.75 Georgia, "Times New Roman", serif;
+  color: var(--home-navy);
+}
+.demo-editorial .editorial-post .editorial-guide-copy section + section { margin-top: 34px; }
+.demo-editorial .editorial-post .editorial-guide-copy section { scroll-margin-top: 100px; }
+.demo-editorial .editorial-post .editorial-guide-copy h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.demo-editorial .editorial-post .editorial-guide-copy p { color: inherit; margin: 0; }
+.demo-editorial .editorial-post .editorial-guide-copy a {
+  color: var(--home-teal);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
