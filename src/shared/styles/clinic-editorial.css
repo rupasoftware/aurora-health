@@ -1,5 +1,5 @@
 .demo-editorial .clinic-inner-hero h1 { overflow-wrap: anywhere; }
-.demo-editorial .editorial-blog-list { padding-block: clamp(33px, 5vw, 68px); scroll-margin-top: 90px; }
+.demo-editorial .editorial-blog-list { padding-block: var(--page-section-space); scroll-margin-top: 90px; }
 .demo-editorial .editorial-article-grid { gap: clamp(13px, 2vw, 24px); }
 .demo-home .editorial-article-card {
   display: flex;
@@ -31,7 +31,7 @@
 .demo-home .editorial-article-card p { font-size: 16px; line-height: 1.55; margin: 12px 0 18px; }
 .demo-home .editorial-article-card .home-text-link { margin-top: auto; font-size: 15px; }
 .demo-editorial .editorial-policy-copy section + section {
-  margin-top: 24px;
+  margin-top: var(--content-group-space);
   padding-top: 22px;
   border-top: 1px solid var(--home-line);
 }
@@ -42,7 +42,7 @@
   margin-bottom: 10px;
 }
 .demo-editorial .editorial-policy-copy p { max-width: 68ch; margin: 0; font-size: 17px; line-height: 1.65; }
-.demo-editorial .editorial-policy-section { padding-block: clamp(30px, 6vw, 74px); }
+.demo-editorial .editorial-policy-section { padding-block: var(--page-section-space); }
 .demo-editorial .editorial-policy-reading { max-width: 850px; }
 .demo-editorial .editorial-policy-copy,
 .demo-home .editorial-policy-nav {
@@ -109,16 +109,15 @@
   text-underline-offset: .18em;
 }
 
-.demo-editorial .editorial-blog-list { padding-block: clamp(44px, 6vw, 84px); }
 .demo-editorial .editorial-blog-group { scroll-margin-top: 100px; }
-.demo-editorial .editorial-blog-group + .editorial-blog-group { margin-top: clamp(42px, 6vw, 78px); }
+.demo-editorial .editorial-blog-group + .editorial-blog-group { margin-top: max(48px, var(--page-section-space)); }
 .demo-editorial .editorial-blog-group > h2 { margin-bottom: 22px; }
 .demo-home .editorial-article-card { transition: box-shadow .2s ease; }
 .demo-home .editorial-article-card:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 .demo-editorial .editorial-post-inner {
   max-width: 760px;
-  padding-block: clamp(35px, 6vw, 80px);
+  padding-block: var(--page-section-space);
 }
 .demo-editorial .editorial-post-header .clinic-crumbs { margin-bottom: clamp(22px, 3vw, 36px); }
 .demo-editorial .editorial-post-header h1,
@@ -157,7 +156,7 @@
   font: clamp(17px, 1.5vw, 20px)/1.75 Georgia, "Times New Roman", serif;
   color: var(--home-navy);
 }
-.demo-editorial .editorial-post .editorial-guide-copy section + section { margin-top: 34px; }
+.demo-editorial .editorial-post .editorial-guide-copy section + section { margin-top: max(36px, var(--content-group-space)); }
 .demo-editorial .editorial-post .editorial-guide-copy section { scroll-margin-top: 100px; }
 .demo-editorial .editorial-post .editorial-guide-copy h2 {
   font-size: clamp(24px, 3vw, 34px);

@@ -3,6 +3,7 @@ import { services } from '../domain/services.js'
 import ServiceCard from './Card.vue'
 import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
 import GridSection from '../../../shared/ui/GridSection.vue'
+import ContactBanner from '../../../shared/ui/ContactBanner.vue'
 
 defineOptions({ name: 'ServicesPage' })
 </script>
@@ -23,5 +24,9 @@ defineOptions({ name: 'ServicesPage' })
     >
       <ServiceCard v-for="service in services" :key="service.id" :service="service" />
     </GridSection>
+    <ContactBanner
+      title="Dúvidas sobre os serviços?"
+      description="Envie sua pergunta pelo formulário de contato. Você pode indicar a especialidade de interesse."
+    />
   </main>
 </template>

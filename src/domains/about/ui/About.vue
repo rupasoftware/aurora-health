@@ -3,6 +3,7 @@ import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
 import GridSection from '../../../shared/ui/GridSection.vue'
 import IconLink from '../../../shared/ui/IconLink.vue'
 import InfoCard from '../../../shared/ui/InfoCard.vue'
+import ContactBanner from '../../../shared/ui/ContactBanner.vue'
 import AboutSpaces from './Spaces.vue'
 
 defineOptions({ name: 'AboutPage' })
@@ -131,28 +132,16 @@ const steps = [
     >
       <IconLink v-for="link in guideLinks" :key="link.to" v-bind="link" />
     </GridSection>
-    <section class="about-section" aria-labelledby="about-contact">
-      <div class="home-wrap home-visit-box about-contact">
-        <i class="fa fa-calendar-o about-contact-icon" aria-hidden="true"></i>
-        <div>
-          <h2 id="about-contact">Fale com a Aurora Health</h2>
-          <p>Tire suas dúvidas sobre os serviços e o horário de atendimento.</p>
-        </div>
-        <RouterLink class="home-button" to="/contato#mensagem">
-          <i class="fa fa-envelope-o" aria-hidden="true"></i> Entrar em contato
-          <span aria-hidden="true">&rarr;</span>
-        </RouterLink>
-      </div>
-    </section>
+    <ContactBanner
+      title="Fale com a Aurora Health"
+      description="Tire suas dúvidas sobre os serviços e o horário de atendimento."
+      action="Entrar em contato"
+    />
   </main>
 </template>
 
 <style>
-.about-page {
-  --about-section-space: clamp(24px, 3vw, 42px);
-}
 .about-page > :not(.clinic-inner-hero) .home-wrap { width: min(1120px, 85%); }
-.about-page .clinic-about-story.home-about { padding-block: var(--about-section-space) 0; }
 .about-page .clinic-about-story .home-about-grid { align-items: start; gap: clamp(22px, 3.5vw, 48px); }
 .about-page .clinic-about-story .clinic-about-photo { border-radius: 17px; }
 .about-page .clinic-about-story .clinic-about-photo .home-image { aspect-ratio: 2.15; }
@@ -163,7 +152,7 @@ const steps = [
 }
 .about-page .clinic-about-story p, .about-page .about-intro p { margin: 8px 0 0; }
 .about-page .clinic-about-story .home-label, .about-page .about-intro .home-label { margin: 0 0 6px; }
-.about-page .about-section { padding-block: var(--about-section-space); }
+.about-page .about-section { padding-block: var(--page-section-space); }
 .about-page .about-section .home-section-intro { margin-bottom: clamp(16px, 2vw, 25px); }
 .about-page .about-section .home-section-intro > p:not(.home-label) { margin: 6px auto 0; }
 .about-page .about-purpose .card-surface, .about-page .about-space { background: var(--panel-background); }
@@ -210,34 +199,6 @@ const steps = [
   font-weight: 800;
 }
 .about-page .about-steps p { margin: 5px 0 0; }
-.about-page .about-contact.home-visit-box {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: clamp(15px, 2.5vw, 30px);
-  align-items: center;
-  padding: clamp(18px, 2.4vw, 30px);
-  background:
-    radial-gradient(ellipse at -12% -45%, #ffffff1a 0 43%, transparent 43.5%),
-    radial-gradient(ellipse at 112% 150%, #ffffff1a 0 39%, transparent 39.5%),
-    var(--callout-background);
-  color: white;
-  border-radius: 15px;
-}
-.about-page .about-contact.home-visit-box::after { content: none; }
-.about-page .about-contact-icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #ffffff24;
-  font-size: 26px;
-}
-.about-page .about-contact h2 { color: white; font-size: clamp(22px, 2.3vw, 30px); }
-.about-page .about-contact p { margin: 5px 0 0; color: white; }
-.about-page .about-contact .home-button { background: white; color: var(--home-navy) !important; }
-.about-page .about-contact .home-button:hover { background: var(--home-cyan); }
-
 @media (max-width: 991px) {
   .about-page .about-commitment-layout { grid-template-columns: minmax(0, 1fr); }
 }
@@ -246,8 +207,6 @@ const steps = [
   .about-page .clinic-about-story .clinic-about-photo { order: 0; }
   .about-page .about-section .home-grid-three,
   .about-page .about-steps { grid-template-columns: minmax(0, 1fr); }
-  .about-page .about-contact.home-visit-box { grid-template-columns: auto minmax(0, 1fr); }
-  .about-page .about-contact .home-button { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
   .about-page .about-commitment-grid { grid-template-columns: minmax(0, 1fr); }

@@ -14,6 +14,9 @@
   --section-background: linear-gradient(115deg, #edf7f9, #dceff3);
   --panel-background: #f7fafb;
   --callout-background: linear-gradient(120deg, #177483, #074f5e);
+  --page-section-space: clamp(40px, 5.5vw, 88px);
+  --page-hero-space: clamp(36px, 4vw, 64px);
+  --content-group-space: clamp(28px, 3.4vw, 48px);
   background: var(--page-background);
   color: var(--home-navy);
   font-family: Lato, Arial, sans-serif;
@@ -73,7 +76,7 @@
 .demo-home .home-image-label small { display: block; font-size: 13px; color: var(--home-muted); }
 .demo-home .home-about { padding: 50px 0; }
 .demo-home .home-about-grid { grid-template-columns: 1.1fr .9fr; }
-.demo-home .home-about h2, .demo-home .home-section-intro h2, .demo-home .home-visit h2 { font-size: clamp(26px,3.15vw,42px); letter-spacing: -.055em; line-height: 1.13; }
+.demo-home .home-about h2, .demo-home .home-section-intro h2 { font-size: clamp(26px,3.15vw,42px); letter-spacing: -.055em; line-height: 1.13; }
 .demo-home .home-about h2 { margin-bottom: 13px; }
 .demo-home .home-about p:not(.home-label), .demo-home .home-section-intro > p:last-child { font-size: 17px; line-height: 1.45; margin: 0 0 12px; }
 .demo-home .home-about .home-actions { margin-top: 18px; }
@@ -107,10 +110,6 @@
 .demo-home .home-stars { color: #f6a600; font-size: 18px; line-height: 1; }
 .demo-home .home-review .home-stars { margin-top: auto; }
 .demo-home .home-review figcaption { font-weight: 800; margin-top: 3px; }
-.demo-home .home-visit-box { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 18px; border-radius: 18px; padding: 25px 36px; background: var(--callout-background); }
-.demo-home .home-visit h2, .demo-home .home-visit p, .demo-home .home-visit .home-text-link { color: white; }
-.demo-home .home-visit p { margin: 7px 0 0; }
-.demo-home .home-visit .home-button { background: white; color: var(--home-deep)!important; }
 .demo-home .home-gallery .medic-galery { display: block; margin: 0; width: 100%; height: auto; aspect-ratio: 1.72; object-fit: cover; border-radius: 13px; }
 .demo-home .home-gallery .medic-galery:hover { filter: brightness(.95); }
 .demo-home .home-post { display: grid; grid-template-columns: .83fr 1.17fr; align-items: start; gap: 12px; padding: 12px; box-shadow: none; transition: transform .18s; }
@@ -119,16 +118,21 @@
 .demo-home .home-post p { font-size: 13px; }
 .demo-home .home-post .home-text-link { font-size: 13px; }
 .demo-home .home-footer { background: #073d56; color: white; }
-.demo-home .home-footer-grid { display: grid; grid-template-columns: 1.2fr .87fr 1fr 1.25fr; gap: 24px; padding: 24px 0 20px; }
+.demo-home .home-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .87fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(26px, 3vw, 44px);
+  padding-block: clamp(36px, 4vw, 60px);
+}
 .demo-home .home-footer-brand, .demo-home .home-footer h2 { color: white; }
-.demo-home .home-footer h2 { font: 800 14px/1.3 Lato, sans-serif; text-transform: uppercase; margin: 0 0 5px; }
-.demo-home .home-footer ul { margin: 0; padding: 0; list-style: none; }
-.demo-home .home-footer p, .demo-home .home-footer li { font-size: 14px; line-height: 1.4; color: #e6f2f5; margin-bottom: 4px; }
-.demo-home .home-footer p { max-width: 30ch; margin-top: 9px; }
+.demo-home .home-footer h2 { font: 800 14px/1.3 Lato, sans-serif; text-transform: uppercase; margin: 0 0 12px; }
+.demo-home .home-footer ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.demo-home .home-footer p, .demo-home .home-footer li { font-size: 14px; line-height: 1.55; color: #e6f2f5; margin: 0; }
+.demo-home .home-footer p { max-width: 30ch; margin-top: 14px; }
 .demo-home .home-footer a:hover { color: #a7eff9; text-decoration: underline; }
 .demo-home .home-footer-contact .fa { width: 18px; }
 .demo-home .home-footer-bottom { background: #052e42; font-size: 12px; color: #d7e9ed; }
-.demo-home .home-footer-bottom .home-wrap { display: flex; justify-content: space-between; padding-block: 6px; }
+.demo-home .home-footer-bottom .home-wrap { display: flex; justify-content: space-between; padding-block: 14px; }
 @keyframes home-enter { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 991px) {
   .demo-home .top-contact-info li:first-child { display: none; }
@@ -156,15 +160,14 @@
   .demo-home .main-menu .navigation > li > :is(a, .nav-trigger) { padding: 7px 12px!important; color: var(--home-navy)!important; background: white!important; line-height: 27px; }
   .demo-home .main-menu .navigation > li.current > :is(a, .nav-trigger) { box-shadow: none; }
   .demo-home .mainmenu-right-box .rp1-02 { min-height: 38px; padding: 7px 9px; font-size: 12px; white-space: nowrap; }
-  .demo-home .home-hero-grid, .demo-home .home-about-grid, .demo-home .home-visit-box { grid-template-columns: minmax(0,1fr); }
+  .demo-home .home-hero-grid, .demo-home .home-about-grid { grid-template-columns: minmax(0,1fr); }
   .demo-home .home-hero h1 { font-size: clamp(37px,9vw,57px); }
   .demo-home .home-hero-image, .demo-home .home-about .home-image { border-radius: 20px; }
   .demo-home .home-about { padding: 33px 0; }
   .demo-home .home-grid-four, .demo-home .home-grid-three { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .demo-home .home-visit-box { padding: 21px; }
 }
 @media (max-width: 900px) {
-  .demo-home .home-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px 12px; }
+  .demo-home .home-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 18px; }
 }
 @media (max-width: 410px) {
   .demo-home .top-contact-info .fa { margin-right: 3px; }
@@ -193,11 +196,6 @@
 }
 .demo-home .home-post h3 a { color: var(--home-navy); font: inherit; }
 .demo-home .home-post h3 a:hover { color: var(--home-teal); }
-.demo-home .home-visit-box { position: relative; isolation: isolate; overflow: hidden; }
-.demo-home .home-visit-box::after { content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 26%; background: url("/medics/placeholders/home-landscape.png") center / cover; opacity: .18; mask-image: linear-gradient(to right,transparent,#000 72%); pointer-events: none; }
-@media (max-width: 767px) {
-  .demo-home .home-visit-box::after { width: 48%; }
-}
 .demo-home .home-gallery-item { margin: 0; position: relative; }
 .demo-home .home-gallery-item figcaption {
   position: absolute;

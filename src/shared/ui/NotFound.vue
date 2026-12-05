@@ -10,6 +10,6 @@
 
 <style scoped>
 .medics-not-found {
-  padding-block: 4rem;
+  padding-block: max(72px, var(--page-section-space));
 }
 </style>

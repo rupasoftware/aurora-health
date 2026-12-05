@@ -185,6 +185,16 @@ test('apresenta as etapas de atendimento e as dúvidas frequentes na home', asyn
   await expect(page.getByRole('heading', { level: 1, name: 'Perguntas frequentes' })).toBeVisible()
 })
 
+test('leva ao formulário pelos banners de serviços, médicos e blog', async ({ page }) => {
+  for (const path of ['/servicos', '/medicos', '/blog']) {
+    await page.goto(path)
+    const banner = page.locator('main .contact-banner')
+    await banner.getByRole('link', { name: 'Enviar uma pergunta' }).click()
+    await expect(page).toHaveURL(/\/contato#mensagem$/)
+    await expect(page.locator('#mensagem form')).toBeVisible()
+  }
+})
+
 test('abre os mesmos destinos pelos cards da home e pelos diretórios', async ({ page }) => {
   await page.goto('/')
   const track = page.getByRole('list', { name: 'Perfis médicos ilustrativos' })
@@ -204,7 +214,7 @@ test('abre os mesmos destinos pelos cards da home e pelos diretórios', async ({
   const compactService = page.locator('.ref-services-list').getByRole('link').first()
   const servicePath = await compactService.getAttribute('href')
   const serviceTitle = await compactService.locator('strong').innerText()
-  await compactService.click()
+  await compactService.press('Enter')
   await expect(page.getByRole('heading', { level: 1, name: serviceTitle, exact: true })).toBeVisible()
   await page.goto('/servicos')
   const services = page.getByRole('region', { name: 'Navegar nas especialidades' })

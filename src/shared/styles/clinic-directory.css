@@ -1,11 +1,10 @@
 .demo-directory .clinic-inner-hero h1 { overflow-wrap: anywhere; }
 .demo-directory .clinic-directory-list,
 .demo-directory .clinic-directory-related {
-  padding-block: clamp(36px, 5.5vw, 78px);
+  padding-block: var(--page-section-space);
 }
 .demo-directory .clinic-directory-list { background: var(--page-background); scroll-margin-top: 89px; }
 .demo-directory .clinic-directory-related { background: var(--section-background); }
-.demo-directory .home-grid-four { align-items: stretch; }
 .demo-directory .home-service-card h3 { overflow-wrap: anywhere; }
 .demo-directory .home-doctor-card { padding: 22px 14px; }
 .demo-directory .home-doctor-card .home-portrait { width: min(140px, 80%); }
@@ -14,7 +13,7 @@
   .demo-directory .clinic-directory-list { scroll-margin-top: 16px; }
 }
 .demo-directory .clinic-doctor-profile {
-  padding-block: clamp(22px, 4vw, 55px);
+  padding-block: var(--page-section-space);
   background: linear-gradient(var(--hero-background-start), var(--page-background) 48%);
 }
 .demo-directory .clinic-doctor-profile > .home-wrap { max-width: 1080px; }
@@ -69,7 +68,7 @@
   line-height: 1.22;
   margin: 0 0 8px;
 }
-.demo-directory .clinic-doctor-sections section + section { margin-top: 19px; }
+.demo-directory .clinic-doctor-sections section + section { margin-top: var(--content-group-space); }
 .demo-directory .clinic-doctor-sections section > p { margin: 0; line-height: 1.56; }
 .demo-directory .clinic-doctor-sections ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 8px; }
 .demo-directory .clinic-doctor-sections li { display: flex; align-items: baseline; gap: 8px; }
@@ -102,21 +101,16 @@
   .demo-directory .clinic-doctor-overview .home-button { font-size: 13px; min-height: 38px; padding: 6px 8px; }
   .demo-directory .clinic-doctor-info { grid-template-columns: minmax(0,1fr); }
 }
-.demo-directory .home-grid:has(> .clinic-doctor-summary) {
+.demo-directory .clinic-doctor-grid {
   grid-template-columns: repeat(3,minmax(0,1fr));
   grid-auto-rows: 1fr;
   gap: clamp(13px,1.9vw,22px);
   max-width: 960px;
   margin-inline: auto;
-  padding: clamp(12px,1.8vw,20px);
-  background: #e7f3f5;
-  border-radius: 16px;
 }
 .demo-directory .clinic-doctor-summary {
   width: 100%;
   padding: 25px clamp(15px,2.1vw,24px) 20px;
-  border: 1px solid #e6eff2;
-  box-shadow: none;
 }
 .demo-directory .clinic-doctor-summary .home-portrait {
   width: clamp(72px,12vw,105px);
@@ -139,7 +133,7 @@
 .demo-directory .clinic-doctor-summary .clinic-summary-details > p:first-child { margin: 0 0 8px; font-weight: 700; }
 .demo-directory .clinic-summary-tags {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
   gap: 6px;
   margin: 0 0 11px;
   padding: 0;
@@ -176,23 +170,20 @@
 }
 .demo-directory .clinic-doctor-summary a.home-button:hover { background: var(--home-deep); }
 .demo-directory .clinic-summary-note {
-  margin: 7px auto 0;
+  margin: 16px auto 0;
   color: var(--home-muted);
   text-align: center;
   font-size: 13px;
 }
 .demo-directory .clinic-doctor-experience { margin: 0 0 7px; font-size: 14px; color: var(--home-muted); }
-@media (max-width: 680px) {
-  .demo-directory .home-grid:has(> .clinic-doctor-summary) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 899px) {
+  .demo-directory .clinic-doctor-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
-  .demo-directory .home-grid:has(> .clinic-doctor-summary) { grid-template-columns: minmax(0,1fr); padding: 12px; }
-}
-@media (min-width: 681px) and (max-width: 850px) {
-  .demo-directory .clinic-summary-tags li { min-height: calc(3lh + 6px); }
+  .demo-directory .clinic-doctor-grid { grid-template-columns: minmax(0,1fr); }
 }
 .demo-directory .clinic-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.demo-directory .clinic-service-content { padding-block: clamp(32px,5.5vw,70px); }
+.demo-directory .clinic-service-content { padding-block: var(--page-section-space); }
 .demo-directory .clinic-service-content-grid {
   display: grid;
   grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
@@ -242,11 +233,11 @@
 @media (max-width: 480px) {
   .demo-directory .clinic-service-grid { grid-template-columns: minmax(0,1fr); }
 }
-.demo-directory .home-grid:has(> .clinic-doctor-summary:only-child) {
+.demo-directory .clinic-doctor-grid:has(> :only-child) {
   grid-template-columns: minmax(0, 1fr);
   justify-content: center;
 }
-.demo-directory .home-grid:has(> .clinic-doctor-summary:only-child) > .clinic-doctor-summary {
+.demo-directory .clinic-doctor-grid > .clinic-doctor-summary:only-child {
   width: min(100%, 380px);
   justify-self: center;
 }

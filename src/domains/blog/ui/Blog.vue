@@ -1,5 +1,6 @@
 <script setup>
 import InnerPageHeader from '../../../shared/ui/PageHeader.vue'
+import ContactBanner from '../../../shared/ui/ContactBanner.vue'
 import { articles } from '../domain/articles.js'
 import ArticleCard from './Card.vue'
 
@@ -31,5 +32,9 @@ const serviceArticles = articles.slice(3)
         </section>
       </div>
     </div>
+    <ContactBanner
+      title="Ficou com alguma dúvida?"
+      description="Use o formulário de contato para enviar perguntas sobre os serviços ou o funcionamento da clínica."
+    />
   </main>
 </template>

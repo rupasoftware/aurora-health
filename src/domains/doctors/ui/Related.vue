@@ -20,7 +20,7 @@ const relatedDoctors = computed(() => ids.map((id) => doctors.find((doctor) => d
     class="home-services clinic-directory-list"
     :title="title"
     :label="label"
-    grid-class="home-grid-four"
+    grid-class="clinic-doctor-grid"
   >
     <DoctorCard v-for="doctor in relatedDoctors" :key="doctor.id" :doctor="doctor" />
   </GridSection>

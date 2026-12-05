@@ -3,6 +3,7 @@ import { services } from '../../services/domain/services.js'
 import VisitQuestions from '../../faq/ui/VisitQuestions.vue'
 import IconLink from '../../../shared/ui/IconLink.vue'
 import InfoCard from '../../../shared/ui/InfoCard.vue'
+import ContactBanner from '../../../shared/ui/ContactBanner.vue'
 import HomeDoctors from './Doctors.vue'
 import HomeReviews from './Reviews.vue'
 
@@ -136,19 +137,11 @@ const visitSteps = [
         </div>
       </div>
     </section>
-    <section class="home-visit ref-visit">
-      <div class="home-wrap home-visit-box">
-        <div class="ref-visit-copy">
-          <i class="fa fa-calendar-o" aria-hidden="true"></i>
-          <div>
-            <h2>Perguntas sobre a sua visita?</h2>
-            <p>Encontre os dados de contato da amostra da clínica e horário de atendimento.</p>
-          </div>
-        </div>
-        <RouterLink class="home-button ref-button-light" to="/contato#contact-details"
-          >Ver horário de atendimento →</RouterLink
-        >
-      </div>
-    </section>
+    <ContactBanner
+      title="Perguntas sobre a sua visita?"
+      description="Encontre os dados de contato da amostra da clínica e horário de atendimento."
+      to="/contato#contact-details"
+      action="Ver horário de atendimento"
+    />
   </main>
 </template>

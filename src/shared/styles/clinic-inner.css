@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0,1fr);
   align-items: center;
   gap: clamp(18px,3vw,50px);
-  padding-block: clamp(23px,3.4vw,45px);
+  padding-block: var(--page-hero-space);
   position: relative;
   z-index: 1;
   animation: home-enter .45s ease both;
@@ -31,7 +31,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.demo-inner .clinic-about-story { padding-block: clamp(36px,6vw,75px); }
+.demo-inner .clinic-about-story { padding-block: var(--page-section-space) 0; }
 .demo-inner .clinic-about-story .home-about-grid { grid-template-columns: 1fr 1fr; }
 .demo-inner .clinic-about-photo { overflow: hidden; border-radius: 26px; }
 .demo-inner .clinic-about-photo .home-image {
@@ -41,9 +41,9 @@
 }
 .demo-inner .clinic-about-photo:hover .home-image { transform: scale(1.025); }
 .demo-inner .clinic-about-story .home-text-link { display: inline-block; margin-top: 5px; }
-.demo-inner .clinic-about-guide { padding-block: clamp(35px,5vw,65px); }
+.demo-inner .clinic-about-guide { padding-block: var(--page-section-space); }
 .demo-inner .clinic-inner-visit { padding-block: 25px 42px; }
-.demo-inner .clinic-contact-section { padding-block: clamp(32px,6vw,74px); }
+.demo-inner .clinic-contact-section { padding-block: var(--page-section-space); }
 .demo-inner .clinic-contact-grid {
   display: grid;
   grid-template-columns: .84fr 1.16fr;
@@ -121,7 +121,6 @@
   .demo-inner .clinic-inner-hero h1 { font-size: clamp(31px,8.6vw,48px); }
   .demo-inner .clinic-about-photo { order: 1; border-radius: 20px; }
   .demo-inner .clinic-about-guide .home-grid-three { grid-template-columns: minmax(0,1fr); }
-  .demo-inner .clinic-contact-section { padding-block: 32px 25px; }
   .demo-inner .clinic-contact-panel { scroll-margin-top: 25px; }
   .demo-inner .clinic-inner-visit { padding-block: 13px 29px; }
 }
