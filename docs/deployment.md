@@ -8,7 +8,7 @@ Para hospedagem separada, sirva `dist/` com URLs sem extensão resolvidas para `
 
 ## Cloudflare Pages
 
-Configure o projeto Git com Node.js 24 LTS, comando de build `npm run build` e saída `dist`. Configure `VITE_SITE_URL` com a origem HTTPS de produção. O build gera o HTML, `404.html` e os redirecionamentos 301. Os arquivos `_headers` e `_routes.json` aplicam os cabeçalhos e limitam a execução da função ao endpoint `/api/contact`.
+Configure o projeto Git com o comando de build `npm run build` e a saída `dist`. O Pages lê a versão do Node.js em `.node-version` antes de instalar as dependências. Se o painel já tiver uma variável `NODE_VERSION`, mantenha-a alinhada ao arquivo em Production e Preview. Configure `VITE_SITE_URL` com a origem HTTPS de produção. O build gera o HTML, `404.html` e os redirecionamentos 301. Os arquivos `_headers` e `_routes.json` aplicam os cabeçalhos e limitam a execução da função ao endpoint `/api/contact`.
 
 Em **Settings → Variables and Secrets**, configure `MAILTRAP_API_TOKEN`, `MAILTRAP_INBOX_ID`, `CONTACT_EMAIL_FROM` e `CONTACT_EMAIL_TO` como Secrets no ambiente aplicável. Use uma caixa Sandbox e endereços fictícios em `example.com`. A função envia diretamente ao endpoint Sandbox via HTTPS. A configuração de Preview pode ficar sem credenciais para retornar HTTP 503. [Secrets no Pages](https://developers.cloudflare.com/pages/functions/bindings/#secrets) · [API do Mailtrap Sandbox](https://docs.mailtrap.io/email-sandbox/setup/sandbox-api-integration)
 
