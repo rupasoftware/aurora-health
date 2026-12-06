@@ -30,7 +30,7 @@
     "mailtrap": "^6.2.1",
     "vite-ssg": "^28.3.0",
     "vue": "^3.5.46",
-    "vue-router": "^4.6.5"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@emailens/cli": "^0.14.5",
