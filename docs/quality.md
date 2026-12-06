@@ -21,3 +21,5 @@ Instale o Chromium com `npx playwright install chromium`. No Linux, use `npx pla
 Para os testes do Nginx, suba `docker compose up --build --wait`. O comando local `act push -W .github/workflows/ci.yml --matrix os:ubuntu-latest` usa runners Linux em contêiner. O runner Windows requer o GitHub Actions ou um executor Windows nativo. O CodeQL local pode depender de acesso aos downloads e aos serviços do GitHub.
 
 Passe `--container-options "-v aurora-act-npm:/root/.npm -v aurora-act-chromium:/root/.cache/ms-playwright"` na linha de comando do act para reaproveitar os caches entre jobs locais.
+
+No Unlighthouse, a auditoria Desktop usa a rede simulada do preset Desktop do Lighthouse. A auditoria Mobile mantém a configuração anterior. O limite de 95 continua valendo para cada categoria em cada página.

@@ -17,7 +17,7 @@ try {
     const child = spawn(process.execPath, [
       entry, '--site', origin,
       '--output-path', output, '--no-cache', '--' + device,
-    ], { stdio: 'inherit' })
+    ], { stdio: 'inherit', env: { ...process.env, UNLIGHTHOUSE_DEVICE: device } })
     const [code] = await once(child, 'exit')
     if (code !== 0) process.exitCode = 1
 
