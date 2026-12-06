@@ -123,9 +123,31 @@
   justify-self: start;
 }
 
-.demo-inner .medics-demo-result {
-  margin: 10px 0 0;
+.demo-inner .clinic-contact-status:empty {
+  position: absolute;
+}
+
+.demo-inner .clinic-contact-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 15px;
+  border: 1px solid #b5d4db;
   border-radius: 10px;
+  background: #edf7f8;
+  color: #15495a;
+}
+
+.demo-inner .clinic-contact-feedback .fa {
+  flex: none;
+  font-size: 24px;
+}
+
+.demo-inner .clinic-contact-feedback.is-error {
+  border-color: #e4b6b6;
+  background: #fff2f2;
+  color: #8a2525;
 }
 
 // ---------------------------------------------------------------------------

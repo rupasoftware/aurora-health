@@ -19,10 +19,12 @@ test('envia o formulário de contato e mantém a pergunta quando há falha', asy
   await message.fill('Qual é o horário?')
   await submit.click()
   await expect(feedback).toContainText('Não foi possível enviar')
+  await expect(feedback.locator('.fa-exclamation-circle')).toBeVisible()
   await expect(message).toHaveValue('Qual é o horário?')
 
   status = 204
   await submit.click()
   await expect(feedback).toContainText('Mensagem enviada')
+  await expect(feedback.locator('.fa-check-circle-o')).toBeVisible()
   await expect(message).toHaveValue('')
 })

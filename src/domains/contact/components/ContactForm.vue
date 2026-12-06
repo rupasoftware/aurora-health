@@ -75,13 +75,13 @@ async function submit(event) {
   try {
     const statusCode = await sendContact({ ...fields, website: form.elements.namedItem('website').value })
     if (statusCode !== 204) {
-      status.value = statusCode === 429 ? contactForm.rateLimited : contactForm.sendError
+      status.value = statusCode === 429 ? 'rateLimited' : 'sendError'
       return
     }
     message.value = ''
-    status.value = contactForm.sent
+    status.value = 'sent'
   } catch {
-    status.value = contactForm.sendError
+    status.value = 'sendError'
   } finally {
     sending.value = false
   }
@@ -211,6 +211,11 @@ async function submit(event) {
     <button class="home-button" type="submit" :disabled="sending">
       <i class="fa fa-envelope-o" aria-hidden="true"></i> {{ sending ? contactForm.sending : contactForm.submit }} →
     </button>
+    <div class="clinic-contact-status" role="status">
+      <p v-if="status" class="clinic-contact-feedback" :class="{ 'is-error': status !== 'sent' }">
+        <i class="fa" :class="status === 'sent' ? 'fa-check-circle-o' : 'fa-exclamation-circle'" aria-hidden="true"></i>
+        <span>{{ contactForm[status] }}</span>
+      </p>
+    </div>
   </form>
-  <p class="medics-demo-result" role="status">{{ status }}</p>
 </template>
