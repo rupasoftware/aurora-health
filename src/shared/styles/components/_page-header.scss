@@ -1,0 +1,111 @@
+// Inner-page hero header and breadcrumbs.
+@use "../abstracts/breakpoints" as breakpoint;
+
+.demo-inner .clinic-inner-hero {
+  background:
+    linear-gradient(90deg, #eaf2f5f7, #eaf2f5f2 65%, #dbe9edf0),
+    var(--clinic-lobby-image) center 52% / cover;
+}
+
+.demo-inner .clinic-inner-hero::before,
+.demo-inner .clinic-inner-hero::after {
+  inset: auto;
+  pointer-events: none;
+  background: none;
+  border-radius: 50%;
+}
+
+.demo-inner .clinic-inner-hero::before {
+  width: 43rem;
+  height: 43rem;
+  right: -24rem;
+  top: -12rem;
+  border: 1px solid #7e9fa84d;
+  box-shadow: 0 -7rem 0 -1px #e4eef033, 0 -7rem 0 #7e9fa845, 0 12rem 0 #7e9fa82b;
+}
+
+.demo-inner .clinic-inner-hero::after {
+  width: 18rem;
+  height: 18rem;
+  right: -4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px dashed #7e9fa85e;
+}
+
+.demo-inner .clinic-inner-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 50px);
+  padding-block: var(--page-hero-space);
+  position: relative;
+  z-index: 1;
+}
+
+.demo-inner .clinic-inner-hero h1 {
+  color: var(--color-accent);
+  font-size: 52px;
+  line-height: 1.08;
+  max-width: 25ch;
+  letter-spacing: -.75px;
+  text-wrap: balance;
+}
+
+.demo-inner .clinic-inner-hero .home-lead {
+  max-width: 60ch;
+  margin: 10px 0 0;
+}
+
+.demo-inner .clinic-inner-hero .home-actions {
+  margin-top: 19px;
+}
+
+// ---------------------------------------------------------------------------
+// Breadcrumbs
+// ---------------------------------------------------------------------------
+
+.demo-inner .clinic-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.demo-inner .clinic-crumbs a {
+  color: var(--color-accent);
+}
+
+.demo-inner .clinic-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.demo-inner .clinic-inner-visit {
+  padding-block: 25px 42px;
+}
+
+// ---------------------------------------------------------------------------
+// Responsive
+// ---------------------------------------------------------------------------
+
+
+
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-inner .clinic-inner-hero-grid {
+    padding-block: 48px;
+  }
+
+  .demo-inner .clinic-inner-hero h1 {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -.5px;
+  }
+
+  .demo-inner .clinic-inner-visit {
+    padding-block: 13px 29px;
+  }
+}

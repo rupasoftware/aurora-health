@@ -6,6 +6,8 @@ services:
       context: .
       args:
         - VITE_R2_IMAGES_URL
+        - VITE_SITE_URL
+        - VITE_SITE_INDEXABLE
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
       interval: 5s
@@ -18,7 +20,8 @@ services:
       context: .
       target: contact-api
     environment:
-      MAILTRAP_MODE: ${MAILTRAP_MODE:-sandbox}
+      CONTACT_RATE_LIMIT_AT_PROXY: "1"
+      MAILTRAP_MODE: sandbox
       MAILTRAP_API_TOKEN: ${MAILTRAP_API_TOKEN:-}
       MAILTRAP_INBOX_ID: ${MAILTRAP_INBOX_ID:-}
       CONTACT_EMAIL_FROM: ${CONTACT_EMAIL_FROM:-}

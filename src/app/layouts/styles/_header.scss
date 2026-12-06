@@ -1,0 +1,526 @@
+// Top bar and main navigation, including the mobile menu.
+@use "@/shared/styles/abstracts/breakpoints" as breakpoint;
+
+// ---------------------------------------------------------------------------
+// Top contact bar
+// ---------------------------------------------------------------------------
+
+.demo-home .top-bar-area {
+  background: var(--color-accent-deep);
+  border: 0;
+  padding: 8px 0;
+  line-height: 1.4;
+}
+
+.demo-home .top-bar-area .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo-home .top-contact-info {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.demo-home .top-contact-info li {
+  color: white;
+  font-size: 13px;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-home .top-contact-info .fa {
+  margin-right: 6px;
+}
+
+.top-bar-area .top-bar-hours {
+  display: block;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: none;
+}
+
+// ---------------------------------------------------------------------------
+// Main navigation bar
+// ---------------------------------------------------------------------------
+
+.demo-home .mainmenu-area {
+  background: #fff;
+  border-bottom: 1px solid #e6eff2;
+  height: auto !important;
+  min-height: 65px;
+}
+
+.demo-home .mainmenu-area > .container > .row > div {
+  display: flex;
+  align-items: center;
+  min-height: 65px;
+  gap: 18px;
+}
+
+.demo-home .mainmenu-area .logo {
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: none;
+}
+
+.demo-home .main-menu {
+  margin-left: auto;
+  float: none !important;
+  padding: 0;
+}
+
+.demo-home .main-menu .navigation > li {
+  margin: 0;
+}
+
+.demo-home .main-menu .navigation > li > :is(a, .nav-trigger) {
+  padding: 15px 12px !important;
+  border: 0;
+  color: var(--color-heading);
+  text-transform: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.demo-home .main-menu .navigation > li > a::before {
+  display: none;
+}
+
+.demo-home .main-menu .navigation > li.current > :is(a, .nav-trigger) {
+  color: var(--color-accent);
+  box-shadow: inset 0 -2px var(--color-accent);
+}
+
+.demo-home .main-menu .navigation > li > ul {
+  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--surface-shadow);
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.demo-home .main-menu .navigation > li > ul > li > a {
+  color: var(--color-heading);
+  background: white;
+  font-family: var(--font-body);
+}
+
+.demo-home .main-menu .navigation > li > ul > li > a:hover {
+  color: var(--color-accent);
+  background: #eaf7fa;
+}
+
+.demo-home .mainmenu-right-box,
+.demo-home .mainmenu-right-box .rp1-01 {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none;
+}
+
+.demo-home .mainmenu-right-box .rp1-01 li {
+  margin: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Navigation responsive spacing
+// ---------------------------------------------------------------------------
+
+@media (max-width: 991px) {
+  .demo-home .top-contact-info li:first-child {
+    display: none;
+  }
+
+  .demo-home .top-bar-area .row > div {
+    width: auto;
+  }
+
+  .demo-home .main-menu .navigation > li > :is(a, .nav-trigger) {
+    padding-inline: 7px !important;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-home .top-bar-area .row {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .demo-home .top-bar-area .top-left {
+    width: auto;
+    margin: 0;
+  }
+
+  .demo-home .top-contact-info li:last-child {
+    display: none;
+  }
+
+  .demo-home .top-contact-info li,
+  .top-bar-area .top-bar-hours {
+    font-size: 11px !important;
+  }
+
+  .top-bar-area .top-bar-hours {
+    white-space: normal;
+  }
+
+  .demo-home .mainmenu-area,
+  .demo-home .mainmenu-area > .container > .row > div {
+    min-height: 66px;
+  }
+
+  .demo-home .mainmenu-area > .container > .row > div {
+    gap: 8px;
+  }
+
+  .demo-home .mainmenu-area .logo a {
+    font-size: 18px;
+  }
+
+  .demo-home .main-menu {
+    width: auto;
+    position: static;
+  }
+
+  .demo-home .main-menu .navbar-header {
+    width: auto;
+    position: static;
+  }
+
+  .demo-home .main-menu .navbar-header .navbar-toggle {
+    position: static;
+    float: none;
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  .demo-home .main-menu .navbar-header .icon-bar {
+    background: var(--color-accent);
+  }
+
+  .demo-home .main-menu .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    border: 1px solid var(--color-border);
+    background: white;
+    border-radius: 9px;
+    z-index: 10;
+    box-shadow: var(--surface-shadow);
+  }
+
+  .demo-home .main-menu .navigation > li > :is(a, .nav-trigger) {
+    padding: 7px 12px !important;
+    color: var(--color-heading) !important;
+    background: white !important;
+    line-height: 27px;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li:is(.current, :hover, :focus-within) > :is(a, .nav-trigger) {
+    color: var(--color-accent-deep) !important;
+    background: var(--color-accent-soft) !important;
+    box-shadow: none;
+  }
+
+  .demo-home .mainmenu-right-box .rp1-02 {
+    min-height: 38px;
+    padding: 7px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 410px) {
+  .demo-home .top-contact-info .fa {
+    margin-right: 3px;
+  }
+
+  .demo-home .top-bar-area .row > div {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 389px) {
+  .demo-home .mainmenu-area > .container > .row > div {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .demo-home .main-menu {
+    margin-left: 0;
+  }
+
+  .demo-home .mainmenu-right-box .rp1-02 {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .demo-home .mainmenu-right-box .rp1-02 .fa {
+    display: none;
+  }
+}
+
+.demo-home .mainmenu-area .mainmenu-right-box {
+  right: auto;
+}
+
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-home .top-bar-area .row > div {
+    padding-inline: 15px;
+  }
+}
+
+// Reset the Bootstrap clearfix helpers inside the header rows.
+.demo-home .top-bar-area > .container > .row::before,
+.demo-home .top-bar-area > .container > .row::after,
+.demo-home .mainmenu-area > .container > .row > div::before,
+.demo-home .mainmenu-area > .container > .row > div::after {
+  display: none;
+}
+
+.demo-home .top-bar-area > .container > .row > div {
+  width: auto;
+}
+
+.demo-home .top-bar-area > .container > .row > div:last-child {
+  flex: none;
+}
+
+.demo-home .top-bar-area .top-left {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 350px) {
+  .demo-home .mainmenu-area > .container > .row > div {
+    gap: 6px;
+  }
+
+  .demo-home .mainmenu-area .logo a {
+    font-size: 17px;
+  }
+}
+
+.demo-home .mainmenu-area .logo a {
+  transition: none;
+}
+
+.demo-home .main-menu .navigation > li > a {
+  transition: color .18s;
+}
+
+.demo-home .mainmenu-area.stricky-fixed {
+  animation: none;
+  box-shadow: var(--surface-shadow);
+}
+
+// ---------------------------------------------------------------------------
+// Dropdown submenus
+// ---------------------------------------------------------------------------
+
+.demo-home .main-menu .navbar-collapse .navigation > li.dropdown > ul {
+  display: none;
+  top: 100%;
+  height: auto;
+  max-height: min(65vh, 460px);
+  width: min(300px, 85vw);
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: white;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 12px 30px #143b5026;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation > li.dropdown > ul.medics-submenu-open {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation > li > ul > li {
+  border: 0;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation > li > ul > li > a {
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: background-color .15s;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation > li > ul > li > a::before {
+  display: none;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation .submenu-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 9px;
+  text-transform: none;
+}
+
+.demo-home .main-menu .submenu-link .fa {
+  flex: 0 0 16px;
+  color: var(--color-accent);
+  font-size: 15px;
+  text-align: center;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation .submenu-overview {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border) !important;
+}
+
+.demo-home .main-menu .navbar-collapse .navigation .submenu-overview > a {
+  justify-content: space-between;
+  color: var(--color-accent);
+}
+
+.demo-home .main-menu .navbar-collapse .navigation > li > ul > li > a:is(:hover, :focus-visible) {
+  color: var(--color-accent-deep) !important;
+  background: var(--color-accent-soft);
+  outline-offset: -2px;
+}
+
+.demo-home .main-menu .nav-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+}
+
+.demo-home .main-menu .nav-trigger:is(:hover, [aria-expanded="true"]) {
+  color: var(--color-accent);
+}
+
+.demo-home .main-menu .nav-trigger::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.demo-home .main-menu .nav-trigger[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+@media (max-width: breakpoint.$mobile-max) {
+  .demo-home .main-menu .navbar-collapse > .navigation {
+    background: white;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li {
+    border-top-color: var(--color-border) !important;
+  }
+
+  .demo-home .main-menu .nav-trigger {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li.dropdown > ul {
+    width: auto;
+    margin: 0 8px 8px;
+    border-top: 1px solid var(--color-border) !important;
+    background: white;
+    box-shadow: none;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li > ul > li {
+    border-top: 0 !important;
+  }
+}
+
+.demo-home .main-menu .navbar-collapse .navigation > li.dropdown > ul > li > a[aria-current="page"] {
+  color: var(--color-accent-deep) !important;
+  background: var(--color-accent-soft);
+}
+
+// ---------------------------------------------------------------------------
+// Desktop dropdown layout
+// ---------------------------------------------------------------------------
+
+@media (min-width: breakpoint.$tablet-min) {
+  .demo-home .main-menu .navbar-collapse .navigation > li.dropdown:not(.nav-help) > ul {
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(440px, 52vw, 624px);
+    padding: 12px;
+  }
+
+  .demo-home .main-menu .navbar-collapse:not(.medics-disclosures) .navigation > li.dropdown:is(:hover, :focus-within) > ul {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .demo-home .main-menu .navbar-collapse:not(.medics-disclosures) .navigation > li.dropdown:not(.nav-help):is(:hover, :focus-within) > ul,
+  .demo-home .main-menu .navbar-collapse .navigation > li.dropdown:not(.nav-help) > ul.medics-submenu-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 4px 8px;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li.nav-help > ul {
+    left: auto;
+    right: 0;
+    width: 245px;
+  }
+}
+
+@media (min-width: breakpoint.$tablet-min) and (max-width: 1200px) {
+  .demo-home .mainmenu-area > .container > .row > div {
+    gap: 8px;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li > :is(a, .nav-trigger) {
+    padding-inline: 6px !important;
+    font-size: 14px;
+  }
+
+  .demo-home .mainmenu-area .mainmenu-right-box .rp1-02 {
+    padding-inline: 10px;
+  }
+}
+
+@media (min-width: breakpoint.$tablet-min) and (max-width: breakpoint.$wide-grid-min) {
+  .demo-home .mainmenu-area .logo a {
+    font-size: 18px;
+  }
+
+  .demo-home .main-menu .navbar-collapse .navigation > li > :is(a, .nav-trigger) {
+    padding-inline: 4px !important;
+  }
+
+  .demo-home .mainmenu-area .mainmenu-right-box .rp1-02 {
+    font-size: 13px;
+  }
+}

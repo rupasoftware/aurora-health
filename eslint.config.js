@@ -3,7 +3,7 @@ import vue from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default [
-  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**'] },
+  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**', '.vite-ssg-temp/**', '.lighthouseci/**', '.unlighthouse/**'] },
   js.configs.recommended,
   ...vue.configs['flat/essential'],
   {
@@ -11,7 +11,7 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.config.js', 'test/**/*.js', 'server/**/*.js'],
+    files: ['*.config.js', 'test/**/*.js', 'server/**/*.js', 'scripts/**/*.js', 'functions/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 ]

@@ -1,5 +1,5 @@
 import { createServer } from 'node:http'
-import { contactPath, createContactHandler } from './contact.js'
+import { contactPath, createContactHandler } from './routes/contact.routes.js'
 
 const contact = createContactHandler(process.env)
 

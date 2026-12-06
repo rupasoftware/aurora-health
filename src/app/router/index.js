@@ -1,6 +1,14 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import { site } from '@/app/config/site.js'
 import { routes } from './routes.js'
+
+const notFound = {
+  component: () => import('@/shared/pages/NotFoundPage.vue'),
+  meta: {
+    title: 'Página não encontrada',
+    description: 'A página solicitada não está disponível. Volte ao início para explorar a demonstração da Aurora Health.',
+    bodyClass: 'demo-home demo-inner',
+    notFound: true,
+  },
+}
 
 // Resolve a hash to the element that should receive focus/scroll.
 // The contact form uses a translated anchor (#contact-message -> #mensagem).
@@ -9,15 +17,11 @@ function resolveHashTarget(hash) {
   return section ? document.getElementById(section) : null
 }
 
-export const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+export const routerOptions = {
   routes: [
     ...routes,
-    {
-      path: '/:pathMatch(.*)*',
-      component: () => import('@/shared/ui/NotFound.vue'),
-      meta: { title: 'Página não encontrada', bodyClass: 'demo-home demo-inner' },
-    },
+    { path: '/404', ...notFound },
+    { path: '/:pathMatch(.*)*', ...notFound },
   ],
   scrollBehavior(to, from, savedPosition) {
     // Restore the previous position on back/forward navigation.
@@ -33,10 +37,4 @@ export const router = createRouter({
     // Start new pages at the top.
     if (to.path !== from.path) return { top: 0 }
   },
-})
-
-// Keep the document title and page-level class in sync with route metadata.
-router.afterEach((to) => {
-  document.title = to.meta.title === site.name ? site.name : to.meta.title + ' | ' + site.name
-  document.body.className = to.meta.bodyClass
-})
+}

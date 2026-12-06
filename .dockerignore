@@ -8,6 +8,8 @@ playwright-report
 test-results
 .env
 .env.*
-!.env.production
 .taste-skill
 .lighthouseci
+.ssg
+.unlighthouse
+.vite-ssg-temp

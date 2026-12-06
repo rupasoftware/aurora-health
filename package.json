@@ -1,28 +1,34 @@
 {
-  "version": "0.1.0",
+  "version": "1.0.0",
   "license": "MIT",
   "name": "aurora-health",
   "type": "module",
   "private": true,
   "engines": {
-    "node": "^22.18.0 || >=24.12.0"
+    "node": "^24.12.0"
   },
   "author": "RUPA Software",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite-ssg build",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
-    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:unit": "node --test \"test/unit/**/*.test.js\"",
+    "test:integration": "node --test \"test/integration/*.test.js\"",
     "test:e2e": "playwright test",
-    "test:security": "node --test \"test/security/*.test.js\"",
-    "test:email": "node --test test/email/compatibility.test.js",
-    "test:performance:budgets": "npm run build && node --test test/performance/budgets.test.js",
-    "test:performance:container": "node --test test/performance/nginx.test.js",
-    "test:performance": "npm run build && npx --yes --package=@lhci/cli@0.15.1 lhci autorun --config=test/performance/lighthouserc.json"
+    "test:security": "node --test \"test/quality/security/*.test.js\"",
+    "test:email": "node --test test/quality/email/compatibility.test.js",
+    "test:performance:budgets": "npm run build && node --test test/quality/performance/budgets.test.js",
+    "test:performance:container": "node --test test/quality/performance/nginx.test.js",
+    "test:performance": "node scripts/quality/audit-pages.js",
+    "test:static": "node --test test/quality/seo/static-html.test.js",
+    "test:unlighthouse": "node scripts/quality/audit-unlighthouse.js",
+    "assets:unused": "node scripts/maintenance/check-unused-assets.js"
   },
   "dependencies": {
+    "@unhead/vue": "^2.1.19",
     "mailtrap": "^6.2.1",
+    "vite-ssg": "^28.3.0",
     "vue": "^3.5.46",
     "vue-router": "^4.6.5"
   },
@@ -32,12 +38,19 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@vitejs/plugin-vue": "^6.0.11",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.14.0",
+    "lighthouse": "^13.7.0",
+    "purgecss": "^9.1.0",
     "sass": "1.108.2",
+    "unlighthouse": "^0.20.0",
     "vite": "^8.4.0",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vue-eslint-parser": "^10.4.2"
+  },
+  "overrides": {
+    "esbuild": "0.28.2"
   }
 }

@@ -1,0 +1,103 @@
+// Legacy third-party styles and small compatibility overrides.
+@use "../abstracts/breakpoints" as breakpoint;
+
+// ---------------------------------------------------------------------------
+// Icon fonts
+// ---------------------------------------------------------------------------
+
+@font-face {
+  font-family: FontAwesome;
+  src: url("/fonts/font-awesome.woff2") format("woff2");
+  font-style: normal;
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: "Glyphicons Halflings";
+  src: url("/fonts/glyphicons.woff2") format("woff2");
+}
+
+// ---------------------------------------------------------------------------
+// Utility overrides
+// ---------------------------------------------------------------------------
+
+.scroll-to-top.medics-visible {
+  display: block;
+}
+
+.medics-menu-spacer {
+  height: 86px;
+}
+
+// ---------------------------------------------------------------------------
+// Lightbox dialog
+// ---------------------------------------------------------------------------
+
+.medics-lightbox {
+  border: 0;
+  padding: 14px;
+  width: min(920px, calc(100vw - 28px));
+  overflow: auto;
+}
+
+.medics-lightbox img {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+}
+
+.medics-lightbox::backdrop {
+  background: #000a;
+}
+
+.medics-lightbox button {
+  padding: 5px 13px;
+  margin: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #0c4163;
+}
+
+.medics-dialog-close {
+  float: right;
+}
+
+.medics-demo-result {
+  display: block;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #b5d4db;
+  background: #edf7f8;
+  color: #15495a;
+}
+
+.medics-demo-result:empty {
+  display: none;
+}
+
+// ---------------------------------------------------------------------------
+// Mobile navigation compatibility
+// ---------------------------------------------------------------------------
+
+@media (max-width: breakpoint.$mobile-max) {
+  .main-menu .navbar-collapse.in {
+    display: block !important;
+    max-height: 70vh;
+    overflow: auto !important;
+  }
+
+  .main-menu .navigation li.dropdown > ul.medics-submenu-open {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .main-menu .navigation li.dropdown:not(:hover):not(:focus-within) > ul:not(.medics-submenu-open) {
+    display: none;
+  }
+
+  .medics-menu-spacer {
+    height: 0;
+  }
+}

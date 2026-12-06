@@ -53,8 +53,11 @@ test('abre todas as rotas migradas com conteúdo e recursos', async ({ page }) =
   test.setTimeout(90000)
   const failures = []
   page.on('pageerror', (error) => failures.push(error.message))
+  page.on('console', (message) => {
+    if (['error', 'warning'].includes(message.type()) && /hydration/i.test(message.text())) failures.push(message.text())
+  })
   page.on('response', (response) => {
-    if (response.status() >= 400 && new URL(response.url()).pathname.startsWith('/medics/')) {
+    if (response.status() >= 400 && /^\/(legacy|vendors|fonts)\//.test(new URL(response.url()).pathname)) {
       failures.push(response.url())
     }
   })
@@ -64,15 +67,32 @@ test('abre todas as rotas migradas com conteúdo e recursos', async ({ page }) =
       await page.goto(path, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('main h1'), path).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+      await expect(page.locator('head > meta[name="description"]')).toHaveCount(1)
       await expect(page).toHaveTitle(
         route.meta.title === 'Aurora Health' ? 'Aurora Health' : route.meta.title + ' | Aurora Health',
       )
     }
   }
 
-  await page.goto('/unknown-page')
+  const notFound = await page.goto('/unknown-page')
+  expect(notFound.status()).toBe(404)
   await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
   expect(failures).toEqual([])
+})
+
+test('entrega o conteúdo principal de todas as rotas sem JavaScript', async ({ browser }) => {
+  test.setTimeout(90000)
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    for (const { path } of routes) {
+      const response = await page.goto(path, { waitUntil: 'domcontentloaded' })
+      expect(response.status(), path).toBe(200)
+      await expect(page.locator('main h1'), path).toBeVisible()
+    }
+  } finally {
+    await context.close()
+  }
 })
 
 // The services submenu should pre-fill the matching specialty in the contact form.
@@ -241,30 +261,4 @@ test('abre os mesmos destinos pelos cards da home e pelos diretórios', async ({
     has: page.getByRole('heading', { name: serviceTitle, exact: true }),
   })
   await expect(fullService).toHaveAttribute('href', servicePath)
-})
-test('envia o formulário de contato e mantém a pergunta quando há falha', async ({ page }) => {
-  let status = 502
-  await page.route('**/api/contact', async (route) => {
-    expect(route.request().method()).toBe('POST')
-    expect(route.request().postDataJSON()).toMatchObject({
-      name: 'Ana', email: 'ana@example.com', message: 'Qual é o horário?', replyByPhone: false,
-    })
-    await route.fulfill({ status })
-  })
-
-  await page.goto('/contato')
-  const message = page.getByLabel('Sua pergunta')
-  const submit = page.getByRole('button', { name: 'Enviar mensagem' })
-  const feedback = page.locator('.clinic-contact-panel [role="status"]')
-  await page.getByLabel('Seu nome').fill('Ana')
-  await page.getByLabel('Seu e-mail').fill('ana@example.com')
-  await message.fill('Qual é o horário?')
-  await submit.click()
-  await expect(feedback).toContainText('Não foi possível enviar')
-  await expect(message).toHaveValue('Qual é o horário?')
-
-  status = 204
-  await submit.click()
-  await expect(feedback).toContainText('Mensagem enviada')
-  await expect(message).toHaveValue('')
 })

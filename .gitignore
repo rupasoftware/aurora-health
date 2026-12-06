@@ -6,6 +6,8 @@ test-results/
 .env
 .env.*
 !.env.example
-!.env.production
 .taste-skill/
 .lighthouseci/
+.ssg/
+.unlighthouse/
+.vite-ssg-temp/
