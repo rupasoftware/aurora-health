@@ -18,11 +18,9 @@ export const contactInfo = {
   description: 'São detalhes de uma clínica fictícia.',
 }
 
-// Message panel intro; the email address itself comes from the site config.
 export const contactMessage = {
   title: 'Envie uma pergunta',
-  noteBefore: 'Este formulário prepara um rascunho no seu aplicativo de e-mail. O endereço de exemplo é',
-  noteAfter: '.',
+  note: 'Use este formulário para dúvidas gerais. Evite incluir dados médicos pessoais ou documentos.',
 }
 
 // Labels, options, and feedback shown by the contact form.
@@ -53,7 +51,9 @@ export const contactForm = {
   doctorPlaceholder: 'Selecione um profissional',
   messageLabel: 'Sua pergunta',
   messagePlaceholder: 'Exemplo: Que serviços estão disponíveis para fisioterapia?',
-  submit: 'Abrir rascunho de e-mail',
-  draftStatus: 'Revise e envie o rascunho no seu aplicativo de e-mail.',
-  draftLink: 'Abrir o rascunho de e-mail novamente',
+  submit: 'Enviar mensagem',
+  sending: 'Enviando mensagem…',
+  sent: 'Mensagem enviada. A equipe responderá pelo canal escolhido.',
+  sendError: 'Não foi possível enviar a mensagem. Tente novamente.',
+  rateLimited: 'Aguarde um momento antes de enviar outra mensagem.',
 }

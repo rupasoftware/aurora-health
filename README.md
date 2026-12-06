@@ -28,7 +28,7 @@
 
 ## Visão geral
 
-A Aurora Health apresenta especialidades médicas, perfis da equipe, blog informativo, perguntas frequentes e formulário de contato. O conteúdo é estático e o formulário monta um rascunho `mailto:` para revisão no aplicativo de e-mail.
+A Aurora Health apresenta especialidades médicas, perfis da equipe, blog informativo, perguntas frequentes e formulário de contato. O conteúdo é estático e o formulário envia mensagens à caixa de e-mail configurada por meio de uma API no servidor.
 
 ## Conteúdo
 
@@ -73,7 +73,7 @@ As rotas principais estão listadas abaixo.
 | `/perguntas-frequentes` | Dúvidas frequentes |
 | `/politica-de-cancelamento`, `/aviso-legal`, `/precos-e-pagamentos`, `/politica-de-privacidade`, `/politica-de-reembolso`, `/termos-e-condicoes` | Políticas e documentos legais |
 
-O formulário em `/contato` aceita contexto pela URL, valida os dados e prepara o rascunho de e-mail. Ele usa os catálogos de serviços e médicos para preencher as opções.
+O formulário em `/contato` aceita contexto pela URL e usa os catálogos de serviços e médicos para preencher as opções.
 
 ---
 
@@ -83,7 +83,23 @@ Os dados da clínica ficam em `src/app/config/site.js`. A navegação principal 
 
 Os textos da interface são separados por domínio em `content.js`, e os textos compartilhados ficam em `src/shared/ui/content.js`. O ponto de entrada dos estilos é `src/shared/styles/main.scss`, que carrega os parciais com `@use`. Os tokens de cor, espaçamento e superfícies ficam em `src/shared/styles/base/_tokens.scss`.
 
-**Segurança.** O formulário não envia dados para um servidor: ele apenas monta um rascunho no aplicativo de e-mail do visitante. Nenhuma credencial é necessária para executar o site.
+### Envio de e-mail
+
+O adaptador do formulário fica em `src/domains/contact/adapters/emailDelivery.js` e usa o serviço em `src/shared/email/services/emailService.js`. Edite o HTML em `src/shared/email/templates/contact.html`. O template `confirmation.html` fica disponível para um fluxo de confirmação.
+
+Crie um arquivo `.env` a partir de `.env.example` ou injete estas variáveis no ambiente antes de iniciar o Vite ou o Docker Compose.
+
+| Variável | Valor |
+|---|---|
+| `MAILTRAP_MODE` | `sandbox` por padrão. Use `production` para entrega real |
+| `MAILTRAP_API_TOKEN` | Token do Mailtrap com acesso à caixa de teste ou ao domínio de envio |
+| `MAILTRAP_INBOX_ID` | ID numérico do Sandbox, obrigatório em modo `sandbox` |
+| `CONTACT_EMAIL_FROM` | Remetente de teste no Sandbox ou endereço de domínio verificado em produção |
+| `CONTACT_EMAIL_TO` | Destinatário de teste no Sandbox ou caixa real em produção |
+
+No painel do Mailtrap, abra **Email Testing → Sandboxes**, selecione uma caixa de teste e copie o ID numérico do Sandbox. Gere um token com acesso à caixa em **Settings → API Tokens**. No modo Sandbox, a mensagem aparece no painel do Mailtrap. Para entrega real, configure um domínio de envio em **Email Sending** antes de usar o modo `production`. [Documentação do Email Sandbox](https://docs.mailtrap.io/email-sandbox/setup/sandbox-api-integration)
+
+O token fica no servidor. Use os nomes acima sem o prefixo `VITE_`. Quando o visitante escolhe retorno por e-mail, o endereço informado é usado no campo `Reply-To`. A confirmação exibida no site indica que o Mailtrap aceitou o envio.
 
 ---
 
@@ -95,6 +111,7 @@ Os textos da interface são separados por domínio em `content.js`, e os textos 
 | `src/domains` | Componentes Vue, conteúdo em `content.js` e estilos Sass agrupados por domínio |
 | `src/shared` | Componentes, tokens e estilos reutilizados entre domínios |
 | `public` | Imagens, fontes, folhas de estilo e favicon servidos estaticamente |
+| `server` | API de contato e integração com o provedor de e-mail |
 | `test` | Testes unitários, de navegação, de segurança e de performance |
 
 Os arquivos Sass usam o prefixo `_`, inclusive os estilos com escopo vinculados aos componentes Vue. Importações dentro de `src` usam o alias `@`, configurado em `vite.config.js`.
@@ -108,6 +125,7 @@ Os arquivos Sass usam o prefixo `_`, inclusive os estilos com escopo vinculados 
 | Executar o linter | `npm run lint` |
 | Rodar testes unitários | `npm run test:unit` |
 | Rodar testes de navegação | `npm run test:e2e` |
+| Verificar compatibilidade dos e-mails no Emailens, com nota mínima de 95 por cliente | `npm run test:email` |
 | Rodar testes de segurança | `npm run test:security` |
 | Verificar orçamentos de performance | `npm run test:performance:budgets` |
 | Verificar gzip e cache no Nginx | `npm run test:performance:container` |
@@ -138,7 +156,9 @@ docker compose down
 
 ## Publicação
 
-Use `npm run preview` para verificar o build localmente. Publique `dist/` na raiz do host e configure o fallback para `index.html` nas rotas da aplicação. Sirva `/assets/` como arquivos estáticos.
+Use `npm run preview` para verificar o build localmente. Em produção, `docker compose up -d --build --wait` sobe o site e a API de contato. Injete as variáveis de e-mail no Compose e configure HTTPS no proxy público.
+
+Se hospedar `dist/` separadamente, configure o fallback para `index.html` nas rotas da aplicação e encaminhe `/api/contact` no mesmo domínio para o processo `node server/index.js` na porta 3000. O processo usa as variáveis do ambiente. Para carregar um arquivo local diretamente no Node, use `node --env-file=.env server/index.js`.
 
 ### Imagens no Cloudflare R2
 

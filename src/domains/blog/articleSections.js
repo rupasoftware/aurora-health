@@ -77,7 +77,7 @@ export const articleSections = {
       title: 'Faça perguntas gerais por e-mail',
       paragraphs: [
         [
-          ' Para começar, tente uma pergunta como “Qual o horário de atendimento da Aurora Health?” Use as informações de contato da clínica e evite incluir dados médicos pessoais ou documentos de identificação. O formulário prepara um rascunho em seu aplicativo de e-mail. ',
+          ' Para começar, tente uma pergunta como “Qual o horário de atendimento da Aurora Health?” Use as informações de contato da clínica e evite incluir dados médicos pessoais ou documentos de identificação. ',
         ],
       ],
     },
@@ -117,7 +117,7 @@ export const articleSections = {
             to: '/perguntas-frequentes',
             text: 'FAQ',
           },
-          ', que abrange detalhes de visita, pagamentos e como o rascunho de email funciona. Cada questão se expande independentemente para que você possa verificar a lista primeiro. ',
+          ', que abrange detalhes de visita, pagamentos e como entrar em contato. Cada questão se expande independentemente para que você possa verificar a lista primeiro. ',
         ],
       ],
     },
@@ -165,7 +165,7 @@ export const articleSections = {
       title: 'Inclua o contexto da sua pergunta',
       paragraphs: [
         [
-          ' Use o link de perguntas em um serviço ou perfil para abrir o formulário de contato com o contexto relevante selecionado. Você pode revisar ou alterar essas opções antes de abrir o rascunho de e-mail. ',
+          ' Use o link de perguntas em um serviço ou perfil para abrir o formulário de contato com o contexto relevante selecionado. Você pode revisar ou alterar essas opções antes de enviar. ',
         ],
       ],
     },
@@ -230,14 +230,14 @@ export const articleSections = {
     },
     {
       id: 'section-3',
-      title: 'Reveja o rascunho de e-mail',
+      title: 'Revise e envie sua pergunta',
       paragraphs: [
         [
-          ' Seleccionar ',
+          ' Revise os dados, clique em ',
           {
-            emphasis: 'Abrir rascunho de e-mail',
+            emphasis: 'Enviar mensagem',
           },
-          ' e reveja o assunto e o corpo no seu aplicativo de e-mail. O destino é um endereço de exemplo. Você pode fechar o rascunho após o teste. Leia o ',
+          ' e aguarde a confirmação. Consulte a ',
           {
             to: '/politica-de-privacidade',
             text: 'Política de privacidade',
@@ -267,7 +267,7 @@ export const articleSections = {
       title: 'Tente um fluxo completo de perguntas',
       paragraphs: [
         [
-          ' Abra um serviço, escolha o seu link de perguntas, verifique o contexto pré- selecionado e insira uma pergunta de exemplo. Abra o rascunho para ver o que o e-mail irá conter. Não há nenhuma nomeação para confirmar ou pagamento a fazer. ',
+          ' Abra um serviço, escolha o link de perguntas e confira a opção pré-selecionada. Escreva sua pergunta e revise os dados antes de enviar. ',
         ],
       ],
     },
@@ -281,7 +281,7 @@ export const articleSections = {
             to: '/perguntas-frequentes',
             text: 'FAQ',
           },
-          ', Termos e condições ou Política de privacidade. Estas páginas explicam os limites da demonstração e a forma como o rascunho de email é preparado. ',
+          ', os Termos e condições ou a Política de privacidade para entender o uso do formulário. ',
         ],
       ],
     },

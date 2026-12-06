@@ -52,16 +52,16 @@ export const policies = {
         "indexLabel": "O que acontece com a mensagem",
         "icon": "fa-lock",
         "parts": [
-          "As informações preenchidas são utilizadas exclusivamente para responder à sua solicitação de atendimento ou esclarecer dúvidas sobre a clínica. Não comercializamos nem compartilhamos seus dados de contato com terceiros."
+          "As informações preenchidas são usadas para responder à sua solicitação ou esclarecer dúvidas sobre a clínica. O serviço de envio processa os dados necessários para entregar a mensagem à caixa de e-mail da clínica."
         ]
       },
       {
         "id": "email",
-        "title": "Responsabilidade do seu e-mail",
-        "indexLabel": "Responsabilidade do e-mail",
+        "title": "Como a mensagem é enviada",
+        "indexLabel": "Envio da mensagem",
         "icon": "fa-envelope-o",
         "parts": [
-          "Quando o envio é feito pelo seu aplicativo de e-mail, você pode revisar, editar ou descartar a mensagem antes da transmissão. O tráfego final ocorre por meio do seu próprio provedor, sujeito às políticas de segurança dele."
+          "Ao selecionar “Enviar mensagem”, o site encaminha a mensagem pelo serviço de e-mail Mailtrap. A equipe usa o e-mail ou o telefone informado para responder."
         ]
       },
       {

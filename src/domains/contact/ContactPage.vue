@@ -2,7 +2,7 @@
 import ContactBanner from '@/shared/ui/ContactBanner.vue'
 import { site } from '@/app/config/site.js'
 import InnerPageHeader from '@/shared/ui/PageHeader.vue'
-import ContactForm from './Form.vue'
+import ContactForm from './components/Form.vue'
 import { contactHeader, contactInfo, contactItems, contactMessage } from './content.js'
 
 defineOptions({ name: 'ContactPage' })
@@ -28,15 +28,9 @@ defineOptions({ name: 'ContactPage' })
             </li>
           </ul>
         </section>
-        <!-- Message panel: the form only prepares an email draft -->
         <section class="clinic-contact-panel" id="mensagem" aria-labelledby="contact-message-title">
           <h2 id="contact-message-title">{{ contactMessage.title }}</h2>
-          <p id="contact-demo-note">
-            {{ contactMessage.noteBefore }}
-            <a class="home-text-link" id="clinic-contact-email" :href="'mailto:' + site.email">{{
-              site.email
-            }}</a>{{ contactMessage.noteAfter }}
-          </p>
+          <p id="contact-form-note">{{ contactMessage.note }}</p>
           <ContactForm />
         </section>
       </div>

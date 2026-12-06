@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { contactPath, createContactHandler } from './server/contact.js'
 
 import { site } from './src/app/config/site.js'
 import { defaultImageBase } from './src/shared/ui/imageUrl.js'
@@ -20,9 +21,17 @@ export default defineConfig(({ command, mode }) => {
     }
   }
   const pageMetadata = { ...metadata, SITE_IMAGES_URL: imageBase }
+  function mountContactApi(server) {
+    const contact = createContactHandler(loadEnv(mode, process.cwd(), ['MAILTRAP_', 'CONTACT_EMAIL_']))
+    server.middlewares.use((request, response, next) => {
+      if (request.url?.split('?')[0] === contactPath) return contact(request, response)
+      next()
+    })
+  }
 
   return {
     plugins: [
+      { name: 'contact-api', configureServer: mountContactApi, configurePreviewServer: mountContactApi },
       {
         name: 'site-metadata',
         transformIndexHtml: {

@@ -42,7 +42,7 @@ export const routes = [
   {
     path: '/contato',
     alias: ['/contactus', '/contact'],
-    component: () => import('../../domains/contact/Contact.vue'),
+    component: () => import('../../domains/contact/ContactPage.vue'),
     meta: { title: 'Contato', bodyClass: 'demo-home demo-inner demo-contactus' },
   },
   policyRoute('/aviso-legal', '/disclaimer-policy', policies.disclaimer),

@@ -40,7 +40,7 @@ export const articles = [
     category: 'Guia do paciente',
     cover: imageUrl('blog/blog-contact.webp'),
     title: 'Como preencher o formulário de contato',
-    summary: 'Escolha o assunto, adicione contexto sobre sua necessidade e veja como o rascunho de e-mail é preparado.',
+    summary: 'Escolha o assunto, adicione contexto e envie sua pergunta à equipe da clínica.',
   },
   {
     id: '10',

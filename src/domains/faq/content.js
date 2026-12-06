@@ -24,7 +24,7 @@ export const visitQuestions = [
         "to": "/contato#mensagem",
         "text": "formulário de contato"
       },
-      " recebe dúvidas gerais e prepara um rascunho de e-mail. Para marcar consulta, entre em contato diretamente pelo telefone ou e-mail da clínica."
+      " envia dúvidas gerais à equipe por e-mail. Para marcar consulta, entre em contato diretamente pelo telefone ou e-mail da clínica."
     ]
   },
   {
@@ -46,7 +46,7 @@ export const visitQuestions = [
         "to": "/contato#mensagem",
         "text": "formulário de contato"
       },
-      ", escolha o assunto e escreva sua pergunta. Pode indicar a especialidade ou o médico desejado. Ao clicar em “Abrir rascunho de e-mail”, seu aplicativo de e-mail abre a mensagem pronta para revisão."
+      ", escolha o assunto e escreva sua pergunta. Pode indicar a especialidade ou o médico desejado. Clique em “Enviar mensagem” e aguarde a confirmação."
     ]
   }
 ]

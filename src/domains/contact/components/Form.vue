@@ -1,13 +1,10 @@
 <script setup>
 import { computed, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { site } from '@/app/config/site.js'
 import { doctors } from '@/domains/doctors/content.js'
 import { services } from '@/domains/services/content.js'
-import { contactForm } from './content.js'
-import { validateContact } from './domain/contactMessage.js'
-import { prepareContactDraft } from './application/prepareContactDraft.js'
-import { openEmailDraft } from './adapters/openEmailDraft.js'
+import { contactForm } from '../content.js'
+import { validateContact } from '../domain/contactMessage.js'
 
 defineOptions({ name: 'ContactForm' })
 
@@ -23,7 +20,8 @@ const topic = shallowRef(contactForm.topics.general)
 const doctor = shallowRef('')
 const specialty = shallowRef('')
 const message = shallowRef('')
-const draft = shallowRef('')
+const sending = shallowRef(false)
+const status = shallowRef('')
 
 const replyByPhone = computed(() => replyMethod.value === 'phone')
 
@@ -44,14 +42,14 @@ watch(
   { immediate: true },
 )
 
-// Translate selected ids into the labels used in the generated email draft.
+// Translate selected ids into the labels used in the email.
 function buildFields() {
   return {
     name: name.value,
-    email: email.value,
-    phone: phone.value,
+    email: replyByPhone.value ? '' : email.value,
+    phone: replyByPhone.value ? phone.value : '',
     replyByPhone: replyByPhone.value,
-    replyTime: replyTime.value,
+    replyTime: replyByPhone.value ? replyTime.value : '',
     topic: topic.value,
     specialty: services.find((item) => item.id === specialty.value)?.label,
     doctor: doctors.find((item) => item.id === doctor.value)?.label,
@@ -59,7 +57,8 @@ function buildFields() {
   }
 }
 
-function submit(event) {
+async function submit(event) {
+  if (sending.value) return
   const form = event.currentTarget
   const fields = buildFields()
   const errors = validateContact(fields)
@@ -70,9 +69,26 @@ function submit(event) {
   }
   if (!form.reportValidity()) return
 
-  // The form never sends data itself; it prepares a reviewable mailto: draft.
-  draft.value = prepareContactDraft(fields, site.email)
-  openEmailDraft(draft.value)
+  sending.value = true
+  status.value = ''
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fields),
+      signal: AbortSignal.timeout(20000),
+    })
+    if (response.status !== 204) {
+      status.value = response.status === 429 ? contactForm.rateLimited : contactForm.sendError
+      return
+    }
+    message.value = ''
+    status.value = contactForm.sent
+  } catch {
+    status.value = contactForm.sendError
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -81,10 +97,10 @@ function submit(event) {
     @submit.prevent="submit"
     class="local-contact clinic-contact-form"
     autocomplete="off"
-    aria-describedby="contact-demo-note"
+    aria-describedby="contact-form-note"
   >
     <!-- Reply method and contact details -->
-    <fieldset>
+    <fieldset :disabled="sending">
       <legend>{{ contactForm.replyLegend }}</legend>
       <div>
         <label for="clinic-message-name">{{ contactForm.nameLabel }}</label
@@ -153,7 +169,7 @@ function submit(event) {
       </div>
     </fieldset>
     <!-- Message subject and optional service/doctor context -->
-    <fieldset>
+    <fieldset :disabled="sending">
       <legend>{{ contactForm.subjectLegend }}</legend>
       <div>
         <label for="clinic-message-subject">{{ contactForm.subjectLabel }}</label
@@ -195,16 +211,9 @@ function submit(event) {
         ></textarea>
       </div>
     </fieldset>
-    <!-- Review action -->
-    <button class="home-button" type="submit">
-      <i class="fa fa-envelope-o" aria-hidden="true"></i> {{ contactForm.submit }} →
+    <button class="home-button" type="submit" :disabled="sending">
+      <i class="fa fa-envelope-o" aria-hidden="true"></i> {{ sending ? contactForm.sending : contactForm.submit }} →
     </button>
   </form>
-  <!-- Status message shown after a draft has been generated -->
-  <p class="medics-demo-result" role="status">
-    <template v-if="draft">
-      {{ contactForm.draftStatus }}
-      <a class="home-text-link" :href="draft">{{ contactForm.draftLink }}</a>
-    </template>
-  </p>
+  <p class="medics-demo-result" role="status">{{ status }}</p>
 </template>
