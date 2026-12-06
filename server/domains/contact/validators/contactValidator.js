@@ -5,7 +5,7 @@ const emailPattern = /^[a-z\d.!#$%&'*+/=?^_`{|}~-]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i
 const fieldLimits = { name: 100, email: 254, phone: 26, replyTime: 20, topic: 50, specialty: 100, doctor: 100, message: 1500 }
 
 export function parseContact(input) {
-  if (!input || typeof input.replyByPhone !== 'boolean') return
+  if (!input || typeof input.replyByPhone !== 'boolean' || (input.website != null && input.website !== '')) return
   const fields = { replyByPhone: input.replyByPhone }
   for (const [field, limit] of Object.entries(fieldLimits)) {
     const value = input[field] ?? ''

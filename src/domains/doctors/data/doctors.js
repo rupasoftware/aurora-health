@@ -10,6 +10,7 @@ export const doctorsHeader = {
 export const doctors = [
   {
     id: '11',
+    slug: 'carlos-eduardo-silva',
     portrait: imageUrl('doctors/portrait-11.webp'),
     label: 'Dr. Carlos Eduardo Silva',
     specialty: 'Ortopedia',
@@ -20,6 +21,7 @@ export const doctors = [
   },
   {
     id: '12',
+    slug: 'fernanda-oliveira-costa',
     portrait: imageUrl('doctors/portrait-12.webp'),
     label: 'Dra. Fernanda Oliveira Costa',
     specialty: 'Pediatria',
@@ -35,6 +37,7 @@ export const doctors = [
   },
   {
     id: '13',
+    slug: 'roberto-almeida-santos',
     portrait: imageUrl('doctors/portrait-13.webp'),
     label: 'Dr. Roberto Almeida Santos',
     specialty: 'Medicina da Família',
@@ -50,6 +53,7 @@ export const doctors = [
   },
   {
     id: '14',
+    slug: 'juliana-mendes-pereira',
     portrait: imageUrl('doctors/portrait-14.webp'),
     label: 'Dra. Juliana Mendes Pereira',
     specialty: 'Dermatologia',
@@ -65,6 +69,7 @@ export const doctors = [
   },
   {
     id: '18',
+    slug: 'mariana-rocha-lima',
     portrait: imageUrl('doctors/directory-18.webp'),
     label: 'Dra. Mariana Rocha Lima',
     specialty: 'Ginecologia e Obstetrícia',
@@ -80,6 +85,7 @@ export const doctors = [
   },
   {
     id: '19',
+    slug: 'ricardo-nunes-ferreira',
     portrait: imageUrl('doctors/directory-19.webp'),
     label: 'Dr. Ricardo Nunes Ferreira',
     specialty: 'Psiquiatria',
@@ -95,6 +101,7 @@ export const doctors = [
   },
   {
     id: '20',
+    slug: 'andre-barbosa-souza',
     portrait: imageUrl('doctors/directory-20.webp'),
     label: 'Dr. André Barbosa Souza',
     specialty: 'Cardiologia',
@@ -110,6 +117,7 @@ export const doctors = [
   },
   {
     id: '34',
+    slug: 'luciana-alves-gomes',
     portrait: imageUrl('doctors/directory-34.webp'),
     label: 'Dra. Luciana Alves Gomes',
     specialty: 'Saúde Reprodutiva',

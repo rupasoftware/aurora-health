@@ -1,31 +1,15 @@
-export async function onRequest({ request, env }) {
-  const noStore = { 'Cache-Control': 'no-store' }
-  const respond = (status, headers = {}) => new Response(null, { status, headers: { ...noStore, ...headers } })
-  if (request.method !== 'POST') return respond(405, { Allow: 'POST' })
-  const origin = request.headers.get('Origin')
-  if (request.headers.get('Sec-Fetch-Site') === 'cross-site' || (origin && origin !== new URL(request.url).origin)) {
-    return respond(403)
-  }
-  const type = request.headers.get('Content-Type')
-  if (type?.split(';')[0].trim() !== 'application/json') return respond(415)
-  if (Number(request.headers.get('Content-Length')) > 16384) return respond(413)
+import base from '../../server/mailers/templates/layouts/base.html'
+import header from '../../server/mailers/templates/partials/header.html'
+import footer from '../../server/mailers/templates/partials/footer.html'
+import html from '../../server/mailers/templates/contact/notification.html'
+import text from '../../server/mailers/templates/contact/notification.txt'
+import { createTemplateRenderer } from '../../server/mailers/utils/templateRenderer.js'
+import { createPagesContactHandler } from '../../server/domains/contact/controllers/pagesContactController.js'
 
-  const backend = URL.parse(env.CONTACT_API_ORIGIN || '')
-  if (backend?.protocol !== 'https:' || backend.username || backend.password || backend.pathname !== '/' || backend.search || backend.hash || backend.origin === new URL(request.url).origin) {
-    return respond(503)
-  }
-  try {
-    const response = await fetch(new URL('/api/contact', backend), {
-      method: 'POST',
-      headers: { 'Content-Type': type },
-      body: request.body,
-      redirect: 'error',
-      signal: AbortSignal.timeout(15000),
-    })
-    const retryAfter = response.headers.get('Retry-After')
-    await response.body?.cancel()
-    return respond(response.status, retryAfter ? { 'Retry-After': retryAfter } : {})
-  } catch {
-    return respond(502)
-  }
-}
+export const onRequest = createPagesContactHandler(createTemplateRenderer({
+  base,
+  header,
+  footer,
+  templates: new Map([['contact', html]]),
+  textTemplates: new Map([['contact', text]]),
+}))

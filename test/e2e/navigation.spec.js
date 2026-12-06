@@ -9,6 +9,10 @@ test('mantém os controles do cabeçalho dentro da tela em larguras estreitas', 
     await page.goto('/')
     await expect(page.locator('main h1')).toBeVisible()
     await page.evaluate('document.fonts.ready')
+    const hero = page.locator('.ref-hero-photo')
+    const expectedHero = width <= 600 ? 'family-consultation-mobile.webp' : 'family-consultation.webp'
+    await expect.poll(() => hero.evaluate(image => new URL(image.currentSrc).pathname.split('/').pop()))
+      .toBe(expectedHero)
 
     const header = page.locator('.mainmenu-area')
     const contact = header.getByRole('link', { name: 'Envie uma pergunta' })
@@ -116,8 +120,8 @@ test('abre uma especialidade pelo menu e preenche o contexto do formulário', as
   if (isMobile) await page.getByRole('button', { name: 'Abrir ou fechar o menu' }).click()
   await services.press('Enter')
   await page.getByRole('navigation').getByRole('link', { name: 'Cardiologia' }).click()
-  await expect(page).toHaveURL(/\/servicos\/detalhes\/37$/)
-  await page.locator('main').locator('a[href*="especialidade=37"]').first().click()
+  await expect(page).toHaveURL(/\/servicos\/detalhes\/cardiologia$/)
+  await page.locator('main').locator('a[href*="especialidade=cardiologia"]').first().click()
   await expect(page.getByLabel('Especialidade (opcional)')).toHaveValue('37')
   await expect(page.getByLabel('Assunto')).toHaveValue('Serviços')
   await page.getByLabel('Como prefere receber a resposta?').selectOption('phone')
@@ -200,7 +204,7 @@ test('reutiliza cartões e mantém cabeçalho e rodapé consistentes entre pági
     has: page.getByRole('heading', { name: 'Laboratório e Diagnóstico', exact: true }),
   })
   const serviceSummary = await listingService.locator('p').innerText()
-  await page.goto('/servicos/detalhes/37')
+  await page.goto('/servicos/detalhes/cardiologia')
   const relatedService = page.locator('.clinic-directory-related .home-service-card').filter({
     has: page.getByRole('heading', { name: 'Laboratório e Diagnóstico', exact: true }),
   })

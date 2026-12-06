@@ -13,3 +13,5 @@ test-results
 .ssg
 .unlighthouse
 .vite-ssg-temp
+.dev.vars*
+.wrangler

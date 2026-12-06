@@ -26,17 +26,14 @@
     "assets:unused": "node scripts/maintenance/check-unused-assets.js"
   },
   "dependencies": {
-    "@unhead/vue": "^2.1.19",
-    "mailtrap": "^6.2.1",
-    "vite-ssg": "^28.3.0",
-    "vue": "^3.5.46",
-    "vue-router": "^4.6.5"
+    "mailtrap": "^6.2.1"
   },
   "devDependencies": {
     "@emailens/cli": "^0.14.5",
     "@emailens/engine": "^0.19.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
+    "@unhead/vue": "^2.1.19",
     "@vitejs/plugin-vue": "^6.0.11",
     "chrome-launcher": "^1.2.3",
     "eslint": "^10.16.0",
@@ -48,7 +45,10 @@
     "unlighthouse": "^0.20.0",
     "vite": "^8.4.0",
     "vite-plugin-vue-devtools": "^8.2.1",
-    "vue-eslint-parser": "^10.4.2"
+    "vite-ssg": "^28.3.0",
+    "vue": "^3.5.46",
+    "vue-eslint-parser": "^10.4.2",
+    "vue-router": "^4.6.5"
   },
   "overrides": {
     "esbuild": "0.28.2"

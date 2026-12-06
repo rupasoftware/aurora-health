@@ -6,6 +6,14 @@ O Compose configura `CONTACT_RATE_LIMIT_AT_PROXY=1` porque o Nginx já limita re
 
 Para hospedagem separada, sirva `dist/` com URLs sem extensão resolvidas para `$uri.html`, aplique os redirecionamentos legados e configure `404.html` como página de erro com status 404. Encaminhe `/api/contact` ao processo `node server/index.js`, na porta 3000. Use `node --env-file=.env server/index.js` para carregar as variáveis locais.
 
-No **Cloudflare Pages**, use `npm run build` e o diretório de saída `dist`. A função em `functions/api/contact.js` recebe `CONTACT_API_ORIGIN` no ambiente de execução e encaminha ao backend HTTPS. O backend só precisa aceitar `POST /api/contact` e continua responsável pelo Mailtrap. Use um limite de requisições na borda se o proxy de origem compartilhar um IP entre visitantes. Os arquivos `_redirects`, `_headers` e `_routes.json` configuram as rotas, os cabeçalhos e a função aplicável.
+## Cloudflare Pages
+
+Configure o projeto Git com Node.js 24 LTS, comando de build `npm run build` e saída `dist`. Configure `VITE_SITE_URL` com a origem HTTPS de produção. O build gera o HTML, `404.html` e os redirecionamentos 301. Os arquivos `_headers` e `_routes.json` aplicam os cabeçalhos e limitam a execução da função ao endpoint `/api/contact`.
+
+Em **Settings → Variables and Secrets**, configure `MAILTRAP_API_TOKEN`, `MAILTRAP_INBOX_ID`, `CONTACT_EMAIL_FROM` e `CONTACT_EMAIL_TO` como Secrets no ambiente aplicável. Use uma caixa Sandbox e endereços fictícios em `example.com`. A função envia diretamente ao endpoint Sandbox via HTTPS. A configuração de Preview pode ficar sem credenciais para retornar HTTP 503. [Secrets no Pages](https://developers.cloudflare.com/pages/functions/bindings/#secrets) · [API do Mailtrap Sandbox](https://docs.mailtrap.io/email-sandbox/setup/sandbox-api-integration)
+
+Para validar localmente, rode `npm run build` e `npx wrangler@4.171.0 pages dev dist`. Para testar entrega, coloque as mesmas variáveis em `.dev.vars` na raiz, fora do Git. Confira o POST com dados fictícios, uma rota nova, um caminho antigo com status 301 e um slug inexistente com status 404.
+
+A função rejeita origens de navegador externas e corpos inválidos. Ela permite até cinco requisições por IP por minuto e 20 tentativas de envio por hora por instância. Como as instâncias do Pages não compartilham esses contadores, configure também uma regra de limitação para POST no caminho `/api/contact` no domínio público e acompanhe a cota do Sandbox.
 
 As imagens locais são usadas por padrão. Ao configurar um bucket, siga a estrutura descrita em [Configuração](configuration.md).

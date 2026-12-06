@@ -8,6 +8,7 @@ export const blogHeader = {
 
 export const featuredArticle = {
   "id": "check-up-anual",
+  "slug": "check-up-anual",
   "title": "Check-up anual: quais exames acompanhar em cada fase da vida",
   "summary": "Entenda como o acompanhamento preventivo regular com clínica médica, cardiologia e exames laboratoriais ajuda a identificar alterações precocemente e cuidar da saúde de toda a família.",
   "cover": imageUrl('services/family-consultation.webp'),
@@ -22,6 +23,7 @@ export const articles = [
   featuredArticle,
   {
     id: '7',
+    slug: 'planejar-primeira-visita',
     category: 'Guia do paciente',
     cover: imageUrl('facilities/clinic-lobby.webp'),
     title: 'Como planejar sua primeira visita',
@@ -30,6 +32,7 @@ export const articles = [
   },
   {
     id: '9',
+    slug: 'informacoes-da-aurora-health',
     category: 'Especialidades',
     cover: imageUrl('blog/blog-pediatrics.webp'),
     title: 'Onde encontrar informações da Aurora Health',
@@ -37,6 +40,7 @@ export const articles = [
   },
   {
     id: '12',
+    slug: 'preencher-formulario-de-contato',
     category: 'Guia do paciente',
     cover: imageUrl('blog/blog-contact.webp'),
     title: 'Como preencher o formulário de contato',
@@ -44,6 +48,7 @@ export const articles = [
   },
   {
     id: '10',
+    slug: 'navegar-pelos-servicos',
     category: 'Especialidades',
     cover: imageUrl('blog/blog-specialty.webp'),
     title: 'Como navegar pelos serviços da clínica',
@@ -51,6 +56,7 @@ export const articles = [
   },
   {
     id: '11',
+    slug: 'escolher-especialidade-certa',
     category: 'Saúde e prevenção',
     cover: imageUrl('blog/blog-orthopedics.webp'),
     title: 'Como escolher a especialidade certa',
@@ -58,6 +64,7 @@ export const articles = [
   },
   {
     id: '14',
+    slug: 'o-que-esperar-do-site',
     category: 'Equipe',
     cover: imageUrl('blog/blog-team.webp'),
     title: 'O que esperar do site da Aurora Health',

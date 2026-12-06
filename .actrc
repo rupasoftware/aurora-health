@@ -1,1 +1,3 @@
 -P ubuntu-latest=catthehacker/ubuntu:act-latest
+--action-offline-mode
+--concurrent-jobs 1

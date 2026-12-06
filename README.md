@@ -28,7 +28,7 @@
 
 ## Visão geral
 
-A Aurora Health é uma demonstração de site para uma clínica fictícia, com especialidades, perfis ilustrativos, blog, perguntas frequentes e formulário de contato. O build gera o conteúdo e os metadados no HTML. O formulário chama uma API Node.js separada que envia somente ao Mailtrap Sandbox.
+A Aurora Health é uma demonstração de site para uma clínica fictícia, com especialidades, perfis ilustrativos, blog, perguntas frequentes e formulário de contato. O build gera o conteúdo e os metadados no HTML. O formulário usa a API de contato do Node.js com Docker ou do Cloudflare Pages. Os dois ambientes enviam somente ao Mailtrap Sandbox.
 
 ## Conteúdo
 
@@ -64,11 +64,11 @@ As rotas principais estão listadas abaixo.
 | `/` | Home com destaques, especialidades, equipe e avaliações |
 | `/sobre` | História, valores e galeria da clínica |
 | `/servicos` | Catálogo de especialidades e serviços |
-| `/servicos/detalhes/:id` | Detalhes do serviço e médicos relacionados |
+| `/servicos/detalhes/:slug` | Detalhes do serviço e médicos relacionados |
 | `/medicos` | Diretório da equipe médica |
-| `/medicos/detalhes/:id` | Perfil do médico e serviços relacionados |
+| `/medicos/detalhes/:slug` | Perfil do médico e serviços relacionados |
 | `/blog` | Lista de artigos informativos |
-| `/blog/detalhes/:id` | Artigo completo |
+| `/blog/detalhes/:slug` | Artigo completo |
 | `/contato` | Dados da clínica e formulário de contato |
 | `/perguntas-frequentes` | Dúvidas frequentes |
 | `/politica-de-cancelamento`, `/aviso-legal`, `/precos-e-pagamentos`, `/politica-de-privacidade`, `/politica-de-reembolso`, `/termos-e-condicoes` | Políticas e documentos legais |
@@ -85,6 +85,7 @@ O formulário em `/contato` aceita contexto pela URL e usa os catálogos de serv
 - [Publicação](docs/deployment.md)
 - [E-mail](docs/email.md)
 - [Qualidade](docs/quality.md)
+- [Preparação do release 1.0.0](docs/release-1.0.0.md)
 
 ---
 

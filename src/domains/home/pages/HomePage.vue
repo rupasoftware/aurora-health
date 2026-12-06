@@ -33,16 +33,23 @@ const usesLocalImages = !imageBase || imageBase === '/images'
   <main id="home-content">
     <!-- Hero -->
     <section id="inicio" class="home-hero ref-hero">
-      <img
-        class="ref-hero-photo"
-        :src="imageUrl('services/family-consultation.webp')"
-        :srcset="usesLocalImages ? '/images/services/family-consultation-mobile.webp 720w, /images/services/family-consultation.webp 1600w' : undefined"
-        :sizes="usesLocalImages ? '100vw' : undefined"
-        alt=""
-        width="1600"
-        height="1068"
-        fetchpriority="high"
-      />
+      <picture>
+        <source
+          v-if="usesLocalImages"
+          media="(max-width: 600px)"
+          srcset="/images/services/family-consultation-mobile.webp"
+        />
+        <img
+          class="ref-hero-photo"
+          :src="imageUrl('services/family-consultation.webp')"
+          :srcset="usesLocalImages ? '/images/services/family-consultation-mobile.webp 720w, /images/services/family-consultation.webp 1600w' : undefined"
+          :sizes="usesLocalImages ? '100vw' : undefined"
+          alt=""
+          width="1600"
+          height="1068"
+          fetchpriority="high"
+        />
+      </picture>
       <div class="home-wrap ref-hero-grid">
         <div class="ref-hero-copy">
           <h1>{{ homeHero.title }}</h1>
@@ -104,7 +111,7 @@ const usesLocalImages = !imageBase || imageBase === '/images'
         <ul class="ref-services-list">
           <li v-for="service in featuredServices" :key="service.id">
             <IconLink
-              :to="'/servicos/detalhes/' + service.id"
+              :to="'/servicos/detalhes/' + service.slug"
               :icon="service.icon"
               :title="service.label"
               :description="service.shortSummary"

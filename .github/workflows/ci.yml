@@ -25,6 +25,7 @@ jobs:
         with:
           languages: javascript-typescript
           build-mode: none
+          threads: 2
       - uses: github/codeql-action/analyze@v4
         with:
           upload: ${{ env.ACT && 'never' || 'always' }}
@@ -48,8 +49,13 @@ jobs:
       - run: npm run test:integration
       - run: npm run test:performance:budgets
       - run: npm run test:static
+      - run: npx playwright install --with-deps chromium
+        if: runner.os == 'Linux'
       - run: npx playwright install chromium
+        if: runner.os == 'Windows'
       - run: npm run test:e2e
+        env:
+          PLAYWRIGHT_PREBUILT: "1"
 
   email-compatibility:
     name: Email Compatibility

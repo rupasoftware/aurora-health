@@ -3,7 +3,7 @@ import vue from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default [
-  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**', '.vite-ssg-temp/**', '.lighthouseci/**', '.unlighthouse/**'] },
+  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**', '.vite-ssg-temp/**', '.lighthouseci/**', '.unlighthouse/**', '.wrangler/**'] },
   js.configs.recommended,
   ...vue.configs['flat/essential'],
   {

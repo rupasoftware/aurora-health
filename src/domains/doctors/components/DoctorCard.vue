@@ -10,7 +10,7 @@ const { doctor } = defineProps({
   compact: Boolean,
 })
 
-const profile = computed(() => '/medicos/detalhes/' + doctor.id)
+const profile = computed(() => '/medicos/detalhes/' + doctor.slug)
 </script>
 
 <template>

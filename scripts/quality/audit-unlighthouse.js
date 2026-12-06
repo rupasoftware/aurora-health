@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { readdir, readFile } from 'node:fs/promises'
+import { readdir, readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { routes } from '../../src/app/router/routes.js'
 import { startAuditServer } from './audit-server.js'
@@ -13,6 +13,7 @@ const categories = ['performance', 'accessibility', 'best-practices', 'seo']
 try {
   for (const device of ['mobile', 'desktop']) {
     const output = resolve('.unlighthouse', device)
+    const startedAt = Date.now()
     const child = spawn(process.execPath, [
       entry, '--site', origin,
       '--output-path', output, '--no-cache', '--' + device,
@@ -23,8 +24,12 @@ try {
     const audited = new Set()
     for (const file of await readdir(output, { recursive: true }).catch(() => [])) {
       if (!file.endsWith('lighthouse.json')) continue
-      const report = JSON.parse(await readFile(resolve(output, file), 'utf8'))
-      const path = new URL(report.finalDisplayedUrl ?? report.finalUrl).pathname
+      const reportPath = resolve(output, file)
+      if ((await stat(reportPath)).mtimeMs < startedAt) continue
+      const report = JSON.parse(await readFile(reportPath, 'utf8'))
+      const url = new URL(report.finalDisplayedUrl ?? report.finalUrl)
+      if (url.origin !== origin || report.configSettings?.formFactor !== device) continue
+      const path = url.pathname
       if (report.runtimeError || categories.some(category => !(report.categories[category]?.score >= 0.95))) {
         console.error('Unlighthouse', device, path, 'abaixo de 95 ou sem nota')
         process.exitCode = 1

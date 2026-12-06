@@ -20,7 +20,7 @@ export const contactInfo = {
 
 export const contactMessage = {
   title: 'Envie uma pergunta',
-  note: 'Use este formulário para dúvidas gerais. Evite incluir dados médicos pessoais ou documentos.',
+  note: 'Este formulário é demonstrativo. Use apenas dados fictícios e nunca inclua informações pessoais ou médicas reais.',
 }
 
 // Labels, options, and feedback shown by the contact form.
@@ -53,7 +53,7 @@ export const contactForm = {
   messagePlaceholder: 'Exemplo: Que serviços estão disponíveis para fisioterapia?',
   submit: 'Enviar mensagem',
   sending: 'Enviando mensagem…',
-  sent: 'Mensagem enviada. A equipe responderá pelo canal escolhido.',
+  sent: 'Mensagem enviada à caixa de testes da demonstração.',
   sendError: 'Não foi possível enviar a mensagem. Tente novamente.',
   rateLimited: 'Aguarde um momento antes de enviar outra mensagem.',
 }

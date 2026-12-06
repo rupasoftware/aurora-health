@@ -10,7 +10,7 @@ export const navigationItems = [
     label: 'Serviços',
     overviewLabel: 'Ver todas as especialidades',
     children: services.map((service) => ({
-      path: '/servicos/detalhes/' + service.id,
+      path: '/servicos/detalhes/' + service.slug,
       label: service.label,
       icon: service.icon,
     })),

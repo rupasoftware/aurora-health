@@ -17,6 +17,10 @@ Data de preparação da versão. A publicação e a tag dependem da aprovação 
 
 ### Changed
 
+- URLs de médicos, serviços e artigos usam slugs explícitos. Os endereços legados conhecidos redirecionam com HTTP 301.
+- A função de contato no Cloudflare Pages entrega diretamente ao Mailtrap Sandbox e compartilha a validação e os templates do servidor Node.js.
+- A imagem principal usa a versão reduzida em telas estreitas. O contêiner da API instala apenas as dependências de execução do servidor.
+
 - Agrupamento de páginas por domínio, separação do backend e documentação de arquitetura, configuração, publicação, e-mail e qualidade.
 - Imagens e fontes principais servidas localmente por padrão. Um CDN HTTPS permanece configurável.
 - O modo Sandbox é obrigatório para o envio de demonstração.

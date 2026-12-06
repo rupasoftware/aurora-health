@@ -9,13 +9,13 @@ import RelatedDoctors from '../sections/RelatedDoctorsSection.vue'
 
 defineOptions({ name: 'DoctorDetailsPage' })
 
-const { id } = defineProps({ id: { type: String, required: true } })
+const { slug } = defineProps({ slug: { type: String, required: true } })
 const content = doctorDetailsContent
 const parent = { to: '/medicos', label: content.parentLabel }
 
 // Resolve the doctor, its extended profile, and the matching specialty.
-const doctor = computed(() => doctors.find((item) => item.id === id))
-const profile = computed(() => doctorDetails[id])
+const doctor = computed(() => doctors.find((item) => item.slug === slug))
+const profile = computed(() => doctorDetails[doctor.value.id])
 const service = computed(() => services.find((item) => item.id === profile.value.specialtyId))
 
 // Static consultation facts shown in the sidebar.
@@ -62,7 +62,7 @@ const facts = computed(() => [
                 class="home-button"
                 :to="{
                   path: '/contato',
-                  query: { medico: id, especialidade: profile.specialtyId },
+                  query: { medico: doctor.slug, especialidade: service?.slug },
                   hash: '#mensagem',
                 }"
               >
@@ -126,7 +126,7 @@ const facts = computed(() => [
             </figure>
           </section>
           <!-- Link to the matching specialty page -->
-          <RouterLink class="clinic-doctor-related" :to="'/servicos/detalhes/' + service.id">
+          <RouterLink class="clinic-doctor-related" :to="'/servicos/detalhes/' + service.slug">
             <span
               ><strong>{{ service.label }}</strong
               ><small>{{ content.relatedNote }}</small></span

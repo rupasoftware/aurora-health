@@ -19,7 +19,10 @@ function resolveHashTarget(hash) {
 
 export const routerOptions = {
   routes: [
-    ...routes,
+    ...routes.flatMap(({ alias = [], ...route }) => [
+      { ...route, legacyAliases: alias },
+      ...alias.map((path) => ({ path, redirect: route.path, sensitive: route.sensitive })),
+    ]),
     { path: '/404', ...notFound },
     { path: '/:pathMatch(.*)*', ...notFound },
   ],

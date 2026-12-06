@@ -25,11 +25,12 @@ export const routes = [
     meta: { title: 'Sobre', description: 'Conheça a proposta, os valores e os espaços ilustrativos da Aurora Health, um site demonstrativo de clínica multidisciplinar.', bodyClass: 'demo-home demo-inner demo-aboutus' },
   },
   // Detailed article pages, generated from the blog catalog.
-  ...articles.map(({ id, title, summary, cover }) => ({
-    path: '/blog/detalhes/' + id,
-    alias: ['/blog/details/' + id],
+  ...articles.map(({ id, slug, title, summary, cover }) => ({
+    path: '/blog/detalhes/' + slug,
+    alias: ['/blog/details/' + id, ...(id === slug ? [] : ['/blog/detalhes/' + id])],
+    sensitive: true,
     component: () => import('../../domains/blog/pages/ArticlePage.vue'),
-    props: { id },
+    props: { slug },
     meta: { title, description: summary, image: cover, article: true, bodyClass: 'demo-home demo-inner demo-editorial' },
   })),
   {
@@ -47,11 +48,12 @@ export const routes = [
   },
   policyRoute('/aviso-legal', '/disclaimer-policy', policies.disclaimer, 'Entenda a finalidade demonstrativa da Aurora Health e os limites do conteúdo informativo apresentado no site.'),
   // Detailed doctor pages, generated from the doctor catalog.
-  ...doctors.map(({ id, label, specialty, expertise, portrait }) => ({
-    path: '/medicos/detalhes/' + id,
-    alias: ['/doctors/details/' + id],
+  ...doctors.map(({ id, slug, label, specialty, expertise, portrait }) => ({
+    path: '/medicos/detalhes/' + slug,
+    alias: ['/doctors/details/' + id, ...(id === slug ? [] : ['/medicos/detalhes/' + id])],
+    sensitive: true,
     component: () => import('../../domains/doctors/pages/DoctorDetailsPage.vue'),
-    props: { id },
+    props: { slug },
     meta: { title: label, description: `Perfil fictício de ${label} em ${specialty}. Conheça as áreas ilustrativas de atuação, como ${expertise.slice(0, 2).join(' e ')}.`, image: portrait, bodyClass: 'demo-home demo-inner demo-directory' },
   })),
   {
@@ -76,11 +78,12 @@ export const routes = [
   policyRoute('/politica-de-privacidade', '/privacy-policy', policies.privacy, 'Saiba quais dados o formulário da Aurora Health solicita, como a mensagem de teste é encaminhada e quais informações sensíveis devem ser evitadas.'),
   policyRoute('/politica-de-reembolso', '/refund-policy', policies.refund, 'Conheça as orientações de exemplo da Aurora Health para perguntas sobre reembolso neste site demonstrativo.'),
   // Detailed service pages, generated from the service catalog.
-  ...services.map(({ id, label, summary }) => ({
-    path: '/servicos/detalhes/' + id,
-    alias: ['/services/details/' + id],
+  ...services.map(({ id, slug, label, summary }) => ({
+    path: '/servicos/detalhes/' + slug,
+    alias: ['/services/details/' + id, ...(id === slug ? [] : ['/servicos/detalhes/' + id])],
+    sensitive: true,
     component: () => import('../../domains/services/pages/ServiceDetailsPage.vue'),
-    props: { id },
+    props: { slug },
     meta: { title: label, description: summary, bodyClass: 'demo-home demo-inner demo-directory' },
   })),
   {

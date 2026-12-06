@@ -60,7 +60,7 @@ const visibleArticles = computed(() => {
                 <strong>{{ featuredArticle.author }}</strong>
                 <span>{{ featuredArticle.authorSpecialty }}</span>
               </div>
-              <RouterLink class="home-text-link" :to="'/blog/detalhes/' + featuredArticle.id">
+              <RouterLink class="home-text-link" :to="'/blog/detalhes/' + featuredArticle.slug">
                 Ler artigo completo <span aria-hidden="true">→</span>
               </RouterLink>
             </div>
@@ -95,7 +95,7 @@ const visibleArticles = computed(() => {
                 v-for="article in popularArticles"
                 :key="article.id"
                 class="editorial-blog-related"
-                :to="'/blog/detalhes/' + article.id"
+                :to="'/blog/detalhes/' + article.slug"
               >
                 <img :src="article.cover" alt="" width="48" height="48" loading="lazy">
                 {{ article.title }}

@@ -11,7 +11,7 @@ defineProps({
 
 <template>
   <IconLink
-    :to="'/servicos/detalhes/' + service.id"
+    :to="'/servicos/detalhes/' + service.slug"
     :icon="service.icon"
     :title="service.label"
     :description="service.summary"

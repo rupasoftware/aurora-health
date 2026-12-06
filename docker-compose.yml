@@ -1,7 +1,8 @@
 services:
   app:
     depends_on:
-      - contact-api
+      contact-api:
+        condition: service_healthy
     build:
       context: .
       args:
@@ -19,6 +20,11 @@ services:
     build:
       context: .
       target: contact-api
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/contact').then(res => { if (res.status !== 405) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     environment:
       CONTACT_RATE_LIMIT_AT_PROXY: "1"
       MAILTRAP_MODE: sandbox

@@ -41,6 +41,9 @@ test('cada rota pública tem conteúdo, navegação e metadados exclusivos no HT
       for (const pattern of [/<meta property="og:image" content="([^"]+)"/g, /<meta name="twitter:image" content="([^"]+)"/g]) {
         assert.equal(new URL(unique(pattern, html, path)).protocol, 'https:')
       }
+      assert.equal(unique(/<meta property="og:url" content="([^"]+)"/g, html, path), canonical)
+      unique(/<meta name="twitter:title" content="([^"]+)"/g, html, path)
+      unique(/<meta name="twitter:description" content="([^"]+)"/g, html, path)
       const schema = JSON.parse(unique(/<script type="application\/ld\+json"[^>]*>([^<]+)<\/script>/g, html, path))
       assert.ok(['WebPage', 'WebSite'].includes(schema['@type']))
       assert.equal(schema.url, canonical)
@@ -73,11 +76,18 @@ test('robots e sitemap refletem o ambiente e 404 tem noindex', () => {
 test('o build público não inclui credenciais nem a implementação de e-mail', () => {
   const token = env.MAILTRAP_API_TOKEN
   for (const name of readdirSync(root, { recursive: true })) {
-    assert.doesNotMatch(name, /(?:^|[\\/])(?:\.env(?:\.|$)|server|node_modules)(?:[\\/]|$)/i)
+    assert.doesNotMatch(name, /(?:^|[\\/])(?:\.env(?:\.|$)|\.dev\.vars(?:\.|$)|server|node_modules)(?:[\\/]|$)/i)
     if (!/\.(html|js|json|map|css)$/.test(name)) continue
     const file = read(name.replaceAll('\\', '/'))
     assert.doesNotMatch(file, /MAILTRAP_API_TOKEN|CONTACT_API_ORIGIN|sandbox\.api\.mailtrap\.io/)
     if (token) assert.ok(!file.includes(token), 'Credencial de e-mail encontrada no build')
   }
   assert.ok(!existsSync(new URL('.vite/ssr-manifest.json', root)))
+})
+
+test('os endereços publicados anteriormente redirecionam para as rotas canônicas', () => {
+  const expected = routes.flatMap(({ path, alias = [] }) =>
+    alias.filter(from => from !== '/index.html').map(from => `${from} ${path} 301`),
+  )
+  assert.deepEqual(read('_redirects').trim().split('\n'), expected)
 })

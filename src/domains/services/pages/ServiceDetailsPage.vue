@@ -10,13 +10,13 @@ import ServiceCard from '../components/ServiceCard.vue'
 
 defineOptions({ name: 'ServiceDetailsPage' })
 
-const { id } = defineProps({ id: { type: String, required: true } })
+const { slug } = defineProps({ slug: { type: String, required: true } })
 const content = serviceDetailsContent
 const parent = { to: '/servicos', label: content.parentLabel }
 
 // Resolve the service, its extended details, and related catalog entries.
-const service = computed(() => services.find((item) => item.id === id))
-const details = computed(() => serviceDetails[id])
+const service = computed(() => services.find((item) => item.slug === slug))
+const details = computed(() => serviceDetails[service.value.id])
 const relatedServices = computed(() =>
   details.value.relatedIds.map((id) => services.find((item) => item.id === id)),
 )
@@ -28,7 +28,7 @@ const relatedServices = computed(() =>
       <div class="home-actions">
         <RouterLink
           class="home-button"
-          :to="{ path: '/contato', query: { especialidade: id }, hash: '#mensagem' }"
+          :to="{ path: '/contato', query: { especialidade: service.slug }, hash: '#mensagem' }"
         >
           <i class="fa fa-envelope-o" aria-hidden="true"></i> {{ content.contactAction }}
           <span aria-hidden="true">→</span>

@@ -8,6 +8,7 @@ export const servicesHeader = {
 export const services = [
   {
     id: '37',
+    slug: 'cardiologia',
     label: 'Cardiologia',
     icon: 'fa-heartbeat',
     category: 'Atendimento especializado',
@@ -16,6 +17,7 @@ export const services = [
   },
   {
     id: '38',
+    slug: 'pediatria',
     label: 'Pediatria',
     icon: 'fa-child',
     category: 'Atendimento especializado',
@@ -24,6 +26,7 @@ export const services = [
   },
   {
     id: '35',
+    slug: 'otorrinolaringologia',
     label: 'Otorrinolaringologia',
     icon: 'fa-headphones',
     category: 'Atendimento especializado',
@@ -32,6 +35,7 @@ export const services = [
   },
   {
     id: '36',
+    slug: 'dermatologia',
     label: 'Dermatologia',
     icon: 'fa-hand-paper-o',
     category: 'Atendimento especializado',
@@ -40,6 +44,7 @@ export const services = [
   },
   {
     id: '39',
+    slug: 'ortopedia',
     label: 'Ortopedia',
     icon: 'fa-plus-square-o',
     category: 'Atendimento especializado',
@@ -48,6 +53,7 @@ export const services = [
   },
   {
     id: '40',
+    slug: 'ginecologia-e-obstetricia',
     label: 'Ginecologia e Obstetrícia',
     icon: 'fa-heart-o',
     category: 'Atendimento especializado',
@@ -56,6 +62,7 @@ export const services = [
   },
   {
     id: '41',
+    slug: 'medicina-de-familia-e-diabetologia',
     label: 'Medicina de Família e Diabetologia',
     icon: 'fa-stethoscope',
     category: 'Atenção primária',
@@ -64,6 +71,7 @@ export const services = [
   },
   {
     id: '42',
+    slug: 'cirurgia-geral',
     label: 'Cirurgia Geral',
     icon: 'fa-medkit',
     category: 'Atendimento especializado',
@@ -72,6 +80,7 @@ export const services = [
   },
   {
     id: '43',
+    slug: 'laboratorio-e-diagnostico',
     label: 'Laboratório e Diagnóstico',
     icon: 'fa-flask',
     category: 'Diagnósticos',
@@ -80,6 +89,7 @@ export const services = [
   },
   {
     id: '46',
+    slug: 'psiquiatria-e-neuropsiquiatria',
     label: 'Psiquiatria e Neuropsiquiatria',
     icon: 'fa-comments-o',
     category: 'Atendimento especializado',
@@ -88,6 +98,7 @@ export const services = [
   },
   {
     id: '47',
+    slug: 'fisioterapia',
     label: 'Fisioterapia',
     icon: 'fa-wheelchair',
     category: 'Reabilitação',
@@ -96,6 +107,7 @@ export const services = [
   },
   {
     id: 'geriatria',
+    slug: 'geriatria',
     label: 'Geriatria',
     icon: 'fa-user-md',
     category: 'Atendimento especializado',

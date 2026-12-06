@@ -27,9 +27,9 @@ const status = shallowRef('')
 const replyByPhone = computed(() => replyMethod.value === 'phone')
 
 // Pre-fill specialty and doctor from query params sent by service/doctor pages.
-function applyRouteContext(specialtyId, doctorId) {
-  specialty.value = services.find((item) => item.id === specialtyId)?.id ?? ''
-  doctor.value = doctors.find((item) => item.id === doctorId)?.id ?? ''
+function applyRouteContext(specialtySlug, doctorSlug) {
+  specialty.value = services.find((item) => item.slug === specialtySlug || item.id === specialtySlug)?.id ?? ''
+  doctor.value = doctors.find((item) => item.slug === doctorSlug || item.id === doctorSlug)?.id ?? ''
   topic.value = doctor.value
     ? contactForm.topics.doctors
     : specialty.value
@@ -39,7 +39,7 @@ function applyRouteContext(specialtyId, doctorId) {
 
 watch(
   () => [route.query.especialidade ?? route.query.specialty, route.query.medico ?? route.query.doctor],
-  ([specialtyId, doctorId]) => applyRouteContext(specialtyId, doctorId),
+  ([specialtySlug, doctorSlug]) => applyRouteContext(specialtySlug, doctorSlug),
   { immediate: true },
 )
 
@@ -73,7 +73,7 @@ async function submit(event) {
   sending.value = true
   status.value = ''
   try {
-    const statusCode = await sendContact(fields)
+    const statusCode = await sendContact({ ...fields, website: form.elements.namedItem('website').value })
     if (statusCode !== 204) {
       status.value = statusCode === 429 ? contactForm.rateLimited : contactForm.sendError
       return
@@ -95,6 +95,7 @@ async function submit(event) {
     autocomplete="off"
     aria-describedby="contact-form-note"
   >
+    <input type="text" name="website" hidden tabindex="-1" autocomplete="off" />
     <!-- Reply method and contact details -->
     <fieldset :disabled="sending">
       <legend>{{ contactForm.replyLegend }}</legend>

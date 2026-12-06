@@ -12,7 +12,7 @@ defineProps({
   <article class="card-surface home-post editorial-article-card">
     <RouterLink
       class="home-post-link"
-      :to="'/blog/detalhes/' + article.id"
+      :to="'/blog/detalhes/' + article.slug"
       :aria-labelledby="'guide-' + article.id + '-title'"
     >
       <img

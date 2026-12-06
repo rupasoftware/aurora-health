@@ -19,8 +19,8 @@ export function getSitePublication({ VITE_SITE_URL, VITE_SITE_INDEXABLE, CF_PAGE
 
 export async function writeStaticFiles({ origin, indexable }, routes) {
   const publicPaths = routes.map(({ path }) => path)
-  const legacyRedirects = routes.flatMap(({ path, alias = [] }) =>
-    alias.filter((entry) => entry !== '/index.html').map((entry) => [entry, path]),
+  const legacyRedirects = routes.flatMap(({ path, legacyAliases = [] }) =>
+    legacyAliases.filter((entry) => entry !== '/index.html').map((entry) => [entry, path]),
   )
   const location = (path) => new URL(path, origin).href
   const sitemap = (indexable ? publicPaths.map((path) => `  <url><loc>${location(path)}</loc></url>`) : []).join('\n')

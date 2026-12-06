@@ -9,12 +9,12 @@ import { articleSections } from '../data/articleSections.js'
 
 defineOptions({ name: 'ArticlePage' })
 
-const { id } = defineProps({ id: { type: String, required: true } })
+const { slug } = defineProps({ slug: { type: String, required: true } })
 
 // Resolve the article metadata and its long-form sections.
-const article = computed(() => articles.find((item) => item.id === id))
-const sections = computed(() => articleSections[id])
-const relatedArticles = computed(() => articles.filter((item) => item.id !== id).slice(0, 3))
+const article = computed(() => articles.find((item) => item.slug === slug))
+const sections = computed(() => articleSections[article.value.id])
+const relatedArticles = computed(() => articles.filter((item) => item.slug !== slug).slice(0, 3))
 const author = computed(() => doctors.find((doctor) => doctor.label === article.value.author))
 const parent = { to: '/blog', label: blogSections.parentLabel }
 </script>
@@ -56,7 +56,7 @@ const parent = { to: '/blog', label: blogSections.parentLabel }
           </section>
         </div>
         <div v-if="author" class="editorial-blog-panel">
-          <RouterLink class="editorial-blog-related" :to="'/medicos/detalhes/' + author.id">
+          <RouterLink class="editorial-blog-related" :to="'/medicos/detalhes/' + author.slug">
             <img :src="author.portrait" alt="" width="48" height="48" loading="lazy">
             <span><strong>{{ author.label }}</strong><br>{{ author.specialty }} · Ver perfil</span>
           </RouterLink>
@@ -69,7 +69,7 @@ const parent = { to: '/blog', label: blogSections.parentLabel }
             v-for="item in relatedArticles"
             :key="item.id"
             class="editorial-blog-related"
-            :to="'/blog/detalhes/' + item.id"
+            :to="'/blog/detalhes/' + item.slug"
           >
             <img :src="item.cover" alt="" width="48" height="48" loading="lazy">
             {{ item.title }}

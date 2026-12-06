@@ -29,7 +29,7 @@ export default defineConfig(({ command, mode }) => {
   if (configuredImageBase && configuredImageBase !== '/images') {
     const url = URL.parse(imageBase)
     if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || /[\s<>"'()\\]/.test(imageBase)) {
-      throw new Error('VITE_R2_IMAGES_URL deve ser uma URL HTTPS pública sem credenciais, query ou fragmento.')
+      throw new Error('VITE_R2_IMAGES_URL deve ser uma URL HTTPS pÃºblica sem credenciais, query ou fragmento.')
     }
   }
   const publication = getSitePublication({ ...env, ...process.env })
@@ -117,7 +117,7 @@ export default defineConfig(({ command, mode }) => {
     },
     ssgOptions: {
       includedRoutes: (_, routes) => {
-        publicRoutes = routes.filter(({ meta }) => !meta?.notFound)
+        publicRoutes = routes.filter(({ meta, redirect }) => !meta?.notFound && !redirect)
         return [...publicRoutes.map(({ path }) => path), '/404']
       },
       mode: 'production',
