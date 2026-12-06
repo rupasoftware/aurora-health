@@ -32,7 +32,7 @@
     "@emailens/cli": "^0.14.5",
     "@emailens/engine": "^0.19.3",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@unhead/vue": "^2.1.19",
     "@vitejs/plugin-vue": "^6.0.11",
     "chrome-launcher": "^1.2.3",
