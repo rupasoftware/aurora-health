@@ -41,7 +41,7 @@
     "chrome-launcher": "^1.2.3",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.13.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "lighthouse": "^13.7.0",
     "purgecss": "^9.1.0",
     "sass": "1.108.2",
