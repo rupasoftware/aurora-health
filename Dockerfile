@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS frontend
+FROM node:26-bookworm-slim AS frontend
 WORKDIR /build
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm PUPPETEER_SKIP_DOWNLOAD=true npm ci
@@ -12,7 +12,7 @@ ARG VITE_SITE_URL
 ARG VITE_SITE_INDEXABLE
 RUN npm run build
 
-FROM node:24-bookworm-slim AS contact-api
+FROM node:26-bookworm-slim AS contact-api
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
