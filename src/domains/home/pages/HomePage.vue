@@ -25,8 +25,6 @@ defineOptions({ name: 'HomePage' })
 
 // Only services with a short summary are featured in the list.
 const featuredServices = services.filter((service) => service.shortSummary)
-const imageBase = import.meta.env.VITE_R2_IMAGES_URL?.trim().replace(/\/+$/, '')
-const usesLocalImages = !imageBase || imageBase === '/images'
 </script>
 
 <template>
@@ -35,15 +33,14 @@ const usesLocalImages = !imageBase || imageBase === '/images'
     <section id="inicio" class="home-hero ref-hero">
       <picture>
         <source
-          v-if="usesLocalImages"
           media="(max-width: 600px)"
           srcset="/images/services/family-consultation-mobile.webp"
         />
         <img
           class="ref-hero-photo"
           :src="imageUrl('services/family-consultation.webp')"
-          :srcset="usesLocalImages ? '/images/services/family-consultation-mobile.webp 720w, /images/services/family-consultation.webp 1600w' : undefined"
-          :sizes="usesLocalImages ? '100vw' : undefined"
+          srcset="/images/services/family-consultation-mobile.webp 720w, /images/services/family-consultation.webp 1600w"
+          sizes="100vw"
           alt=""
           width="1600"
           height="1068"

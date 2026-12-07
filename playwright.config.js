@@ -13,7 +13,6 @@ export default defineConfig({
   ],
   webServer: {
     command: process.env.PLAYWRIGHT_PREBUILT === '1' ? preview : 'npm run build && ' + preview,
-    env: { VITE_R2_IMAGES_URL: '' },
     url: 'http://127.0.0.1:4173',
   },
 })

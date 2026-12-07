@@ -1,5 +1,3 @@
-import { defaultImageBase } from '../../../src/shared/utils/imageUrl.js'
-
 const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 
 export function escapeHtml(value) {
@@ -20,7 +18,7 @@ export function createTemplateRenderer({ base, header, footer, templates, textTe
     if (!template) throw new Error(`Modelo de e-mail desconhecido: ${name}`)
 
     return interpolate(base, values, {
-      header: interpolate(header, { logoUrl: defaultImageBase + '/brand/logo.png' }),
+      header: header,
       content: interpolate(template, values, fragments),
       footer,
     })

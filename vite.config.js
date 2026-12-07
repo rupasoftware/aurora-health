@@ -10,7 +10,7 @@ import { contactPath, createContactHandler } from './server/routes/contact.route
 import { getSitePublication, writeStaticFiles } from './scripts/quality/static-site.js'
 
 import { site } from './src/app/config/site.js'
-import { defaultImageBase } from './src/shared/utils/imageUrl.js'
+import { imageUrl } from './src/shared/utils/imageUrl.js'
 
 const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 const legacyStyles = [
@@ -24,20 +24,11 @@ const legacyBundle = 'legacy/medics/css/site.css'
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd())
-  const configuredImageBase = env.VITE_R2_IMAGES_URL?.trim().replace(/\/+$/, '')
-  const imageBase = configuredImageBase || '/images'
-  if (configuredImageBase && configuredImageBase !== '/images') {
-    const url = URL.parse(imageBase)
-    if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || /[\s<>"'()\\]/.test(imageBase)) {
-      throw new Error('VITE_R2_IMAGES_URL deve ser uma URL HTTPS pÃºblica sem credenciais, query ou fragmento.')
-    }
-  }
   const publication = getSitePublication({ ...env, ...process.env })
   let publicRoutes = []
-  const lobbyFolder = imageBase === defaultImageBase ? 'clinic' : 'facilities'
   const pageMetadata = {
     SITE_LANGUAGE: site.language,
-    SITE_LOBBY_IMAGE: `${imageBase}/${lobbyFolder}/clinic-lobby.webp`,
+    SITE_LOBBY_IMAGE: imageUrl('facilities/clinic-lobby.webp'),
   }
   function mountContactApi(server) {
     const contact = createContactHandler(loadEnv(mode, process.cwd(), serverEnvPrefixes))
@@ -50,8 +41,7 @@ export default defineConfig(({ command, mode }) => {
   function mountStaticPreview(server) {
     mountContactApi(server)
     const output = resolve(server.config.root, server.config.build.outDir)
-    const redirects = new Map(readFileSync(join(output, '_redirects'), 'utf8')
-      .trim().split('\n').map((line) => line.split(' ', 2)))
+    const redirects = new Map(JSON.parse(readFileSync(join(server.config.root, '.ssg', 'redirects.json'), 'utf8')))
     server.middlewares.use((request, response, next) => {
       if (!['GET', 'HEAD'].includes(request.method) || !request.headers.accept?.includes('text/html')) return next()
       const url = new URL(request.url, 'http://localhost')

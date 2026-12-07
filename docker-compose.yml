@@ -6,7 +6,6 @@ services:
     build:
       context: .
       args:
-        - VITE_R2_IMAGES_URL
         - VITE_SITE_URL
         - VITE_SITE_INDEXABLE
     healthcheck:

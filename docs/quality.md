@@ -6,7 +6,7 @@
 | `npm run build` | Geração estática da produção |
 | `npm run test:static` | HTML, links, SEO e credenciais ausentes do build |
 | `npm run test:unit` | Integridade dos slugs e validação e formatação no frontend e no servidor |
-| `npm run test:integration` | API de contato no Node.js e no Pages com transporte de e-mail simulado |
+| `npm run test:integration` | API de contato no Node.js com transporte de e-mail simulado |
 | `npm run test:e2e` | Navegação e formulário no Playwright, em desktop e mobile |
 | `npm run test:email` | Nota mínima de 95 por cliente no Emailens |
 | `npm run test:performance:budgets` | Limites de JavaScript e CSS comprimidos |

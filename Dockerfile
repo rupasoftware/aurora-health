@@ -7,7 +7,6 @@ COPY server/ ./server/
 COPY src/ ./src/
 COPY public/ ./public/
 COPY scripts/quality/static-site.js ./scripts/quality/static-site.js
-ARG VITE_R2_IMAGES_URL
 ARG VITE_SITE_URL
 ARG VITE_SITE_INDEXABLE
 RUN npm run build
@@ -18,7 +17,6 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
 COPY server/ ./server/
 COPY src/domains/contact/ ./src/domains/contact/
-COPY src/shared/utils/imageUrl.js ./src/shared/utils/imageUrl.js
 USER node
 CMD ["node", "server/index.js"]
 

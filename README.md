@@ -1,6 +1,6 @@
 <p align="center">
   <img
-      src="https://pub-bfa3749535d64e01a6e1da3d9aef1d2a.r2.dev/images/brand/logo.png"
+      src="public/images/brand/logo.png"
       alt="Aurora Health"
       width="100%"
     />
@@ -28,7 +28,7 @@
 
 ## Visão geral
 
-A Aurora Health é uma demonstração de site para uma clínica fictícia, com especialidades, perfis ilustrativos, blog, perguntas frequentes e formulário de contato. O build gera o conteúdo e os metadados no HTML. O formulário usa a API de contato do Node.js com Docker ou do Cloudflare Pages. Os dois ambientes enviam somente ao Mailtrap Sandbox.
+A Aurora Health é uma demonstração de site para uma clínica fictícia, com especialidades, perfis ilustrativos, blog, perguntas frequentes e formulário de contato. O build gera o conteúdo e os metadados no HTML. O formulário usa a API de contato do Node.js com Docker e envia somente ao Mailtrap Sandbox.
 
 ## Conteúdo
 

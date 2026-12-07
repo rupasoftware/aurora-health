@@ -5,7 +5,7 @@ import { loadEnv } from 'vite'
 import { routes } from '../../../src/app/router/routes.js'
 import { getSitePublication } from '../../../scripts/quality/static-site.js'
 
-const env = loadEnv('production', process.cwd(), ['VITE_SITE_', 'MAILTRAP_', 'CF_PAGES_'])
+const env = loadEnv('production', process.cwd(), ['VITE_SITE_', 'MAILTRAP_'])
 const { origin, indexable } = getSitePublication({ ...env, ...process.env })
 const root = new URL('../../../dist/', import.meta.url)
 const read = (path) => readFileSync(new URL(path, root), 'utf8')
@@ -89,5 +89,5 @@ test('os endereços publicados anteriormente redirecionam para as rotas canônic
   const expected = routes.flatMap(({ path, alias = [] }) =>
     alias.filter(from => from !== '/index.html').map(from => `${from} ${path} 301`),
   )
-  assert.deepEqual(read('_redirects').trim().split('\n'), expected)
+  assert.deepEqual(JSON.parse(readFileSync('.ssg/redirects.json', 'utf8')).map(([from, to]) => from + ' ' + to + ' 301'), expected)
 })

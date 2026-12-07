@@ -47,7 +47,7 @@ test('inclui os dados de contato escolhidos no e-mail', () => {
     ].join('\r\n'),
   )
   assert.match(email.html, /Ana &amp; João/)
-  assert.match(email.html, /<img src="https:\/\/[^"]+\/brand\/logo\.png" alt="Aurora Health"/)
+  assert.match(email.html, />Aurora Health<\/p>/)
   assert.match(email.html, /Horário preferido para retorno<\/p>\s*<p[^>]*>Manhã/)
   assert.match(email.html, /Especialidade<\/p>\s*<p[^>]*>Ginecologia e Obstetrícia/)
   assert.doesNotMatch(email.html, /Profissional|mailto:|Responder ao remetente/)
