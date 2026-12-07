@@ -20,7 +20,7 @@ COPY src/domains/contact/ ./src/domains/contact/
 USER node
 CMD ["node", "server/index.js"]
 
-FROM ghcr.io/nginx/nginx-unprivileged:stable-alpine@sha256:00dd7b9d89a7683b2681184cbaa9535aa98d93d3a138ddd9ad323a16f000e35c AS runtime
+FROM ghcr.io/nginx/nginx-unprivileged:stable-alpine@sha256:6d0c064fead7c19190cfaefb10a39281936be40cf2420da36596c74b4ebd82fd AS runtime
 USER root
 RUN apk upgrade --no-cache \
     && apk del --no-network nginx-module-xslt nginx-module-njs
